@@ -11,3 +11,6 @@ Thumbs.db
 
 # Cài đặt Claude Code riêng trên máy
 .claude/settings.local.json
+
+# Kết quả chụp của công cụ kiểm tra (rất nặng, tạo lại được)
+tools/.out/

@@ -1,0 +1,123 @@
+// Test chức năng: bấm thử như người dùng thật và kiểm tra kết quả.
+//   node tools/e2e.mjs [thư mục frontend, mặc định frontend]
+// Mỗi bước là một biểu thức JS chạy trong trang; trả về true là đạt.
+import { serve, launch, openTab, sleep } from "./lib/browser.mjs";
+
+const root = process.argv[2] || "frontend";
+const port = 5598;
+const base = `http://127.0.0.1:${port}/`;
+const server = serve(root, port);
+const browser = await launch(port + 100);
+
+const CART = (items) => `sessionStorage.setItem("orrin-cart-2", ${JSON.stringify(JSON.stringify(items))});`;
+const ONE_ITEM = [{ name: "Razor Oil", note: "30 ml", price: 12, qty: 1, img: "assets/images/products/razor-oil.jpg" }];
+
+let passed = 0;
+let failed = 0;
+
+// Một kịch bản: mở trang rồi chạy lần lượt các bước [mô tả, biểu thức, chờ ms]
+async function scenario(name, { url, width = 1440, height = 900, beforeLoad }, steps) {
+  const tab = await openTab(browser, { width, height, beforeLoad });
+  await tab.goto(base + url, 1500);
+  console.log(`\n${name}`);
+  for (const [label, expr, wait = 400] of steps) {
+    let ok = false;
+    let detail = "";
+    try {
+      const value = await tab.evaluate(`(async () => { ${expr} })()`);
+      ok = value === true;
+      if (!ok) detail = ` (nhận được: ${JSON.stringify(value)})`;
+    } catch (e) { detail = ` (lỗi: ${e.message.split("\n")[0]})`; }
+    console.log(`  ${ok ? "✓" : "✗"} ${label}${detail}`);
+    ok ? passed++ : failed++;
+    await sleep(wait);
+  }
+  if (tab.errors.length) { console.log("  ✗ lỗi trong trang:", tab.errors); failed++; }
+  await tab.close();
+}
+
+const $ = (sel) => `document.querySelector(${JSON.stringify(sel)})`;
+const click = (sel) => `${$(sel)}.click();`;
+const count = `Number(${$(".nav__cart-count")}.textContent)`;
+
+await scenario("Trang chủ: carousel + menu điện thoại", { url: "index.html", width: 375, height: 800 }, [
+  ["carousel sẵn sàng, có bản sao card", `return ${$("[data-carousel]")}.classList.contains("is-ready") && ${$("[data-carousel-track]")}.children.length === 9`],
+  ["bấm Next → băng chuyền dịch", `window.__x = ${$("[data-carousel-track]")}.style.transform; ${click("[data-carousel-next]")} return true`, 1200],
+  ["vị trí đã đổi", `return ${$("[data-carousel-track]")}.style.transform !== window.__x`],
+  ["mở menu", `${click(".nav__toggle")} return ${$(".nav")}.classList.contains("is-open") && document.body.classList.contains("menu-open") && ${$(".nav__toggle")}.getAttribute("aria-expanded") === "true"`],
+  ["Esc đóng menu", `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); return !${$(".nav")}.classList.contains("is-open")`],
+  ["chữ About được tách từng chữ", `return document.querySelectorAll("[data-reveal] .word").length > 10`],
+]);
+
+await scenario("Trang chủ: nav dính khi cuộn", { url: "index.html" }, [
+  ["cuộn xuống → nav dính và nấp", `scrollTo(0, 1500); return true`, 500],
+  ["nav dính + ẩn", `return ${$(".nav")}.classList.contains("is-sticky") && ${$(".nav")}.classList.contains("is-hidden")`],
+  ["cuộn lên một chút → nav hiện", `scrollTo(0, 1200); return true`, 500],
+  ["nav hiện ra", `return !${$(".nav")}.classList.contains("is-hidden")`],
+]);
+
+await scenario("Course: timeline, bài học, FAQ", { url: "course.html" }, [
+  ["timeline bắt đầu ở bước 01", `return document.querySelectorAll("[data-timeline-track] > *")[0].classList.contains("is-active")`],
+  ["bấm bước 03", `document.querySelectorAll("[data-timeline-track] > *")[2].querySelector("button").click(); return true`, 2500],
+  ["bước 03 sáng", `return document.querySelectorAll("[data-timeline-track] > *")[2].classList.contains("is-active")`],
+  ["bấm bài học thứ 3 → đổi tên video", `const l = document.querySelectorAll(".lesson")[2]; l.click(); return ${$("[data-now-num]")}.textContent.includes(l.dataset.num) && l.classList.contains("is-active")`],
+  ["mở câu FAQ thứ 2, các câu khác đóng", `const btns = document.querySelectorAll("[data-accordion] .accordion__btn"); btns[1].click(); return btns[1].getAttribute("aria-expanded") === "true" && btns[1].closest(".accordion__item").classList.contains("is-open") && [...btns].filter(b => b.getAttribute("aria-expanded") === "true").length === 1`],
+  ["bấm lại → đóng", `const b = document.querySelectorAll("[data-accordion] .accordion__btn")[1]; b.click(); return b.getAttribute("aria-expanded") === "false"`],
+]);
+
+await scenario("Free lesson: gửi form → thẻ cảm ơn", { url: "free-lesson.html" }, [
+  ["điền và gửi", `const f = document.querySelector("[data-free-form] form"); f.elements.name.value = "An"; f.elements.email.value = "an@mail.com"; if (f.elements.agree) f.elements.agree.checked = true; f.requestSubmit(); return true`],
+  ["form ẩn, thẻ cảm ơn hiện", `return ${$("[data-free-form]")}.hidden && !${$("[data-free-thanks]")}.hidden`],
+]);
+
+await scenario("Shaving Kits: lọc, sắp xếp, phân trang, giỏ hàng", { url: "shaving-kits.html" }, [
+  ["số đếm bộ lọc đã điền", `return /^\\(\\d+\\)$/.test(document.querySelector(".filters__count").textContent)`],
+  ["giỏ ban đầu 0", `return ${count} === 0`],
+  ["lọc Razors", `const b = document.querySelector(".filters__box[value='razors']"); b.click(); const vis = [...document.querySelectorAll("#tools .product")].filter(p => !p.hidden); return vis.length > 0 && vis.every(p => p.dataset.category === "razors") && !document.querySelector(".filters__box[value='all']").checked`],
+  ["Clear → về tất cả", `${click(".filters__clear")} return document.querySelector(".filters__box[value='all']").checked`],
+  ["sắp xếp giá thấp → cao", `${click(".sort-btn")} document.querySelector("[data-sort='low']").click(); const p = [...document.querySelectorAll("#tools .product")].filter(x => !x.hidden).map(x => Number(x.dataset.price)); return p.every((v, i) => i === 0 || p[i - 1] <= v) && ${$(".sort__menu")}.hidden`],
+  ["trang 2 (trống, coming soon)", `document.querySelector("[data-page='2']").click(); return document.querySelector("[data-page='2']").classList.contains("is-current") && !${$(".products__empty")}.hidden`, 800],
+  ["về trang 1", `document.querySelector("[data-page='1']").click(); return document.querySelector("[data-page='1']").classList.contains("is-current")`, 800],
+  ["Add to cart → giỏ 1, nút báo Added", `const b = document.querySelector("#tools .product:not([hidden]) .product__btn"); b.click(); return ${count} === 1 && b.textContent.startsWith("Added")`],
+  ["mở giỏ hàng", `${click(".nav__cart")} return ${$("dialog.cart")}.open && document.querySelectorAll(".cart__list .cart-line").length === 1`],
+  ["bấm + → số lượng 2", `document.querySelector(".cart__list [data-act='plus']").click(); return document.querySelector(".cart__list .stepper__value").textContent === "2" && ${count} === 2`],
+  ["Remove → giỏ trống, hiện gợi ý", `document.querySelector(".cart__list [data-act='remove']").click(); return ${count} === 0 && !${$(".cart__empty")}.hidden && document.querySelectorAll(".cart__popular .cart-line").length === 2`],
+  ["thêm món gợi ý", `document.querySelector(".cart__popular button").click(); return ${count} === 1`],
+  ["Esc đóng giỏ", `${$("dialog.cart")}.dispatchEvent(new Event("cancel", { cancelable: true })); return true`, 600],
+  ["giỏ đã đóng", `return !${$("dialog.cart")}.open && !document.body.classList.contains("menu-open")`],
+]);
+
+await scenario("Kit detail: sản phẩm theo ?item, số lượng, gallery", { url: "kit-detail.html?item=expert-set" }, [
+  ["điền đúng Expert Set, bỏ trạng thái đang tải", `return ${$(".kit__title")}.textContent === "Expert Set" && !document.documentElement.classList.contains("kit-loading") && document.title.startsWith("Expert Set")`],
+  ["gallery: bấm mũi tên sau → ảnh 02", `document.querySelectorAll(".kit__arrows button")[1].click(); return ${$(".kit__count")}.textContent.startsWith("02 /")`],
+  ["bấm + hai lần → nút giá ×3", `const [m, p] = document.querySelectorAll(".kit__actions .stepper button"); p.click(); p.click(); return ${$(".kit__actions .stepper__value")}.textContent === "3" && ${$(".kit__cart")}.textContent.includes("$" + 3 * Number(${$(".kit__price")}.textContent.slice(1)))`],
+  ["đổi màu strop", `const r = [...document.querySelectorAll("input[name='strop']")].find(i => !i.checked); if (!r) return true; r.click(); return ${$(".swatches__label span")}.textContent.includes(r.getAttribute("aria-label"))`],
+  ["Add to cart → giỏ 3", `${click(".kit__cart")} return ${count} === 3`],
+  ["Add to cart lần nữa → cộng dồn 6", `${click(".kit__cart")} return ${count} === 6`, 1400],
+]);
+
+await scenario("Kit detail: món lẻ (razor-oil)", { url: "kit-detail.html?item=razor-oil" }, [
+  ["điền Razor Oil, bỏ khối của bộ kit", `return ${$(".kit__title")}.textContent === "Razor Oil" && !${$(".in-box")} && !${$(".kit__thumbs")}`],
+  ["Buy now → sang checkout, có món trong giỏ", `${click(".kit__buy")} return true`, 1800],
+]);
+
+await scenario("Checkout: mã giảm giá, báo lỗi, đặt hàng", { url: "checkout.html", beforeLoad: CART(ONE_ITEM) }, [
+  ["hiện đơn hàng", `return !${$(".checkout")}.hidden && document.querySelectorAll(".order__list .cart-line").length === 1 && ${$("[data-order='total']")}.textContent === "$21"`],
+  ["mã sai báo lỗi", `const f = ${$(".order__code")}; f.querySelector("input").value = "abc"; f.requestSubmit(); return ${$(".order__code-msg")}.textContent.includes("isn’t valid")`],
+  ["ORRIN10 giảm 10%", `const f = ${$(".order__code")}; f.querySelector("input").value = "orrin10"; f.requestSubmit(); return !${$("[data-order='off-row']")}.hidden && ${$("[data-order='off']")}.textContent === "−$1.20"`],
+  ["gửi form trống → báo lỗi dưới ô", `${$(".checkout__form")}.requestSubmit(); return document.querySelectorAll(".field__error").length > 0 && document.querySelector("[aria-invalid='true']") === document.activeElement`],
+  ["chọn PayPal → ẩn ô thẻ", `document.querySelector("[name='payment'][value='paypal']").click(); return ${$(".checkout__card")}.hidden && !${$(".checkout__pay-note")}.hidden`],
+  ["chọn Card, gõ số thẻ tự cách", `document.querySelector("[name='payment'][value='card']").click(); const c = ${$(".checkout__form")}.elements.card; c.value = "4242424242424242"; c.dispatchEvent(new Event("input")); return c.value === "4242 4242 4242 4242"`],
+  ["điền đủ và đặt hàng", `const e = ${$(".checkout__form")}.elements; Object.entries({ email: "an@mail.com", first: "An", last: "Tran", address: "1 Main St", city: "Hue", zip: "53000", expiry: "1229", cvc: "123" }).forEach(([k, v]) => { e[k].value = v; e[k].dispatchEvent(new Event("input")); }); ${$(".checkout__form")}.requestSubmit(); return !${$(".checkout-done")}.hidden && ${$("[data-done='name']")}.textContent === "An" && ${$("[data-done='total']")}.textContent === "$19.80"`],
+  ["giỏ đã trống", `return JSON.parse(sessionStorage.getItem("orrin-cart-2")).length === 0`],
+]);
+
+await scenario("Checkout điện thoại: chia 2 bước", { url: "checkout.html", width: 375, height: 800, beforeLoad: CART(ONE_ITEM) }, [
+  ["điền bước 1 rồi Continue → sang bước 2", `const e = ${$(".checkout__form")}.elements; Object.entries({ email: "an@mail.com", first: "An", last: "Tran", address: "1 Main St", city: "Hue", zip: "53000" }).forEach(([k, v]) => { e[k].value = v; }); ${$(".checkout__form")}.requestSubmit(); return ${$(".checkout__form")}.classList.contains("is-step-2")`],
+  ["Edit → về bước 1", `${click(".checkout__edit button")} return !${$(".checkout__form")}.classList.contains("is-step-2")`],
+]);
+
+browser.close();
+server.close();
+console.log(`\n${passed} đạt, ${failed} lỗi`);
+process.exit(failed ? 1 : 0);

@@ -16,3 +16,7 @@ Quy trình khi sửa cấu trúc mà không được đổi giao diện:
 4. So: `node tools/style-compare.mjs tools/.out/before tools/.out/after`
 
 Có thể chỉ định trình duyệt bằng biến môi trường `CHROME_PATH`. Thư mục `tools/.out/` không đưa lên Git.
+
+## Test chức năng
+
+`node tools/e2e.mjs` bấm thử như người dùng thật trên 9 kịch bản (giỏ hàng, checkout, mã giảm giá, báo lỗi form, 2 bước checkout trên mobile, lọc/sắp xếp/phân trang, gallery, timeline, carousel, menu, nav dính, accordion, form free lesson) và in ✓ / ✗ cho từng bước. Thêm tính năng mới thì thêm kịch bản vào file này.

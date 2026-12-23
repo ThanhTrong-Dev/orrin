@@ -1,0 +1,18 @@
+/* base/fonts.css: Khai báo font Sequel Sans */
+
+/* KHAI BÁO FONT */
+@font-face {
+    font-family: "Sequel Sans";
+    src: url("../../fonts/sequel-sans-roman.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Sequel Sans";
+    src: url("../../fonts/sequel-sans-medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}

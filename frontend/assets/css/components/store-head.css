@@ -1,0 +1,91 @@
+/* components/store-head.css: Đầu section cửa hàng */
+
+/* Hàng tiêu đề của section: tiêu đề trái, link / sắp xếp phải */
+.store-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px var(--pad-x);
+    border-bottom: 1px solid var(--line);
+}
+
+.store-head--tall {
+    padding-top: var(--pad-y);
+}
+
+.store-head__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.store-head__title {
+    font-weight: 400;
+    font-size: clamp(36px, 3.61vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.store-head__link {
+    white-space: nowrap;
+}
+
+.store-head__link:hover {
+    color: var(--dark);
+}
+
+.store-head__sort {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.store-head__count {
+    color: var(--gray-700);
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.store-head__title--lg {
+    font-size: clamp(36px, 4.72vw, 68px);
+    line-height: 1.05;
+}
+
+.store-head__text {
+    width: 455px;
+    color: var(--gray-900);
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+    .store-head__text {
+        width: 360px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 767px) {
+    .store-head {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 24px;
+    }
+
+    .store-head__sort {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .store-head__text {
+        width: auto;
+    }
+}
+
+/* Cố ý đặt sau media query: rule này đè lên giá trị trong media ở trên */
+.store-head--page {
+    padding-bottom: 40px;
+}

@@ -1,0 +1,12 @@
+/* components/section-label.css: Nhãn nhỏ kiểu "[curriculum]" dùng chung cho các section */
+
+/* TRANG KHOÁ HỌC — CÁC SECTION BÊN DƯỚI HERO
+   (Kits = .pricing, Testimonial = .testimonial: dùng lại của trang chủ) */
+/* Nhãn nhỏ kiểu "[curriculum]" dùng chung cho các section */
+.section-label {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--gray-800);
+}

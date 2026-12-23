@@ -1,0 +1,268 @@
+/* components/kit.css: Khối bộ kit: ảnh + thông tin */
+
+/* Sản phẩm: ảnh trái, thông tin phải */
+.kit {
+    display: grid;
+    grid-template-columns: minmax(0, 768fr) minmax(0, 672fr);
+    border-bottom: 1px solid var(--line);
+}
+
+.kit__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-right: 1px solid var(--line);
+}
+
+.kit__main {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--white);
+}
+
+.kit__main > img,
+.kit__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.kit__count {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.kit__arrows {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    gap: 8px;
+}
+
+.kit__thumbs {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.kit__thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid transparent;
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.kit__thumb:hover {
+    border-color: var(--gray-400);
+}
+
+.kit__thumb.is-current {
+    border-color: var(--dark);
+}
+
+.kit__info {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 48px 48px 64px;
+}
+
+.kit__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.kit__pill {
+    position: static;
+    color: var(--dark);
+}
+
+.kit__title {
+    font-weight: 400;
+    font-size: clamp(40px, 4.44vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+}
+
+.kit__price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+}
+
+.kit__price {
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+/* Vạch dọc nhỏ giữa giá và đánh giá */
+.kit__rating {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 21px;
+    color: var(--gray-700);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.kit__rating::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 24px;
+    background: var(--gray-400);
+}
+
+.kit__rating > span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.kit__text {
+    margin-top: 16px; /* + gap 16 = 32px như Figma */
+    color: var(--gray-900);
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.kit__form {
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+}
+
+/* Hàng 1: số lượng + thêm giỏ · Hàng 2: mua ngay */
+.kit__actions {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 12px;
+}
+
+.kit__cart {
+    height: 64px;
+    color: var(--dark);
+}
+
+.kit__buy {
+    --btn-h: 64px;
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.kit__note {
+    margin-top: 16px;
+    color: var(--gray-700);
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.kit__details .accordion__btn {
+    padding: 24px 0 22px; /* đáy 22px: khung mở che phần tràn nên không dùng margin âm được */
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.kit__details .accordion__icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 3px;
+}
+
+/* Trang chi tiết: câu hỏi đã có khe riêng, không kéo khung lên */
+.kit__details .accordion__item.is-open .accordion__panel {
+    margin-top: 0;
+}
+
+.kit__details .accordion__answer {
+    font-size: 18px;
+}
+
+.kit__details .check-list {
+    margin-top: 0;
+    padding-bottom: 28px;
+    color: var(--gray-900);
+}
+
+@media (max-width: 1024px) {
+    /* Ảnh trên, thông tin dưới */
+    .kit {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kit__gallery {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .kit__info {
+        padding: 40px var(--pad-x) 48px;
+    }
+
+    .kit__text {
+        font-size: 18px;
+    }
+
+    .kit__details {
+        order: 0; /* huỷ order: -1 của FAQ trang khoá học */
+    }
+}
+
+@media (max-width: 767px) {
+    .kit__gallery {
+        padding: 12px;
+    }
+
+    .kit__count {
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .kit__arrows {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .kit__thumbs {
+        gap: 8px;
+    }
+
+    .kit__info {
+        padding: 32px var(--pad-x) 40px;
+    }
+
+    .kit__actions {
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .kit__cart {
+        height: 59px;
+        font-size: 16px;
+    }
+
+    .kit__buy {
+        --btn-h: 59px;
+    }
+
+    .kit__note {
+        font-size: 14px;
+    }
+}

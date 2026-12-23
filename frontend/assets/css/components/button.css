@@ -1,0 +1,250 @@
+/* components/button.css: Các kiểu nút: vàng chanh, viền chữ to, viền, mũi tên tròn, play, link chữ */
+
+/* Nút vàng chanh "Watch a free lesson" */
+.btn-lime {
+    --btn-h: 71px; /* chiều cao nút; nút khác cỡ chỉ cần đổi biến này */
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 252px;
+    height: var(--btn-h);
+    background: var(--lime-pastel);
+    color: var(--brown);
+
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    /* Cửa sổ chỉ cao đúng 1 dòng chữ, phần thừa bị che */
+    overflow: hidden;
+}
+
+/* Chữ có một "bản sao" nằm ngay bên dưới (bằng text-shadow).
+   Hover: chữ trượt lên, bản sao thế chỗ → hiệu ứng cuộn chữ */
+.btn-lime__label {
+    display: block;
+    text-shadow: 0 var(--btn-h) 0 currentColor;
+    transition: transform 0.35s ease;
+}
+
+.btn-lime:hover .btn-lime__label {
+    transform: translateY(calc(-1 * var(--btn-h)));
+}
+
+/* Nút vàng cỡ nhỏ: chữ 16px, đệm 22px × 38px → cao 68px (Figma) */
+.btn-lime--sm {
+    --btn-h: 68px;
+    width: auto;
+    padding: 0 38px;
+    font-size: 16px;
+}
+
+button.btn-lime {
+    font-family: inherit;
+    cursor: pointer;
+    border: 0;
+}
+
+@media (max-width: 767px) {
+    .btn-lime--sm {
+        --btn-h: 59px;
+        width: 100%;
+        padding: 0 18px;
+    }
+}
+
+/* Nút viền chữ to (bảng giá, cửa hàng): nền nâu trượt lên khi hover */
+.btn-line {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 53px;
+    border: 1px solid var(--gray-800);
+    color: var(--gray-800);
+
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.3s ease-out, border-color 0.3s ease-out;
+}
+
+.btn-line::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--brown);
+    opacity: 0.75; /* lúc nấp bên dưới; hover lên đủ 100% (Figma) */
+    transform: translateY(100%);
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.btn-line:hover {
+    border-color: var(--brown); /* viền hoà vào nền nâu */
+    color: var(--cream);
+}
+
+.btn-line:hover::before {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Nút viết bằng thẻ <button> thì bỏ kiểu mặc định của trình duyệt */
+button.btn-line {
+    font-family: inherit;
+    cursor: pointer;
+    background: none;
+}
+
+/* Nút viền "Enroll now" */
+.btn-outline {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 135px;
+    height: 43px;
+    border: 1px solid var(--cream);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+/* Lớp nền kem nằm giấu bên dưới nút, hover thì trượt lên */
+.btn-outline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+}
+
+.btn-outline:hover {
+    color: var(--dark);
+}
+
+.btn-outline:hover::before {
+    transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+    /* Nút "Enroll now" nhỏ lại để vừa màn hình điện thoại */
+    .btn-outline {
+        width: auto;
+        padding: 0 16px;
+        font-size: 13px;
+    }
+}
+
+/* Nút co theo màn hình cùng nhịp với tiêu đề (48/1440 = 3.33vw), nhỏ nhất 32px,
+   nên luôn đứng ngang hàng với dòng cuối của tiêu đề */
+.arrow-btn {
+    position: relative;
+    width: clamp(32px, 3.33vw, 48px);
+    height: clamp(32px, 3.33vw, 48px);
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: url("../../images/icons/arrow-circle.svg") center / 100% 100% no-repeat;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.arrow-btn:hover {
+    background-color: var(--hover-tint);
+}
+
+.arrow-btn:focus-visible {
+    outline: 2px solid var(--gray-800);
+    outline-offset: 3px;
+}
+
+/* Nút "trước" = nút "sau" lật ngang (giống Figma) */
+.arrow-btn--prev {
+    transform: scaleX(-1);
+}
+
+/* Icon mũi tên 18×18; SVG gốc chỉ lên, xoay để chỉ sang phải */
+.arrow-btn__icon {
+    position: absolute;
+    top: 50%;
+    left: 53.8%; /* = 50% + 1.83px ở nút 48px */
+    width: 37.5%; /* = 18px ở nút 48px, nút nhỏ thì icon nhỏ theo */
+    height: 37.5%;
+    transform: translate(-50%, -50%) rotate(-90deg) scaleY(-1);
+}
+
+/* Nút play tròn vàng ở giữa ảnh */
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--lime-pastel);
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease;
+}
+
+.play-btn--lg {
+    width: 88px;
+    height: 88px;
+}
+
+.play-btn:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+@media (max-width: 767px) {
+    .play-btn--lg {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+/* Link chữ gạch chân: Remove, Add, Edit */
+.text-link {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--gray-800);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.text-link:hover {
+    color: var(--dark);
+    text-decoration-thickness: 2px;
+}

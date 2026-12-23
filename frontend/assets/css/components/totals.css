@@ -1,0 +1,26 @@
+/* components/totals.css: Các dòng tổng tiền (giỏ hàng, checkout) */
+
+/* Các dòng tiền: chữ trái, số phải */
+.totals {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.totals__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--gray-700);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.totals__row--big {
+    color: var(--dark);
+    font-size: 20px;
+}
+
+.totals__row[hidden] {
+    display: none;
+}

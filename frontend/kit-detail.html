@@ -4,10 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expert Set – Orrin</title>
-    <!-- Dùng chung style.css với trang chủ (màu, font, nút, header, footer...) -->
+    <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
     <meta name="description" content="Straight razor kits and tools from Orrin, with the full course included in every set.">
     <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/base/fonts.css">
+    <link rel="stylesheet" href="assets/css/base/tokens.css">
+    <link rel="stylesheet" href="assets/css/base/reset.css">
+    <link rel="stylesheet" href="assets/css/layout/header.css">
+    <link rel="stylesheet" href="assets/css/layout/footer.css">
+    <link rel="stylesheet" href="assets/css/components/button.css">
+    <link rel="stylesheet" href="assets/css/components/icon.css">
+    <link rel="stylesheet" href="assets/css/components/carousel.css">
+    <link rel="stylesheet" href="assets/css/components/section-label.css">
+    <link rel="stylesheet" href="assets/css/components/accordion.css">
+    <link rel="stylesheet" href="assets/css/components/store-head.css">
+    <link rel="stylesheet" href="assets/css/components/product-card.css">
+    <link rel="stylesheet" href="assets/css/components/check-list.css">
+    <link rel="stylesheet" href="assets/css/components/kit.css">
+    <link rel="stylesheet" href="assets/css/components/stepper.css">
+    <link rel="stylesheet" href="assets/css/components/cart-drawer.css">
+    <link rel="stylesheet" href="assets/css/components/totals.css">
+    <link rel="stylesheet" href="assets/css/pages/kit-detail.css">
     <!-- Đang xem sản phẩm khác (?item=...): giấu nội dung tới khi script.js điền xong, khỏi chớp Expert Set -->
     <script>if (location.search) document.documentElement.classList.add("kit-loading");</script>
 </head>

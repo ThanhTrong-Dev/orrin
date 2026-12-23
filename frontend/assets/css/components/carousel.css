@@ -1,0 +1,47 @@
+/* components/carousel.css: Băng chuyền kéo được + cụm nút mũi tên */
+
+/* Nút mũi tên tròn */
+.carousel-arrows {
+    display: flex;
+    gap: 6px;
+}
+
+/* Slideshow */
+.carousel {
+    width: 100%;
+}
+
+.carousel__track {
+    display: flex;
+    gap: 24px;
+    /* Khi chưa có JS: canh card đầu ở giữa */
+    padding-left: calc(50% - 444px);
+    will-change: transform;
+}
+
+/* JS đã chạy → JS tự tính vị trí bằng transform */
+.carousel.is-ready .carousel__track {
+    padding-left: 0;
+}
+
+/* Kéo thả: con trỏ bàn tay, không bôi đen chữ khi kéo */
+.carousel.is-ready .carousel__track {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y; /* điện thoại: vuốt dọc vẫn cuộn trang, vuốt ngang để kéo card */
+}
+
+.carousel__track.is-dragging {
+    cursor: grabbing;
+}
+
+.carousel__track.is-animating {
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); /* ease-in-out mượt */
+}
+
+@media (max-width: 767px) {
+    .carousel__track {
+        gap: 12px;
+    }
+}

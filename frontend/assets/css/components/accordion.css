@@ -1,0 +1,92 @@
+/* components/accordion.css: Accordion mở/đóng */
+
+/* Accordion */
+.accordion {
+    border-bottom: 1px solid var(--line);
+}
+
+.accordion__item {
+    border-top: 1px solid var(--line);
+}
+
+.accordion__heading {
+    font-weight: inherit;
+}
+
+.accordion__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    padding: 20px 0;
+    background: none;
+    border: 0;
+    color: var(--dark);
+    font: inherit;
+    font-size: clamp(18px, 1.67vw, 24px);
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Dấu + vẽ bằng 2 vạch; mở ra thì vạch dọc xoay nằm ngang → thành dấu – */
+.accordion__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+}
+
+.accordion__icon::before,
+.accordion__icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: currentColor;
+    transition: transform 0.3s ease;
+}
+
+.accordion__icon::after {
+    transform: rotate(90deg);
+}
+
+.accordion__item.is-open .accordion__icon::after {
+    transform: rotate(0deg);
+}
+
+/* Mở/đóng mượt: hàng lưới cao 0fr → 1fr */
+.accordion__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease, margin-top 0.35s ease;
+}
+
+.accordion__panel > div {
+    overflow: hidden;
+}
+
+.accordion__item.is-open .accordion__panel {
+    grid-template-rows: 1fr;
+    margin-top: -8px; /* khe 12px dưới câu hỏi như Figma (kéo cả khung lên để chữ không bị che) */
+}
+
+.accordion__answer {
+    max-width: 560px;
+    padding-bottom: 28px;
+    font-size: clamp(16px, 1.39vw, 20px);
+    line-height: 1.5;
+    color: var(--gray-900);
+}
+
+@media (max-width: 1024px) {
+    /* Câu hỏi lên trước, ảnh + lời nhắn xuống sau */
+    .accordion {
+        order: -1;
+    }
+}

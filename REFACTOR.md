@@ -1,6 +1,6 @@
 # REFACTOR.md: Kế hoạch tái cấu trúc và xây back-end cho Orrin
 
-> Trạng thái: **xong Giai đoạn 1 (2026-12-23), chờ duyệt trước Giai đoạn 2**.
+> Trạng thái: **xong Giai đoạn 2 (2026-12-23), chờ duyệt trước Giai đoạn 3**.
 > Ngày audit: 2026-12-18. Cập nhật: 2026-12-23 (xem mục 0, các quyết định mới ở đó thay cho phần cũ nếu khác nhau).
 > Cách đọc: mục 1 là hiện trạng, mục 2–5 là đề xuất, mục 6 là lộ trình làm, mục 9 là những câu bạn cần trả lời trước.
 
@@ -460,12 +460,14 @@ orrin/
 │   ├── 404.html
 │   └── assets/
 │       ├── css/
-│       │   ├── base/        tokens.css · fonts.css · reset.css · typography.css
-│       │   ├── layout/      header.css · footer.css · container.css
-│       │   ├── components/  button.css · card.css · accordion.css · carousel.css
-│       │   │                cart-drawer.css · form.css · breadcrumb.css · pagination.css · tag.css
+│       │   ├── base/        fonts.css · tokens.css · reset.css
+│       │   ├── layout/      header.css · footer.css
+│       │   ├── components/  about · accordion · button · carousel · cart-drawer · check-list · cta
+│       │   │                filters · form · icon · kit · lessons · mentors · order · page-hero
+│       │   │                pricing · product-card · section-label · shop-grid · step · stepper
+│       │   │                store-head · testimonial · totals   (.css; thực tế sau Giai đoạn 2)
 │       │   └── pages/       home.css · course.css · free-lesson.css · shop.css
-│       │                    kit-detail.css · checkout.css · account.css · admin.css
+│       │                    kit-detail.css · checkout.css · (sau này: account.css · admin.css)
 │       ├── js/
 │       │   ├── main.js              ← điểm vào duy nhất (type="module"), gọi init của từng module
 │       │   ├── modules/     nav.js · sticky-nav.js · reveal.js · process.js · carousel.js
@@ -629,7 +631,7 @@ Vai trò từng phần:
 - **Định nghĩa hoàn thành:** quét 6 trang không có 404 nào, giao diện y hệt.
 - **Commit:** `refactor: restructure folders and kebab-case file names`
 
-### ☐ Giai đoạn 2: Tách CSS
+### ☑ Giai đoạn 2: Tách CSS (xong 2026-12-23)
 - **Mục tiêu:** style.css thành các file nhỏ, dùng token, không đổi giao diện.
 - **Việc làm, theo 2 bước an toàn:**
   1. **Cắt nguyên khối, giữ đúng thứ tự** thành các file theo mục 4. Mọi trang nạp đủ các file theo **cùng thứ tự cũ**. Thứ tự rất quan trọng vì CSS file sau đè file trước.
@@ -646,6 +648,15 @@ Vai trò từng phần:
   - Hover, menu, giỏ hàng, accordion vẫn chạy.
   - Không còn mã màu hex viết cứng ngoài `tokens.css`, trừ các trường hợp có ghi chú.
 - **Commit:** `refactor(css): split stylesheet into base/layout/components/pages`
+- **Kết quả:**
+  - 35 file trong `frontend/assets/css/` (3 base, 2 layout, 24 components, 6 pages). Component nào dùng ở 2 trang trở lên thì nằm trong `components/` (ví dụ About, Testimonial, Pricing dùng ở cả Home và Course).
+  - Media query nằm ngay dưới component, xếp desktop-first (≤1280 → ≤1024 → ≤767 → ≤374). Rule trong khối "SỬA LỖI…" đã gộp về đúng component; 6 cặp rule trùng selector liền kề được gộp làm một.
+  - Rule có selector của nhiều component (ví dụ `.sets__grid, .tools__body, …`) tách ra, mỗi component giữ phần của mình (26 rule).
+  - 3 rule cố ý đặt sau media query vì vốn đè giá trị trong media (`.store-head--page`, `.stepper--sm`, `.nav--light .btn-outline:hover::before`), có comment giải thích.
+  - Mỗi trang chỉ nạp file nó dùng (12–18 file thay vì cả 134 KB). Danh sách do trình duyệt tự dò selector nào khớp phần tử trên trang.
+  - Token màu mới trong `tokens.css`: `--white`, `--gray-100/400/500/600`, `--brown-600`, `--error`, `--overlay-0/15/20/30/60/85`, `--backdrop`, `--video-shade`, `--hover-tint`. Thay 63 chỗ. Còn lại 2 chỗ có ghi chú: `#000` trong `mask-image`, màu trong SVG nhúng.
+  - **Kiểm tra:** so "style đã tính" của mọi phần tử (kể cả `::before/::after`) trước/sau ở 7 trang × 11 bề rộng (1440 → 320, cả 900×450) × trạng thái thường / hover-focus / menu-accordion-giỏ hàng mở / máy cảm ứng: **0 thuộc tính khác**, 0 lỗi JS, 0 file 404.
+  - **Chưa làm:** đổi thụt lề 4 → 2 (chờ Q10); token cho cỡ chữ và thời gian chuyển động (để sau, không bắt buộc); xoá `style.css` (không còn trang nào nạp, chờ bạn duyệt xoá).
 
 ### ☐ Giai đoạn 3: Chuyển JS sang ES modules
 - **Mục tiêu:** script.js và products.js thành các module theo mục 4.

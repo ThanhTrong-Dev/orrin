@@ -1,0 +1,190 @@
+/* components/product-card.css: Card sản phẩm, lưới sản phẩm, nhãn pill */
+
+/* Nhãn vàng đè lên góc ảnh: "Most popular", "Best seller", "New" */
+.pill {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 4px 10px;
+    background: var(--lime-pastel);
+    color: var(--gray-800);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* SETS: 3 card bằng nhau, ngăn bởi đường kẻ */
+.sets {
+    border-top: 1px solid var(--line);
+}
+
+.sets__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 767px) {
+    .sets__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.product__img {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--white);
+}
+
+.product__img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+/* Hàng 1: tên trái + giá phải; hàng 2: ghi chú */
+.product__info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    margin-bottom: 49px; /* + gap 16px = 65px tới nút như Figma */
+}
+
+.product__name,
+.product__price {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.product__note {
+    grid-column: 1 / -1;
+    color: var(--gray-700);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.product__btn {
+    margin-top: auto;
+    height: 57px;
+    background: none;
+    color: var(--dark);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.product[hidden] {
+    display: none; /* các khối này có display riêng nên phải nói rõ mới ẩn được */
+}
+
+a.product__img {
+    display: block;
+}
+
+@media (max-width: 1024px) {
+    .product {
+        padding: 16px;
+    }
+
+    .product__info {
+        margin-bottom: 24px;
+    }
+
+    .product__name,
+    .product__price {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 767px) {
+    .product {
+        padding: 12px; /* card mobile: đệm 12px */
+    }
+
+    .product__info {
+        margin-bottom: 12px;
+    }
+}
+
+.tools__body {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 1280px) {
+    .tools__body {
+        grid-template-columns: 280px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    /* INDIVIDUAL TOOLS: cột lọc 360px + lưới sản phẩm */
+    /* Bấm đổi trang sẽ cuộn lên đây: chừa chỗ để nav dính không che mất tiêu đề (màn nhỏ) */
+    .tools {
+        scroll-margin-top: 48px;
+    }
+
+    /* Cột lọc 240px, sản phẩm còn 2 cột */
+    .tools__body {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .tools__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Mỗi sản phẩm kẻ viền phải + dưới; lưới rộng hơn khung 1px
+   nên viền thừa ở mép ngoài bị che mất */
+.products {
+    overflow: hidden;
+}
+
+.products__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 -1px -1px 0;
+}
+
+.products__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    padding: 24px;
+    color: var(--gray-700);
+    font-size: 20px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.products__empty[hidden] {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .products__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .products__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

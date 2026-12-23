@@ -1,0 +1,35 @@
+/* base/reset.css: Reset và style nền cho html, body, a */
+
+/* RESET CƠ BẢN */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--cream);
+    background: var(--dark);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Khi menu đang mở thì khoá cuộn trang phía sau */
+body.menu-open {
+    overflow: hidden;
+}
+
+/* TRANG KHOÁ HỌC (course.html)
+   Dùng lại mọi thứ ở trên (biến, nút, header, footer, responsive).
+   Phần dưới chỉ là những gì riêng của trang này. */
+/* Trang nền sáng: nền kem, chữ tối */
+body.page-light {
+    background: var(--cream);
+    color: var(--dark);
+}

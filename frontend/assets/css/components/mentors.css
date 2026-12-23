@@ -1,0 +1,184 @@
+/* components/mentors.css: Section Mentors */
+
+/* MENTORS (lưới kẻ viền, nền nâu đậm) */
+.mentors {
+    --border: 1px solid var(--gray-900);
+    background: var(--dark);
+    color: var(--cream);
+    padding-bottom: 64px;
+}
+
+.mentors .section-label {
+    color: var(--line);
+}
+
+.mentors__head {
+    padding: 80px var(--pad-x) 32px;
+    border-bottom: var(--border);
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.mentors__title {
+    font-size: clamp(36px, 4.72vw, 68px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: capitalize;
+}
+
+.mentors__text {
+    max-width: 511px;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--gray-300);
+}
+
+/* 3 cột bằng nhau; ảnh lớn hàng 1 chiếm 2 cột */
+.mentors__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.mentors__cell {
+    padding: 24px;
+    border-bottom: var(--border);
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Kẻ dọc: mọi ô trừ ô cuối mỗi hàng */
+.mentors__cell--wide,
+.mentors__cell--empty,
+.mentors__cell--empty + .mentors__cell {
+    border-right: var(--border);
+}
+
+.mentors__cell--wide {
+    grid-column: span 2;
+}
+
+.mentors__cell--caption {
+    justify-content: flex-end;
+}
+
+.mentors__cell--caption .mentor__bio {
+    max-width: none;
+}
+
+@media (max-width: 1024px) {
+    .mentors__head {
+        padding-top: var(--pad-y);
+    }
+
+    .mentors__text {
+        font-size: 18px;
+    }
+
+    .mentors__cell {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    /* Hàng 2 bỏ ô trống → 2 mentor chia đôi */
+    .mentors__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mentors__cell--wide {
+        grid-column: 1 / -1;
+        border-right: 0;
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .mentors__cell--caption {
+        grid-column: 1 / -1;
+    }
+
+    .mentors__cell--empty {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .mentors {
+        padding-bottom: var(--pad-y);
+    }
+
+    .mentors__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mentors__cell,
+    .mentors__cell--empty + .mentors__cell {
+        border-right: 0;
+        padding-inline: var(--pad-x); /* ảnh thẳng lề với tiêu đề */
+    }
+}
+
+/* Ảnh mentor: tỉ lệ Figma 431 × 540, ảnh lớn 912 × 600 */
+.mentor__img {
+    width: 100%;
+    aspect-ratio: 431 / 540;
+    object-fit: cover;
+}
+
+.mentor__img--wide {
+    aspect-ratio: 912 / 600;
+}
+
+.mentor__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    line-height: 1.5;
+}
+
+.mentor__title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.mentor__title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 500;
+}
+
+.mentor__role {
+    font-size: 16px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+}
+
+.mentor__name {
+    font-size: clamp(24px, 2.22vw, 32px);
+    line-height: 1.5;
+}
+
+.mentor__years {
+    flex-shrink: 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: var(--gray-300);
+}
+
+.mentor__bio {
+    max-width: 360px;
+    font-size: 18px;
+    color: var(--gray-300);
+}
+
+@media (max-width: 1024px) {
+    .mentor__bio {
+        font-size: 16px;
+    }
+}

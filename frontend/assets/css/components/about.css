@@ -1,0 +1,107 @@
+/* components/about.css: Section About (Home, Course) */
+
+/* ABOUT US */
+.about {
+    padding: calc(var(--pad-y) + 52px) var(--pad-x) var(--pad-y); /* desktop: 164 48 112 */
+    background: var(--dark);
+}
+
+/* Hàng trên: ảnh bên trái, cụm chữ bên phải, căn theo đáy */
+.about__row {
+    display: flex;
+    align-items: flex-end;
+    gap: min(24px, 1.667vw);
+}
+
+/* Ảnh co theo bề rộng màn hình cùng tỉ lệ với chữ (204/1440 = 14.17vw),
+   tối đa 204×288 như Figma → màn hình nhỏ thì cả hàng thu nhỏ đều nhau */
+.about__img {
+    flex-shrink: 0;
+    width: min(204px, 14.17vw);
+    height: min(288px, 20vw);
+    object-fit: cover;
+    object-position: 38% center; /* khớp khung cắt trong Figma */
+    display: block;
+}
+
+/* Cụm chữ cao bằng ảnh: nhãn ở góc trên phải, tiêu đề ở đáy */
+.about__head {
+    flex: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.about__label {
+    align-self: flex-end;
+    color: var(--gray-300);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* Hai khối chữ lớn dùng chung cỡ chữ */
+.about__lead,
+.about__text {
+    font-weight: 400;
+    font-size: clamp(30px, 4.45vw, 64px);
+    letter-spacing: -0.01em;
+    text-transform: capitalize;
+}
+
+.about__lead {
+    line-height: 1;
+    white-space: nowrap; /* luôn 1 dòng như desktop, không để "Shaving —" rớt xuống */
+}
+
+.about__text {
+    line-height: 1.3;
+    opacity: 0.3; /* khi chưa có JavaScript: cả đoạn mờ như Figma */
+}
+
+/* Hiệu ứng chữ sáng dần khi cuộn */
+/* JS đã tách đoạn thành từng chữ → độ mờ chuyển sang từng chữ */
+.about__text.is-split {
+    opacity: 1;
+}
+
+.about__text .word {
+    opacity: 0.3;
+    transition: opacity 0.4s ease;
+}
+
+.about__text .word.is-lit {
+    opacity: 1;
+}
+
+@media (max-width: 767px) {
+    /* Điện thoại quá hẹp để ảnh + chữ nằm cùng hàng → xếp dọc,
+           ảnh giữ cỡ gốc 204×288, chữ được phép xuống dòng */
+    .about__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    /* Ảnh rộng hết khung, giữ tỉ lệ gốc của file (509 × 339) → không bị cắt */
+    .about__img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 509 / 339;
+    }
+
+    .about__lead {
+        white-space: normal;
+    }
+
+    .about__head {
+        gap: 24px;
+    }
+
+    .about__label {
+        align-self: flex-start;
+        order: -1;
+    }
+}

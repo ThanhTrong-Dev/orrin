@@ -1,0 +1,130 @@
+/* components/filters.css: Bộ lọc */
+
+.filters {
+    padding: 40px 32px 32px var(--pad-x);
+    border-right: 1px solid var(--line);
+}
+
+.filters__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 32px;
+    line-height: 1.5;
+}
+
+.filters__title {
+    font-size: 20px;
+}
+
+.filters__clear {
+    border: 0;
+    background: none;
+    color: var(--gray-800);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.filters__groups {
+    border-bottom: 1px solid var(--dark);
+}
+
+.filters__group {
+    padding: 18px 0;
+    border-top: 1px solid var(--dark);
+}
+
+.filters__group--open {
+    padding-bottom: 24px;
+}
+
+.filters__name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.filters__sign {
+    color: var(--dark);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 34px;
+}
+
+.filters__options {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.filters__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gray-900);
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+/* Ô tick tự vẽ: vuông 14px viền xám, chọn thì tô nâu đậm */
+.filters__box {
+    appearance: none;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--gray-400);
+    cursor: pointer;
+}
+
+.filters__box:checked {
+    border-color: var(--dark);
+    background: var(--dark);
+}
+
+.filters__count {
+    color: var(--gray-700);
+}
+
+/* Bộ lọc, hình bấm được, trang trống (điều khiển bởi script.js mục 11) */
+.filters__options[hidden] {
+    display: none; /* các khối này có display riêng nên phải nói rõ mới ẩn được */
+}
+
+button.filters__name {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .filters {
+        padding-top: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Bộ lọc nằm trên lưới sản phẩm, lựa chọn chia 2 cột cho ngắn */
+    .filters {
+        padding: 24px var(--pad-x);
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .filters__head {
+        padding-bottom: 20px;
+    }
+
+    .filters__options {
+        grid-template-columns: 1fr 1fr;
+    }
+}

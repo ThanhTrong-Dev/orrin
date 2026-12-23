@@ -1,0 +1,46 @@
+/* components/stepper.css: Nút tăng/giảm số lượng */
+
+.stepper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 64px;
+    border: 1px solid var(--gray-800);
+    font-size: 18px;
+}
+
+.stepper button {
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.stepper button:hover {
+    background-color: var(--hover-tint);
+}
+
+.stepper__value {
+    place-self: center;
+}
+
+.stepper button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+@media (max-width: 767px) {
+    .stepper {
+        height: 59px;
+    }
+}
+
+/* Nút − 1 + cỡ nhỏ */
+/* Cố ý đặt sau media query: rule này đè lên giá trị trong media ở trên */
+.stepper--sm {
+    width: 96px;
+    height: 36px;
+    border-color: var(--gray-400);
+    font-size: 16px;
+}

@@ -37,6 +37,8 @@ Figma đã vẽ lại theo luồng mới: nav mới (Course, Shaving Kits, About
 - **Thư mục:** đã dời ra khỏi OneDrive sang `C:\Dev\orrin`.
 - **Chữ trên web:** tạm làm đúng theo Figma. 2 câu cũ nói "mua khoá học riêng" (Home phần "The Kit", testimonial Leo T. ở Course; khung Figma node 4234:1890) **giữ nguyên**, chờ bạn bàn lại rồi mới sửa cả Figma lẫn code.
 - **Thứ tự làm (chốt 2026-12-23):** Giai đoạn 1–3 dọn cấu trúc, giao diện giữ nguyên 100% → **Giai đoạn 3.5** dựng giao diện theo Figma mới → Giai đoạn 4 (HTML, SEO, đồng bộ nav/footer) → back-end. Đẩy lên GitHub để sau cùng.
+- **Chế độ xem thử admin (chốt 2026-12-23):** người xem bấm "View as store owner" thì dùng được trang admin như thật: mở form, gõ, bấm Save/Delete. Khi bấm thì hiện "Preview mode, changes are not saved". Server luôn chặn việc ghi vào database ở chế độ này, chỉ tài khoản chủ shop mới sửa thật. Mục đích: cho nhà tuyển dụng thấy logic bên trong, không chỉ giao diện.
+  - *Đề xuất, chờ duyệt:* ở chế độ xem thử, server vẫn chạy kiểm tra dữ liệu thật (sai thì báo lỗi từng ô) rồi mới từ chối lưu, để người xem thấy cả phần validate.
 - **Git:** tên commit `ThanhTrong`, email ẩn danh noreply của GitHub (chỉ đặt trong repo này, không dùng Gmail thật).
 
 ---
@@ -692,7 +694,7 @@ Vai trò từng phần:
 
 ### ☐ Giai đoạn 11: Dashboard admin
 - **Việc làm:** viết endpoint 3.6; làm `admin.html` theo 4 màn hình Figma đã thiết kế.
-- **Định nghĩa hoàn thành:** tài khoản thường gọi `/api/admin/*` bị 403; admin đổi trạng thái đơn và sửa giá sản phẩm được.
+- **Định nghĩa hoàn thành:** tài khoản thường gọi `/api/admin/*` bị 403; admin đổi trạng thái đơn và sửa giá sản phẩm được; chế độ xem thử bấm được mọi nút, hiện "Preview mode, changes are not saved", và database không đổi (kể cả khi gửi request thẳng tới API).
 
 ### ☐ Giai đoạn 12 (tuỳ chọn): Form free lesson và email
 - **Việc làm:** lưu đăng ký vào `free_lesson_signups`; gửi email bài học, kèm quên mật khẩu, bằng Resend nếu bạn muốn (Q12).

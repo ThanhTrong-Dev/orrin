@@ -1,0 +1,108 @@
+# Nhật ký dự án Orrin
+
+Mỗi ngày làm việc ghi một mục, ngày mới nhất ở trên cùng.
+Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này chỉ tóm tắt.
+
+---
+
+## 2026-12-23
+
+### Hôm nay đã làm được gì
+
+**Chuẩn bị (Giai đoạn 0)**
+- Dời dự án ra khỏi OneDrive sang `C:\Dev\orrin`. Có bản sao lưu zip ở `C:\Dev\orrin-backup-2026-12-23.zip`.
+- Cài Node.js v26.15.1.
+- Tạo kho Git trên nhánh `main`, kèm `.gitignore`, `.editorconfig`, `.gitattributes`.
+- Commit đứng tên email ẩn danh của GitHub (noreply), nên email thật không lộ ra khi đẩy code lên.
+- GitHub đã bật "Keep my email addresses private" và "Block command line pushes that expose my email".
+- **Chưa đẩy lên GitHub.** Việc này để làm sau cùng.
+
+**Giai đoạn 1: sắp lại thư mục**
+- Code giao diện nằm trong `frontend/`. Ảnh nằm trong `frontend/assets/images/`, font nằm trong `frontend/assets/fonts/`.
+- Live Server mở thư mục `/frontend`.
+- Xoá các file không dùng, đã được ông duyệt trước.
+
+**Giai đoạn 2: tách CSS**
+- Tách `style.css` thành 35 file nhỏ theo nhóm: `base`, `layout`, `components`, `pages`.
+- Mỗi trang chỉ nạp file nó cần. Trước đây trang nào cũng nạp cả 134 KB.
+- Đưa các màu viết cứng vào `tokens.css`.
+- Sau khi tách thì xoá `style.css`.
+
+**Giai đoạn 3: tách JS**
+- Tách `script.js` (1.620 dòng) và `products.js` thành 25 file trong `frontend/assets/js/`. Mỗi trang chỉ cần một dòng nạp `main.js`.
+- Mỗi chức năng là một file riêng, gồm giỏ hàng, checkout, lọc sản phẩm, gallery, menu, v.v.
+- Không còn biến toàn cục.
+- Dữ liệu chỉ đi qua `services/`, nên lúc nối back-end chỉ cần sửa chỗ đó.
+- Sau khi tách thì xoá `script.js` và `products.js`.
+
+**Đổi thụt lề**
+- Toàn bộ code giao diện chuyển từ thụt 4 dấu cách sang 2 dấu cách.
+- Lần đổi này chỉ thay dấu cách, không đụng ký tự nào khác.
+
+**Bộ công cụ kiểm tra** (thư mục `tools/`, cách dùng xem [tools/README.md](tools/README.md))
+- `smoke.mjs`: mở mọi trang để bắt lỗi console, ảnh hỏng và file 404.
+- `e2e.mjs`: chạy 50 bước bấm thử như người dùng thật, gồm giỏ hàng, checkout, mã giảm giá, lọc, gallery, menu, form.
+- `style-snapshot.mjs` và `style-compare.mjs`: lưu style đã tính của mọi phần tử ở 11 bề rộng màn hình rồi so hai lần lưu. Dùng để chứng minh giao diện không đổi.
+
+**Kết quả kiểm tra sau mỗi giai đoạn**
+- Giao diện: 0 thuộc tính khác so với bản gốc.
+- Chức năng: 50/50 bước đạt.
+- Không lỗi console, không có file 404.
+
+**Đã chốt với ông**
+- Thứ tự làm: dọn cấu trúc (xong) → giao diện Figma mới → HTML/SEO → back-end → đẩy GitHub sau cùng.
+- Chữ trên web làm đúng như Figma. Riêng 2 câu "khóa học bán riêng" (Home "The Kit" và lời khen của Leo T.) giữ nguyên chờ ông bàn với bạn.
+- Mở web là vào Home, khách đi đâu tuỳ ý, mua hàng không cần đăng nhập.
+- Chế độ xem admin ("View as store owner"):
+  - Bấm được mọi thứ như admin thật.
+  - Khi lưu hoặc xoá, server vẫn kiểm tra dữ liệu đầy đủ rồi mới từ chối, báo "Preview mode, changes are not saved".
+  - Mục đích là cho nhà tuyển dụng thấy logic bên trong, không chỉ giao diện.
+- Nút "Exit preview": mới ghi tạm, gần cuối dự án xem lại.
+
+### Lịch sử commit hôm nay (cũ → mới)
+1. `chore: initial snapshot`: bản gốc trước khi sửa.
+2. Vài commit `docs:` cho kế hoạch.
+3. `refactor: move front-end into frontend/ and tidy asset paths`: Giai đoạn 1.
+4. `refactor(css): split stylesheet into base/layout/components/pages`: Giai đoạn 2.
+5. `chore: remove unused style.css`
+6. `chore(tools): add smoke check and computed-style snapshot tools`
+7. `test: add functional end-to-end checks`
+8. `refactor(js): convert script.js into ES modules`: Giai đoạn 3.
+9. `style: switch indentation from 4 to 2 spaces`
+
+### Việc ông cần làm
+- [ ] Khởi động lại VS Code. Sau đó terminal mới tìm thấy lệnh `node` và Live Server mới mở đúng thư mục `/frontend`.
+- [ ] Bấm Go Live và thử: thêm vào giỏ, đổi số lượng, checkout, lọc sản phẩm, gallery, menu trên điện thoại.
+
+### Tiếp theo là làm gì
+
+**Bước kế tiếp: Giai đoạn 3.5, làm giao diện theo Figma mới** (chờ ông đồng ý)
+- Nav mới: Course, Shaving Kits, About us, Free lesson, Log in, giỏ hàng.
+- Thêm 3 trang mới:
+  - About;
+  - Log in, có 2 nút "View as student" và "View as store owner" (chưa chạy thật);
+  - Order confirmed.
+- Chỉnh các trang cũ cho khớp Figma.
+- Làm từng trang một, xong trang nào dừng cho ông duyệt trang đó.
+
+**Sau đó**
+- Giai đoạn 4: HTML sạch, thẻ SEO (Open Graph), ảnh tải chậm (lazy), đồng bộ nav/footer giữa các trang.
+- Giai đoạn 5–8: back-end (Node.js + Express + PostgreSQL), API sản phẩm, giỏ hàng, lưu đơn hàng vào database.
+- Giai đoạn 9: đăng nhập admin và chế độ xem thử.
+- Giai đoạn 10: Lesson Player (giao diện demo).
+- Giai đoạn 11: trang quản lý sản phẩm cho admin.
+- Giai đoạn cuối: README, đưa lên mạng (Render + Neon, miễn phí), đẩy lên GitHub.
+
+### Câu hỏi còn chờ ông trả lời
+- **Trước Giai đoạn 4:**
+  - Q6: cách đồng bộ nav/footer giữa các trang.
+  - Q11: các link `href="#"` chưa có trang thì ẩn đi hay trỏ về một trang "Coming soon".
+- **2 câu "khóa học bán riêng":** sửa hay giữ nguyên, chờ ông bàn với bạn.
+- **Trước khi đẩy lên GitHub:** thư mục `fonts/` đang chứa Sequel Sans, font có bản quyền. Cần quyết định bỏ font này ra khỏi repo hay thay font khác.
+- **Trước phần back-end:**
+  - Q4: khách có được đặt hàng mà không cần đăng nhập không.
+  - Q5: khóa học bán kèm kit hay bán riêng.
+  - Q7: thẻ sản phẩm ở trang Shaving Kits tạo bằng JS hay giữ HTML tĩnh.
+  - Q12: gửi email.
+  - Q14: nơi để video.
+  - Q15: ngôn ngữ của README.

@@ -2,6 +2,7 @@
 
 Straight-razor course + shaving-kit shop. Personal portfolio demo.
 The full plan, status and decisions live in [REFACTOR.md](REFACTOR.md) (read section 0 first).
+Daily log for the user (Vietnamese): [NHAT-KY.md](NHAT-KY.md), newest day on top.
 
 ## Stack
 - Front-end: plain HTML / CSS / JS. No framework, no build tool.

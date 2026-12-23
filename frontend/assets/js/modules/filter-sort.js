@@ -1,0 +1,170 @@
+/* ==========================================================
+   TRANG SHAVING KITS — BỘ LỌC + PHÂN TRANG
+   - Cùng 1 nhóm: tick nhiều ô = lấy tất cả các ô đó (Razors hoặc Brushes).
+   - Khác nhóm: phải đúng cả hai (Razors và dưới $50).
+   - "All" luôn được tick khi không chọn loại nào.
+   ========================================================== */
+
+import { reduceMotion } from "../utils/motion.js";
+
+export function initFilterSort() {
+    const filters = document.querySelector(".filters");
+
+    if (!filters) return;
+
+    const PER_PAGE = 9;  // số sản phẩm mỗi trang
+    const MIN_PAGES = 3; // chưa đủ sản phẩm vẫn giữ 3 trang (trang trống hiện "coming soon")
+
+    const tools = document.querySelector("#tools");
+    const products = [...tools.querySelectorAll(".product")];
+    const boxes = [...filters.querySelectorAll(".filters__box")];
+    const allBox = boxes.find((box) => box.value === "all");
+    const categoryBoxes = boxes.filter((box) => box.name === "category" && box !== allBox);
+    const countText = tools.querySelector(".store-head__count");
+    const emptyText = tools.querySelector(".products__empty");
+    const pagination = tools.querySelector(".pagination");
+    const pageLinks = [...pagination.querySelectorAll("[data-page]")];
+    let page = 1;
+    let pages = 1;
+
+    // Sản phẩm có khớp với 1 ô lọc không
+    function matches(product, box) {
+        if (box.value === "all") return true;
+        if (box.name === "price") {
+            const [min, max] = box.value.split("-").map(Number);
+            const price = Number(product.dataset.price);
+            return price >= min && price <= max;
+        }
+        return product.dataset[box.name] === box.value; // data-category / data-stock
+    }
+
+    function render() {
+        const ticked = boxes.filter((box) => box.checked);
+        const filtering = ticked.some((box) => box !== allBox);
+
+        const found = products.filter((product) =>
+            ["category", "price", "stock"].every((group) => {
+                const inGroup = ticked.filter((box) => box.name === group);
+                return inGroup.length === 0 || inGroup.some((box) => matches(product, box));
+            })
+        );
+
+        pages = Math.max(Math.ceil(found.length / PER_PAGE), filtering ? 1 : MIN_PAGES);
+        page = Math.min(page, pages);
+
+        // Chỉ hiện sản phẩm thuộc trang đang xem
+        const visible = found.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+        products.forEach((product) => { product.hidden = !visible.includes(product); });
+
+        countText.textContent = found.length + (found.length === 1 ? " product" : " products");
+        emptyText.hidden = visible.length > 0;
+        emptyText.textContent = filtering ? "No products match these filters." : "More tools coming soon.";
+
+        // Nút trang: ẩn trang thừa, đánh dấu trang đang xem, mờ Previous / Next khi hết đường
+        pagination.hidden = pages === 1;
+        pageLinks.forEach((link) => {
+            const to = link.dataset.page;
+            if (to === "prev" || to === "next") {
+                link.setAttribute("aria-disabled", String(to === "prev" ? page === 1 : page === pages));
+                return;
+            }
+            const current = Number(to) === page;
+            link.hidden = Number(to) > pages;
+            link.classList.toggle("is-current", current);
+            if (current) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+        });
+    }
+
+    // Số trong ngoặc sau mỗi ô = số sản phẩm thật
+    boxes.forEach((box) => {
+        const total = products.filter((product) => matches(product, box)).length;
+        box.closest(".filters__option").querySelector(".filters__count").textContent = `(${total})`;
+
+        box.addEventListener("change", () => {
+            if (box === allBox) categoryBoxes.forEach((other) => { other.checked = false; });
+            allBox.checked = !categoryBoxes.some((other) => other.checked);
+            page = 1;
+            render();
+        });
+    });
+
+    filters.querySelector(".filters__clear").addEventListener("click", () => {
+        boxes.forEach((box) => { box.checked = box === allBox; });
+        page = 1;
+        render();
+    });
+
+    // Mở / đóng từng nhóm lọc
+    filters.querySelectorAll(".filters__name").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const open = btn.getAttribute("aria-expanded") !== "true";
+            btn.setAttribute("aria-expanded", String(open));
+            btn.querySelector(".filters__sign").textContent = open ? "–" : "+";
+            btn.closest(".filters__group").classList.toggle("filters__group--open", open);
+            btn.nextElementSibling.hidden = !open;
+        });
+    });
+
+    pageLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const to = link.dataset.page;
+            const next = to === "prev" ? page - 1 : to === "next" ? page + 1 : Number(to);
+            if (next < 1 || next > pages || next === page) return;
+            page = next;
+            render();
+            tools.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        });
+    });
+
+    /* --- Sort by: bấm nút → hiện danh sách, chọn 1 cách sắp xếp --- */
+    const sortBtn = tools.querySelector(".sort-btn");
+    const sortMenu = tools.querySelector(".sort__menu");
+    const sortValue = sortBtn.querySelector(".sort-btn__value");
+    const grid = tools.querySelector(".products__grid");
+    const popularOrder = [...products]; // thứ tự gốc trong HTML = "Most popular"
+    const price = (product) => Number(product.dataset.price);
+
+    function setSortMenu(open) {
+        sortMenu.hidden = !open;
+        sortBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    sortBtn.addEventListener("click", () => setSortMenu(sortMenu.hidden));
+
+    sortMenu.querySelectorAll("[data-sort]").forEach((option) => {
+        option.addEventListener("click", () => {
+            const how = option.dataset.sort;
+            const sorted = [...popularOrder];
+            if (how === "low") sorted.sort((a, b) => price(a) - price(b));
+            if (how === "high") sorted.sort((a, b) => price(b) - price(a));
+
+            products.splice(0, products.length, ...sorted); // bộ lọc + phân trang dùng thứ tự mới
+            grid.append(...sorted);                           // đổi thứ tự thẻ trên trang
+
+            sortMenu.querySelectorAll("[data-sort]").forEach((other) => {
+                other.setAttribute("aria-pressed", String(other === option));
+            });
+            sortValue.textContent = option.textContent;
+            setSortMenu(false);
+            sortBtn.focus();
+            page = 1;
+            render();
+        });
+    });
+
+    // Bấm ra ngoài hoặc nhấn Esc → đóng danh sách
+    document.addEventListener("click", (e) => {
+        if (!sortMenu.hidden && !e.target.closest(".sort")) setSortMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !sortMenu.hidden) {
+            setSortMenu(false);
+            sortBtn.focus();
+        }
+    });
+
+    render();
+    window.addEventListener("pageshow", render); // Back về trang: trình duyệt có thể nhớ các ô đã tick
+}

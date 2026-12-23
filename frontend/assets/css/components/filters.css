@@ -90,7 +90,7 @@
     color: var(--gray-700);
 }
 
-/* Bộ lọc, hình bấm được, trang trống (điều khiển bởi script.js mục 11) */
+/* Bộ lọc, hình bấm được, trang trống (điều khiển bởi modules/filter-sort.js) */
 .filters__options[hidden] {
     display: none; /* các khối này có display riêng nên phải nói rõ mới ẩn được */
 }

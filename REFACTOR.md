@@ -1,6 +1,6 @@
 # REFACTOR.md: Kế hoạch tái cấu trúc và xây back-end cho Orrin
 
-> Trạng thái: **xong Giai đoạn 2 (2026-12-23), chờ duyệt trước Giai đoạn 3**.
+> Trạng thái: **xong Giai đoạn 3 (2026-12-23), chờ duyệt trước Giai đoạn 3.5**.
 > Ngày audit: 2026-12-18. Cập nhật: 2026-12-23 (xem mục 0, các quyết định mới ở đó thay cho phần cũ nếu khác nhau).
 > Cách đọc: mục 1 là hiện trạng, mục 2–5 là đề xuất, mục 6 là lộ trình làm, mục 9 là những câu bạn cần trả lời trước.
 
@@ -470,12 +470,14 @@ orrin/
 │       │                    kit-detail.css · checkout.css · (sau này: account.css · admin.css)
 │       ├── js/
 │       │   ├── main.js              ← điểm vào duy nhất (type="module"), gọi init của từng module
-│       │   ├── modules/     nav.js · sticky-nav.js · reveal.js · process.js · carousel.js
+│       │   ├── modules/     nav.js · sticky-nav.js · reveal.js · touch.js · process.js · carousel.js
 │       │   │                timeline.js · lessons.js · accordion.js · compare-scroll.js
 │       │   │                free-lesson-form.js · product-detail.js · gallery.js
-│       │   │                cart.js · filter-sort.js · checkout.js
-│       │   ├── services/    api.js  ← MỌI lệnh gọi back-end đi qua đây
-│       │   └── utils/       money.js · dom.js (tạo phần tử, escape) · storage.js
+│       │   │                cart.js · cart-lines.js · filter-sort.js · checkout.js
+│       │   ├── services/    api.js  ← MỌI lệnh lấy dữ liệu đi qua đây (Giai đoạn 6 đổi sang fetch)
+│       │   │                cart.js ← dữ liệu giỏ + tính tiền (Giai đoạn 7 chuyển lên server)
+│       │   ├── data/        products.js ← 12 sản phẩm, tạm tới Giai đoạn 6
+│       │   └── utils/       money.js · dom.js (el(): tạo phần tử, không dùng innerHTML) · motion.js
 │       ├── fonts/           sequel-sans-roman.otf · sequel-sans-medium.ttf
 │       ├── images/          hero/ · about/ · features/ · process/ · curriculum/ · guarantee/
 │       │                    shop/ · products/ · course/ · testimonials/ · footer/ · icons/ · logo/
@@ -658,7 +660,7 @@ Vai trò từng phần:
   - **Kiểm tra:** so "style đã tính" của mọi phần tử (kể cả `::before/::after`) trước/sau ở 7 trang × 11 bề rộng (1440 → 320, cả 900×450) × trạng thái thường / hover-focus / menu-accordion-giỏ hàng mở / máy cảm ứng: **0 thuộc tính khác**, 0 lỗi JS, 0 file 404.
   - **Chưa làm:** đổi thụt lề 4 → 2 (chờ Q10); token cho cỡ chữ và thời gian chuyển động (để sau, không bắt buộc); xoá `style.css` (không còn trang nào nạp, chờ bạn duyệt xoá).
 
-### ☐ Giai đoạn 3: Chuyển JS sang ES modules
+### ☑ Giai đoạn 3: Chuyển JS sang ES modules (xong 2026-12-23)
 - **Mục tiêu:** script.js và products.js thành các module theo mục 4.
 - **Việc làm:**
   - Mỗi mục trong script.js thành một module có `init()`, gọi từ `main.js`.
@@ -673,6 +675,17 @@ Vai trò từng phần:
   - Chạy lại toàn bộ bài test cũ (giỏ hàng, checkout, gallery, lọc/sắp xếp, timeline, carousel, menu).
   - `window` không còn biến riêng của dự án.
 - **Commit:** `refactor(js): convert script.js into ES modules`
+- **Kết quả:**
+  - `script.js` (1.620 dòng) và `products.js` thành 25 file trong `frontend/assets/js/`. Mọi trang nạp một dòng `<script type="module" src="assets/js/main.js">`.
+  - Mỗi module `export function initX()`, tự bỏ qua khi trang không có phần tử của nó. `main.js` gọi theo đúng thứ tự cũ.
+  - `kitProduct` toàn cục → `initProductDetail()` trả sản phẩm, `main.js` đưa cho `initCart(pageProduct)`.
+  - 3 chỗ `innerHTML` (danh sách món, bảng giỏ, món gợi ý) đổi sang hàm `el()` trong `utils/dom.js`: chữ luôn đi qua `textContent`.
+  - `services/api.js` có `getProducts()` (async sẵn), đang đọc `data/products.js`. `services/cart.js` gom dữ liệu giỏ và cách tính tiền.
+  - Đã giữ hiện tượng không "nháy" ở kit-detail: script nhỏ trong `<head>` vẫn ẩn trang, `product-detail.js` điền xong mới hiện.
+  - **Kiểm tra:**
+    - Thêm `tools/e2e.mjs`: 50 bước bấm thử (giỏ hàng, checkout, mã giảm giá, báo lỗi form, 2 bước trên mobile, lọc/sắp xếp/phân trang, gallery, timeline, carousel, menu, nav dính, accordion, form free lesson). Code cũ 50/50, code mới 50/50.
+    - So style đã tính trước/sau (7 trang × 16 tổ hợp): 0 thuộc tính khác. `tools/smoke.mjs`: 0 lỗi console, 0 file 404.
+    - `window` không còn biến của dự án (code cũ: 26–27 tên như `readCart`, `nav`, `PRODUCTS`, `kitProduct`).
 
 ### ☐ Giai đoạn 3.5: Giao diện theo Figma mới (thêm 2026-12-23)
 - **Mục tiêu:** front-end khớp trang "UI Design" trong Figma (bỏ qua Wireframes và layer "Old (unused)"). Chỉ giao diện, chưa có back-end.

@@ -108,7 +108,7 @@
    phía trên màn hình (is-hidden), có nền để chữ không chìm vào nội dung.
    3. Lăn lên → bỏ "is-hidden" → nav trượt xuống. Lăn xuống tiếp → trượt lên giấu đi.
    4. Lăn về tận đầu trang → bỏ "is-sticky", nav trở lại nằm yên như ban đầu.
-   (JS: script.js mục 4b) */
+   (JS: modules/sticky-nav.js) */
 /* Nền luôn mờ dần (0.25s) khi xuất hiện / biến mất */
 .nav {
     transition: background-color 0.25s ease, box-shadow 0.25s ease;

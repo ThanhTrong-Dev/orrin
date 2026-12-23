@@ -2,322 +2,322 @@
 
 /* LESSONS (video dính + danh sách bài) */
 .lessons {
-    padding: var(--pad-y) var(--pad-x);
-    display: grid;
-    grid-template-columns: minmax(0, 456px) minmax(0, 658px);
-    justify-content: space-between;
-    align-items: start;
-    gap: 48px;
+  padding: var(--pad-y) var(--pad-x);
+  display: grid;
+  grid-template-columns: minmax(0, 456px) minmax(0, 658px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 48px;
 }
 
 /* Video cột trái: dính ở mép trên khi cuộn qua danh sách */
 .lessons__video {
-    position: sticky;
-    top: 48px;
-    aspect-ratio: 456 / 596;
-    overflow: hidden;
+  position: sticky;
+  top: 48px;
+  aspect-ratio: 456 / 596;
+  overflow: hidden;
 }
 
 .lessons__video > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Lớp tối 20% */
 .lessons__video::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--overlay-20);
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-20);
+  pointer-events: none;
 }
 
 .lessons__play {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 1;
-    width: clamp(56px, 5.83vw, 84px);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    transition: transform 0.3s ease;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: clamp(56px, 5.83vw, 84px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
 .lessons__play img {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 }
 
 .lessons__play:hover {
-    transform: translate(-50%, -50%) scale(1.08);
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 /* Nhãn "Now playing" ở góc dưới trái */
 .lessons__caption {
-    position: absolute;
-    left: 17.5px;
-    bottom: 17.5px;
-    z-index: 1;
-    max-width: calc(100% - 35px);
-    padding: 10.5px 14px;
-    background: var(--overlay-85);
+  position: absolute;
+  left: 17.5px;
+  bottom: 17.5px;
+  z-index: 1;
+  max-width: calc(100% - 35px);
+  padding: 10.5px 14px;
+  background: var(--overlay-85);
 
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .lessons__now {
-    font-size: 12.26px;
-    line-height: 1.5;
-    text-transform: uppercase;
-    color: var(--gray-200);
+  font-size: 12.26px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--gray-200);
 }
 
 .lessons__now-title {
-    font-size: 15.77px;
-    line-height: 1.4;
-    color: var(--white);
+  font-size: 15.77px;
+  line-height: 1.4;
+  color: var(--white);
 }
 
 .lessons__body {
-    display: flex;
-    flex-direction: column;
-    gap: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
 }
 
 .lessons__head {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
 .lessons__titles {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .lessons__title {
-    font-size: clamp(40px, 6.11vw, 88px);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
+  font-size: clamp(40px, 6.11vw, 88px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
 }
 
 .lessons__text {
-    max-width: 617px;
-    font-size: 20px;
-    line-height: 1.5;
-    color: var(--gray-900);
+  max-width: 617px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--gray-900);
 }
 
 @media (max-width: 1024px) {
-    .lessons {
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-        gap: 32px;
-    }
+  .lessons {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 32px;
+  }
 
-    .lessons__body {
-        gap: 40px;
-    }
+  .lessons__body {
+    gap: 40px;
+  }
 
-    .lessons__head {
-        gap: 24px;
-    }
+  .lessons__head {
+    gap: 24px;
+  }
 
-    .lessons__text {
-        font-size: 18px;
-    }
+  .lessons__text {
+    font-size: 18px;
+  }
 }
 
 @media (max-width: 767px) {
-    /* Video lên trên (không dính), danh sách bên dưới */
-    .lessons {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
+  /* Video lên trên (không dính), danh sách bên dưới */
+  .lessons {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
 
-    .lessons__video {
-        position: relative;
-        top: auto;
-    }
+  .lessons__video {
+    position: relative;
+    top: auto;
+  }
 }
 
 /* Danh sách bài: kẻ ngang 1px giữa các bài */
 .lesson-list {
-    list-style: none;
-    border-bottom: 1px solid var(--line);
+  list-style: none;
+  border-bottom: 1px solid var(--line);
 }
 
 .lesson-list li {
-    border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 
 .lesson {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-    padding: 28px 0;
-    background: none;
-    border: 0;
-    color: var(--dark);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  padding: 28px 0;
+  background: none;
+  border: 0;
+  color: var(--dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .lesson__tags {
-    display: flex;
-    gap: 8px;
+  display: flex;
+  gap: 8px;
 }
 
 .lesson__row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
 }
 
 .lesson__name {
-    display: flex; /* số bên trái, tên dài xuống hàng vẫn thẳng cột */
-    font-size: clamp(18px, 1.67vw, 24px);
-    line-height: 1.2;
-    transition: transform 0.3s ease;
+  display: flex; /* số bên trái, tên dài xuống hàng vẫn thẳng cột */
+  font-size: clamp(18px, 1.67vw, 24px);
+  line-height: 1.2;
+  transition: transform 0.3s ease;
 }
 
 .lesson__num {
-    flex-shrink: 0;
-    min-width: 2.2em; /* chừa khoảng như "01   " trong Figma */
+  flex-shrink: 0;
+  min-width: 2.2em; /* chừa khoảng như "01   " trong Figma */
 }
 
 .lesson__meta {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    color: var(--gray-800);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--gray-800);
 }
 
 .lesson__time {
-    font-size: 16px;
-    line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .lesson__icon {
-    font-size: 24px;
-    line-height: 1;
-    color: var(--dark);
-    transition: transform 0.3s ease;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--dark);
+  transition: transform 0.3s ease;
 }
 
 /* Rê chuột: tên bài nhích sang phải; bài đang phát: dấu + xoay thành × */
 .lesson:hover .lesson__name {
-    transform: translateX(8px);
+  transform: translateX(8px);
 }
 
 .lesson.is-active .lesson__icon {
-    transform: rotate(45deg);
+  transform: rotate(45deg);
 }
 
 @media (max-width: 1024px) {
-    .lesson {
-        padding: 20px 0;
-        gap: 10px;
-    }
+  .lesson {
+    padding: 20px 0;
+    gap: 10px;
+  }
 
-    .lesson__meta {
-        gap: 12px;
-    }
+  .lesson__meta {
+    gap: 12px;
+  }
 }
 
 @media (max-width: 767px) {
-    .lesson__name {
-        font-size: 18px;
-    }
+  .lesson__name {
+    font-size: 18px;
+  }
 
-    .lesson__time {
-        font-size: 14px;
-    }
+  .lesson__time {
+    font-size: 14px;
+  }
 }
 
 .learn__num {
-    margin-bottom: 12px;
-    color: var(--gray-700);
-    font-size: 14px;
+  margin-bottom: 12px;
+  color: var(--gray-700);
+  font-size: 14px;
 }
 
 .learn__name {
-    margin-bottom: 12px;
-    font-weight: 400;
-    font-size: 24px;
-    line-height: 1.4;
+  margin-bottom: 12px;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.4;
 }
 
 .learn {
-    padding: 24px 24px 48px;
+  padding: 24px 24px 48px;
 }
 
 .learn:first-child {
-    padding-left: var(--pad-x);
+  padding-left: var(--pad-x);
 }
 
 .learn:last-child {
-    padding-right: var(--pad-x);
+  padding-right: var(--pad-x);
 }
 
 .learn + .learn {
-    border-left: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
 .learn__img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 415 / 300;
-    margin-bottom: 36px;
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  aspect-ratio: 415 / 300;
+  margin-bottom: 36px;
+  object-fit: cover;
 }
 
 .learn__text {
-    color: var(--gray-700);
-    font-size: 18px;
-    line-height: 1.5;
+  color: var(--gray-700);
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 @media (max-width: 1024px) {
-    .learn {
-        padding: 16px 16px 40px;
-    }
+  .learn {
+    padding: 16px 16px 40px;
+  }
 
-    .learn__img {
-        margin-bottom: 24px;
-    }
+  .learn__img {
+    margin-bottom: 24px;
+  }
 
-    .learn__name {
-        font-size: 20px;
-    }
+  .learn__name {
+    font-size: 20px;
+  }
 
-    .learn__text {
-        font-size: 16px;
-    }
+  .learn__text {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 767px) {
-    .learn,
-    .learn:first-child,
-    .learn:last-child {
-        padding: 12px 12px 32px; /* card mobile: đệm 12px */
-    }
+  .learn,
+  .learn:first-child,
+  .learn:last-child {
+    padding: 12px 12px 32px; /* card mobile: đệm 12px */
+  }
 
-    .learn + .learn {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-    }
+  .learn + .learn {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }

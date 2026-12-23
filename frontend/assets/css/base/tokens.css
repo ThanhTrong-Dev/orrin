@@ -2,64 +2,64 @@
 
 /* BIẾN MÀU & FONT (lấy từ Figma) */
 :root {
-    --cream: #f9f7f3;
-    --dark: #1c130d;
-    --lime-pastel: #f6f9ad;
-    --brown: #2d2926;
-    --gray-300: #bab9b7;
-    --gray-200: #cccac8;
-    --line: #d1d0cf;
-    --gray-700: #656260;
-    --gray-800: #524e4c;
-    --gray-900: #3f3b38;
+  --cream: #f9f7f3;
+  --dark: #1c130d;
+  --lime-pastel: #f6f9ad;
+  --brown: #2d2926;
+  --gray-300: #bab9b7;
+  --gray-200: #cccac8;
+  --line: #d1d0cf;
+  --gray-700: #656260;
+  --gray-800: #524e4c;
+  --gray-900: #3f3b38;
 
-    /* Màu phụ: gom từ các giá trị lặp lại trong CSS, đặt tên theo độ sáng */
-    --white: #fff;
-    --gray-100: #e8e7e7;
-    --gray-400: #b4b0ad;
-    --gray-500: #a4a2a1;
-    --gray-600: #9c9793;
-    --brown-600: #433a34;
-    --error: #a3341f;   /* viền + chữ báo lỗi trong form */
+  /* Màu phụ: gom từ các giá trị lặp lại trong CSS, đặt tên theo độ sáng */
+  --white: #fff;
+  --gray-100: #e8e7e7;
+  --gray-400: #b4b0ad;
+  --gray-500: #a4a2a1;
+  --gray-600: #9c9793;
+  --brown-600: #433a34;
+  --error: #a3341f;   /* viền + chữ báo lỗi trong form */
 
-    /* Màu tối có độ trong: lớp phủ trên ảnh/video, bóng đổ, nền hover */
-    --overlay-0: rgba(28, 19, 12, 0);
-    --overlay-15: rgba(28, 19, 12, 0.15);
-    --overlay-20: rgba(28, 19, 12, 0.2);
-    --overlay-30: rgba(28, 19, 12, 0.3);
-    --overlay-60: rgba(28, 19, 12, 0.6);
-    --overlay-85: rgba(28, 19, 12, 0.85);
-    --backdrop: rgba(28, 19, 13, 0.55);     /* nền mờ phía sau bảng giỏ hàng */
-    --video-shade: rgba(0, 0, 0, 0.25);     /* lớp đen 25% trên video Process */
-    --hover-tint: rgba(82, 78, 76, 0.08);   /* nền nhạt khi rê chuột */
+  /* Màu tối có độ trong: lớp phủ trên ảnh/video, bóng đổ, nền hover */
+  --overlay-0: rgba(28, 19, 12, 0);
+  --overlay-15: rgba(28, 19, 12, 0.15);
+  --overlay-20: rgba(28, 19, 12, 0.2);
+  --overlay-30: rgba(28, 19, 12, 0.3);
+  --overlay-60: rgba(28, 19, 12, 0.6);
+  --overlay-85: rgba(28, 19, 12, 0.85);
+  --backdrop: rgba(28, 19, 13, 0.55);     /* nền mờ phía sau bảng giỏ hàng */
+  --video-shade: rgba(0, 0, 0, 0.25);     /* lớp đen 25% trên video Process */
+  --hover-tint: rgba(82, 78, 76, 0.08);   /* nền nhạt khi rê chuột */
 
-    /* Figma dùng Sequel Sans + Reckless (font trả phí).
-       Chưa có file font thì trình duyệt dùng font dự phòng phía sau. */
-    --font-sans: "Sequel Sans", "Inter", "Helvetica Neue", Arial, sans-serif;
-    --font-serif: "Reckless", Georgia, "Times New Roman", serif;
+  /* Figma dùng Sequel Sans + Reckless (font trả phí).
+     Chưa có file font thì trình duyệt dùng font dự phòng phía sau. */
+  --font-sans: "Sequel Sans", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Reckless", Georgia, "Times New Roman", serif;
 
-    /* Khoảng cách chung của cả trang — đổi ở đây là mọi section đổi theo.
-       Tablet / mobile chỉ việc gán lại 2 biến này (xem 2 media query cuối file này) */
-    --pad-x: 48px;   /* lề trái/phải:   desktop 48 · tablet 24 · mobile 12 */
-    --pad-y: 112px;  /* trên/dưới section: desktop 112 · tablet 64 · mobile 48 */
-    --gap-head: 80px; /* tiêu đề section → item đầu tiên: desktop 80 · tablet 64 · mobile 48 */
+  /* Khoảng cách chung của cả trang — đổi ở đây là mọi section đổi theo.
+     Tablet / mobile chỉ việc gán lại 2 biến này (xem 2 media query cuối file này) */
+  --pad-x: 48px;   /* lề trái/phải:   desktop 48 · tablet 24 · mobile 12 */
+  --pad-y: 112px;  /* trên/dưới section: desktop 112 · tablet 64 · mobile 48 */
+  --gap-head: 80px; /* tiêu đề section → item đầu tiên: desktop 80 · tablet 64 · mobile 48 */
 }
 
 @media (max-width: 1024px) {
-    /* Khoảng cách chung: lề 48 → 24px, trên/dưới section 112 → 64px.
-       Chỉ cần đổi biến, mọi section dùng var(--pad-x/-y) tự đổi theo */
-    :root {
-        --pad-x: 24px;
-        --pad-y: 64px;
-        --gap-head: 64px;
-    }
+  /* Khoảng cách chung: lề 48 → 24px, trên/dưới section 112 → 64px.
+     Chỉ cần đổi biến, mọi section dùng var(--pad-x/-y) tự đổi theo */
+  :root {
+    --pad-x: 24px;
+    --pad-y: 64px;
+    --gap-head: 64px;
+  }
 }
 
 @media (max-width: 767px) {
-    /* Khoảng cách chung: lề 12px, trên/dưới section 48px */
-    :root {
-        --pad-x: 12px;
-        --pad-y: 48px;
-        --gap-head: 48px;
-    }
+  /* Khoảng cách chung: lề 12px, trên/dưới section 48px */
+  :root {
+    --pad-x: 12px;
+    --pad-y: 48px;
+    --gap-head: 48px;
+  }
 }

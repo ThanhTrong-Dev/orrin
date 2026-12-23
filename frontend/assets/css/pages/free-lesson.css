@@ -1,277 +1,277 @@
 /* pages/free-lesson.css: Riêng trang Free Lesson */
 
 .free-hero__media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--overlay-20);
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-20);
+  pointer-events: none;
 }
 
 /* TRANG FREE LESSON (free-lesson.html) */
 .free-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 664fr) minmax(0, 600fr);
-    gap: 80px;
-    margin-top: 75px; /* chừa chỗ cho header */
-    padding: 96px var(--pad-x) var(--pad-y);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 664fr) minmax(0, 600fr);
+  gap: 80px;
+  margin-top: 75px; /* chừa chỗ cho header */
+  padding: 96px var(--pad-x) var(--pad-y);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .free-hero__left {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
 .free-hero__titles {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .free-hero__title {
-    font-weight: 400;
-    font-size: clamp(38px, 5vw, 72px);
-    line-height: 1.05;
-    letter-spacing: -0.01em;
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
 }
 
 .free-hero__text {
-    color: var(--gray-900);
-    font-size: 20px;
-    line-height: 1.5;
+  color: var(--gray-900);
+  font-size: 20px;
+  line-height: 1.5;
 }
 
 /* Ảnh video: cao bằng cột trái */
 .free-hero__media {
-    position: relative;
-    overflow: hidden;
-    min-height: 420px;
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
 }
 
 .free-hero__img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .free-hero__media::after {
-    background: var(--overlay-15);
+  background: var(--overlay-15);
 }
 
 .free-hero__caption {
-    position: absolute;
-    left: 24px;
-    bottom: 24px;
-    z-index: 1;
-    display: flex;
-    gap: 12px;
-    padding: 10px 16px;
-    background: var(--cream);
-    font-size: 14px;
-    line-height: 1.5;
-    text-transform: uppercase;
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--cream);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .free-hero__caption span {
-    color: var(--gray-700);
+  color: var(--gray-700);
 }
 
 .free-hero__left[hidden] {
-    display: none; /* display: flex ở trên đè mất thuộc tính hidden */
+  display: none; /* display: flex ở trên đè mất thuộc tính hidden */
 }
 
 @media (max-width: 1024px) {
-    .free-hero {
-        gap: 32px;
-        padding-top: 64px;
-    }
+  .free-hero {
+    gap: 32px;
+    padding-top: 64px;
+  }
 
-    .free-hero__left {
-        gap: 32px;
-    }
+  .free-hero__left {
+    gap: 32px;
+  }
 
-    .free-hero__text {
-        font-size: 18px;
-    }
+  .free-hero__text {
+    font-size: 18px;
+  }
 }
 
 @media (max-width: 767px) {
-    .free-hero {
-        grid-template-columns: minmax(0, 1fr);
-        padding-top: 40px;
-    }
+  .free-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+  }
 
-    .free-hero__caption {
-        left: 12px;
-        bottom: 12px;
-    }
+  .free-hero__caption {
+    left: 12px;
+    bottom: 12px;
+  }
 }
 
 .solo-quote blockquote {
-    font-size: clamp(24px, 2.78vw, 40px);
-    line-height: 1.2;
+  font-size: clamp(24px, 2.78vw, 40px);
+  line-height: 1.2;
 }
 
 /* Lời nhận xét ở giữa */
 .solo-quote {
-    padding: calc(var(--pad-y) + 8px) var(--pad-x);
+  padding: calc(var(--pad-y) + 8px) var(--pad-x);
 }
 
 .solo-quote figure {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-    max-width: 960px;
-    margin: 0 auto;
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 /* Form */
 .free-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-top: 32px;
-    border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
 }
 
 .free-form__agree .filters__box {
-    width: 18px;
-    height: 18px;
-    border-color: var(--dark);
+  width: 18px;
+  height: 18px;
+  border-color: var(--dark);
 }
 
 .free-form__btn {
-    width: 100%;
+  width: 100%;
 }
 
 .free-form__note {
-    color: var(--gray-700);
-    font-size: 16px;
-    line-height: 1.5;
+  color: var(--gray-700);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 @media (max-width: 767px) {
-    .free-form__btn {
-        --btn-h: 59px;
-    }
+  .free-form__btn {
+    --btn-h: 59px;
+  }
 }
 
 /* Thẻ cảm ơn: thay chỗ cột trái sau khi gửi form */
 .thanks {
-    align-self: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    padding: 64px 32px;
-    border: 1px solid var(--line);
-    text-align: center;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 64px 32px;
+  border: 1px solid var(--line);
+  text-align: center;
 }
 
 .thanks:focus {
-    outline: none;
+  outline: none;
 }
 
 .thanks[hidden] {
-    display: none; /* display: flex ở trên đè mất thuộc tính hidden */
+  display: none; /* display: flex ở trên đè mất thuộc tính hidden */
 }
 
 .thanks__title {
-    font-weight: 400;
-    font-size: clamp(32px, 2.78vw, 40px);
-    line-height: 1.2;
+  font-weight: 400;
+  font-size: clamp(32px, 2.78vw, 40px);
+  line-height: 1.2;
 }
 
 .thanks__text {
-    max-width: 374px;
-    color: var(--gray-900);
-    font-size: 20px;
-    line-height: 1.5;
+  max-width: 374px;
+  color: var(--gray-900);
+  font-size: 20px;
+  line-height: 1.5;
 }
 
 .thanks__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 .thanks__actions .btn-lime--sm {
-    padding: 0 32px;
+  padding: 0 32px;
 }
 
 .thanks__home {
-    width: auto;
-    height: 68px;
-    padding: 0 32px;
-    color: var(--dark);
-    font-size: 16px;
+  width: auto;
+  height: 68px;
+  padding: 0 32px;
+  color: var(--dark);
+  font-size: 16px;
 }
 
 @media (max-width: 1024px) {
-    .thanks__text {
-        font-size: 18px;
-    }
+  .thanks__text {
+    font-size: 18px;
+  }
 }
 
 @media (max-width: 767px) {
-    .thanks {
-        padding: 48px 12px;
-    }
+  .thanks {
+    padding: 48px 12px;
+  }
 
-    .thanks__actions {
-        align-self: stretch;
-        flex-direction: column;
-    }
+  .thanks__actions {
+    align-self: stretch;
+    flex-direction: column;
+  }
 
-    .thanks__actions .btn-line {
-        width: 100%;
-        height: 59px;
-    }
+  .thanks__actions .btn-line {
+    width: 100%;
+    height: 59px;
+  }
 }
 
 /* What you'll learn: 3 cột, ảnh thẳng lề với tiêu đề */
 .learn-section .store-head__text {
-    width: 417px;
+  width: 417px;
 }
 
 @media (max-width: 1024px) {
-    .learn-section .store-head__text {
-        width: 360px;
-    }
+  .learn-section .store-head__text {
+    width: 360px;
+  }
 }
 
 @media (max-width: 767px) {
-    .learn-section .store-head__text {
-        width: auto;
-    }
+  .learn-section .store-head__text {
+    width: auto;
+  }
 }
 
 .learn-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: minmax(0, 488fr) minmax(0, 464fr) minmax(0, 488fr);
-    border-bottom: 1px solid var(--line);
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 488fr) minmax(0, 464fr) minmax(0, 488fr);
+  border-bottom: 1px solid var(--line);
 }
 
 @media (min-width: 768px) and (max-width: 1024px) {
-    /* Tablet: 3 ảnh "What You'll Learn" cao bằng nhau */
-    /* cột đầu + cuối có lề ngoài 24px (giữa chỉ 16px) → cho rộng hơn 8/3px để ảnh bằng nhau */
-    .learn-grid {
-        grid-template-columns: minmax(0, calc((100% + 8px) / 3)) minmax(0, calc((100% - 16px) / 3)) minmax(0, calc((100% + 8px) / 3));
-    }
+  /* Tablet: 3 ảnh "What You'll Learn" cao bằng nhau */
+  /* cột đầu + cuối có lề ngoài 24px (giữa chỉ 16px) → cho rộng hơn 8/3px để ảnh bằng nhau */
+  .learn-grid {
+    grid-template-columns: minmax(0, calc((100% + 8px) / 3)) minmax(0, calc((100% - 16px) / 3)) minmax(0, calc((100% + 8px) / 3));
+  }
 }
 
 @media (max-width: 767px) {
-    .learn-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
+  .learn-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

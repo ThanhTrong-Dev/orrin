@@ -589,7 +589,7 @@ Vai trò từng phần:
 ### Chung
 
 - **Tên file và thư mục:** kebab-case, không dấu cách, không chữ hoa. Ví dụ `Sequel Sans Roman Disp.otf` → `sequel-sans-roman.otf`.
-- **`.editorconfig`:** thụt 2 dấu cách, UTF-8, LF, có dòng trống cuối file. Hiện code đang thụt **4** dấu cách; đổi sang 2 sẽ làm ở giai đoạn tách file.
+- **`.editorconfig`:** thụt 2 dấu cách, UTF-8, LF, có dòng trống cuối file. Đã đổi toàn bộ code front-end từ 4 sang 2 (2026-12-23, commit `style:` riêng).
 - **Git commit theo Conventional Commits:** `feat:` thêm tính năng · `fix:` sửa lỗi · `refactor:` sắp xếp lại không đổi chức năng · `chore:` việc lặt vặt · `docs:` tài liệu · `style:` chỉ đổi định dạng code.
 
 ---
@@ -658,7 +658,7 @@ Vai trò từng phần:
   - Mỗi trang chỉ nạp file nó dùng (12–18 file thay vì cả 134 KB). Danh sách do trình duyệt tự dò selector nào khớp phần tử trên trang.
   - Token màu mới trong `tokens.css`: `--white`, `--gray-100/400/500/600`, `--brown-600`, `--error`, `--overlay-0/15/20/30/60/85`, `--backdrop`, `--video-shade`, `--hover-tint`. Thay 63 chỗ. Còn lại 2 chỗ có ghi chú: `#000` trong `mask-image`, màu trong SVG nhúng.
   - **Kiểm tra:** so "style đã tính" của mọi phần tử (kể cả `::before/::after`) trước/sau ở 7 trang × 11 bề rộng (1440 → 320, cả 900×450) × trạng thái thường / hover-focus / menu-accordion-giỏ hàng mở / máy cảm ứng: **0 thuộc tính khác**, 0 lỗi JS, 0 file 404.
-  - **Chưa làm:** đổi thụt lề 4 → 2 (chờ Q10); token cho cỡ chữ và thời gian chuyển động (để sau, không bắt buộc); xoá `style.css` (không còn trang nào nạp, chờ bạn duyệt xoá).
+  - **Chưa làm:** token cho cỡ chữ và thời gian chuyển động (để sau, không bắt buộc) (`style.css` đã xoá sau khi duyệt; thụt lề đã đổi sang 2, xem Q10).
 
 ### ☑ Giai đoạn 3: Chuyển JS sang ES modules (xong 2026-12-23)
 - **Mục tiêu:** script.js và products.js thành các module theo mục 4.
@@ -858,7 +858,7 @@ Vai trò từng phần:
 **Trước phần front-end (Giai đoạn 1–4)**
 
 - **Q6. Nav/footer:** chọn cách A (HTML tĩnh + script đồng bộ, đề xuất), B (JS chèn) hay C (server render)?
-- **Q10. Đổi thụt lề từ 4 sang 2 dấu cách?** Việc này làm thay đổi gần như mọi dòng, nên khó xem lại lịch sử Git. Đề xuất: đổi **một lần** trong commit riêng `style:`.
+- ~~**Q10. Đổi thụt lề từ 4 sang 2 dấu cách?**~~ **Đã chốt: đổi sang 2** (2026-12-23). Làm một lần trong commit riêng `style:`; `git diff -w` trống (chỉ đổi khoảng trắng), e2e 50/50, smoke sạch, style 0 khác. `tools/` vốn đã thụt 2; file `.md` giữ nguyên vì thụt lề trong Markdown ảnh hưởng danh sách.
 - **Q11. Các link `href="#"`:** tạm ẩn đi, hay trỏ tới một trang "Coming soon" chung?
 
 **Trước phần back-end (Giai đoạn 5 trở đi)**

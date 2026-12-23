@@ -2,10 +2,10 @@
 
 /* SHOP */
 .shop {
-    padding-bottom: var(--pad-y);
-    background: var(--cream);
-    color: var(--dark);
-    border-top: 1px solid var(--line);
+  padding-bottom: var(--pad-y);
+  background: var(--cream);
+  color: var(--dark);
+  border-top: 1px solid var(--line);
 }
 
 /* Lưới 4 cột; khe 1px để lộ màu nền = đường kẻ giữa các ô.
@@ -13,227 +13,227 @@
    Figma 370px & 394px trên khung 1440px => 25.69vw & 27.36vw.
    Nhờ vậy màn hình rộng ra thì ô cao lên theo, ảnh giữ nguyên tỉ lệ. */
 .shop__grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: 25.69vw;
-    grid-auto-rows: 27.36vw;
-    gap: 1px;
-    background: var(--line);
-    border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 25.69vw;
+  grid-auto-rows: 27.36vw;
+  gap: 1px;
+  background: var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .shop__cell {
-    position: relative;
-    background: var(--cream);
+  position: relative;
+  background: var(--cream);
 }
 
 .shop__span-2 {
-    grid-column: span 2;
+  grid-column: span 2;
 }
 
 /* Ô giới thiệu */
 .shop__intro {
-    grid-column: span 2;
-    padding: 32px var(--pad-x);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  grid-column: span 2;
+  padding: 32px var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .shop__label {
-    display: block;
-    color: var(--gray-800);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.5;
-    text-transform: uppercase;
+  display: block;
+  color: var(--gray-800);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .shop__title {
-    max-width: 12.94em; /* = 621px ở cỡ chữ desktop → chữ nhỏ lại thì khung hẹp theo, xuống hàng y như desktop */
-    margin-top: 12px;
-    font-weight: 400;
-    font-size: clamp(32px, 3.33vw, 48px);
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    text-transform: capitalize;
+  max-width: 12.94em; /* = 621px ở cỡ chữ desktop → chữ nhỏ lại thì khung hẹp theo, xuống hàng y như desktop */
+  margin-top: 12px;
+  font-weight: 400;
+  font-size: clamp(32px, 3.33vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
 }
 
 .shop__text {
-    max-width: 437px;
-    color: var(--gray-700);
-    font-size: 18px;
-    line-height: 1.5;
+  max-width: 437px;
+  color: var(--gray-700);
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 /* Ô ảnh: khung trắng, ảnh cắt theo vị trí Figma (style="...") */
 .shop__cell--img {
-    padding: 1.667vw; /* = 24px ở khung 1440 */
+  padding: 1.667vw; /* = 24px ở khung 1440 */
 }
 
 .shop__img {
-    position: relative;
-    height: 100%;
-    overflow: hidden;
-    background: var(--white);
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--white);
 }
 
 .shop__img img {
-    position: absolute;
-    max-width: none;
-    object-fit: cover; /* lưới an toàn: khung có đổi tỉ lệ thì ảnh cắt bớt chứ không méo */
+  position: absolute;
+  max-width: none;
+  object-fit: cover; /* lưới an toàn: khung có đổi tỉ lệ thì ảnh cắt bớt chứ không méo */
 }
 
 /* Ảnh lớn bên phải: chiếm 2 cột × 2 hàng, ảnh nằm sát đáy, có đường kẻ ở trên */
 .shop__hero-img {
-    grid-column: 3 / 5;
-    grid-row: 1 / 3;
-    padding-top: 7.22vw; /* = 104px ở khung 1440 */
+  grid-column: 3 / 5;
+  grid-row: 1 / 3;
+  padding-top: 7.22vw; /* = 104px ở khung 1440 */
 }
 
 .shop__hero-img::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 6.74vw; /* = 97px */
-    height: 1px;
-    background: var(--line);
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6.74vw; /* = 97px */
+  height: 1px;
+  background: var(--line);
 }
 
 /* Ảnh bộ Master: 2 cột × 2 hàng */
 .shop__master-img {
-    grid-column: span 2;
-    grid-row: span 2;
-    padding: 1.736vw 1.597vw; /* = 25px 23px */
+  grid-column: span 2;
+  grid-row: span 2;
+  padding: 1.736vw 1.597vw; /* = 25px 23px */
 }
 
 /* Ô bộ sưu tập: tên ở trên, nút ở dưới */
 .shop__collection {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .shop__collection-name {
-    color: var(--gray-700);
-    font-size: 32px;
-    line-height: 1.5;
+  color: var(--gray-700);
+  font-size: 32px;
+  line-height: 1.5;
 }
 
 @media (max-width: 1024px) {
-    .shop__text {
-        font-size: 16px; /* desktop 18 */
-    }
+  .shop__text {
+    font-size: 16px; /* desktop 18 */
+  }
 
-    /* Shop: 4 cột → 2 cột, ô tự cao theo nội dung */
-    .shop__grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: none;
-        grid-auto-rows: auto;
-    }
+  /* Shop: 4 cột → 2 cột, ô tự cao theo nội dung */
+  .shop__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
 
-    .shop__hero-img,
-    .shop__master-img {
-        grid-column: span 2;
-        grid-row: auto;
-    }
+  .shop__hero-img,
+  .shop__master-img {
+    grid-column: span 2;
+    grid-row: auto;
+  }
 
-    .shop__collection--master {
-        grid-column: auto;
-    }
+  .shop__collection--master {
+    grid-column: auto;
+  }
 
-    .shop__cell--empty {
-        display: none;
-    }
+  .shop__cell--empty {
+    display: none;
+  }
 
-    .shop__intro {
-        padding: 32px var(--pad-x);
-        gap: 24px; /* tiêu đề → đoạn mô tả */
-    }
+  .shop__intro {
+    padding: 32px var(--pad-x);
+    gap: 24px; /* tiêu đề → đoạn mô tả */
+  }
 
-    .shop__title {
-        margin-top: 16px; /* [Ritual Essentials] → tiêu đề */
-    }
+  .shop__title {
+    margin-top: 16px; /* [Ritual Essentials] → tiêu đề */
+  }
 
-    .shop__cell--img,
-    .shop__master-img {
-        padding: 24px;
-    }
+  .shop__cell--img,
+  .shop__master-img {
+    padding: 24px;
+  }
 
-    .shop__hero-img::before {
-        display: none;
-    }
+  .shop__hero-img::before {
+    display: none;
+  }
 
-    /* Khung ảnh giữ ĐÚNG tỉ lệ khung trên desktop (đo từ Figma),
-           nên phần ảnh bị cắt y như desktop, không bị cắt thêm */
-    .shop__img {
-        height: auto;
-        aspect-ratio: 311 / 346; /* ô ảnh nhỏ */
-    }
+  /* Khung ảnh giữ ĐÚNG tỉ lệ khung trên desktop (đo từ Figma),
+       nên phần ảnh bị cắt y như desktop, không bị cắt thêm */
+  .shop__img {
+    height: auto;
+    aspect-ratio: 311 / 346; /* ô ảnh nhỏ */
+  }
 
-    .shop__hero-img .shop__img {
-        aspect-ratio: 672 / 637; /* dao cạo lớn */
-    }
+  .shop__hero-img .shop__img {
+    aspect-ratio: 672 / 637; /* dao cạo lớn */
+  }
 
-    .shop__master-img .shop__img {
-        aspect-ratio: 674 / 739; /* bộ Master lớn */
-    }
+  .shop__master-img .shop__img {
+    aspect-ratio: 674 / 739; /* bộ Master lớn */
+  }
 
-    .shop__span-2 .shop__img {
-        aspect-ratio: 672 / 346; /* 4 cây cọ */
-    }
+  .shop__span-2 .shop__img {
+    aspect-ratio: 672 / 346; /* 4 cây cọ */
+  }
 
-    .shop__collection {
-        min-height: 220px;
-    }
+  .shop__collection {
+    min-height: 220px;
+  }
 
-    .shop__collection-name {
-        font-size: 28px;
-    }
+  .shop__collection-name {
+    font-size: 28px;
+  }
 }
 
 @media (max-width: 767px) {
-    /* Shop: 1 cột, bỏ ô trống */
-    .shop__grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: none;
-        grid-auto-rows: auto;
-    }
+  /* Shop: 1 cột, bỏ ô trống */
+  .shop__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
 
-    .shop__intro,
-    .shop__hero-img,
-    .shop__master-img,
-    .shop__span-2 {
-        grid-column: auto;
-        grid-row: auto;
-    }
+  .shop__intro,
+  .shop__hero-img,
+  .shop__master-img,
+  .shop__span-2 {
+    grid-column: auto;
+    grid-row: auto;
+  }
 
-    .shop__cell--empty {
-        display: none;
-    }
+  .shop__cell--empty {
+    display: none;
+  }
 
-    .shop__intro {
-        padding: 32px var(--pad-x);
-        gap: 24px;
-    }
+  .shop__intro {
+    padding: 32px var(--pad-x);
+    gap: 24px;
+  }
 
-    .shop__cell--img,
-    .shop__master-img {
-        padding: 12px; /* card mobile: đệm 12px */
-    }
+  .shop__cell--img,
+  .shop__master-img {
+    padding: 12px; /* card mobile: đệm 12px */
+  }
 
-    .shop__hero-img::before {
-        display: none;
-    }
+  .shop__hero-img::before {
+    display: none;
+  }
 
-    .shop__collection {
-        min-height: 200px;
-    }
+  .shop__collection {
+    min-height: 200px;
+  }
 
-    .shop__collection-name {
-        font-size: 26px;
-    }
+  .shop__collection-name {
+    font-size: 26px;
+  }
 }

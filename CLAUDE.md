@@ -23,7 +23,7 @@ The full plan, status and decisions live in [REFACTOR.md](REFACTOR.md) (read sec
 ## Conventions
 - Font: Sequel Sans on the web (Figma fonts do not matter).
 - Keep button effects. Mobile cards use 12px padding.
-- Code comments in Vietnamese. Files are UTF-8, LF.
+- Code comments in Vietnamese. Files are UTF-8, LF, 2-space indent (Markdown excluded).
 - Cart: `sessionStorage` key `orrin-cart-2`, `cart:change` event, max qty 10, free shipping from $150 (else $9).
 - Commits: Conventional Commits.
 - JS: one `export function initX()` per feature in `assets/js/modules/`, called from `main.js`; it returns early if its elements are missing. Data only through `services/` (api.js, cart.js). Build DOM with `el()` from `utils/dom.js`, never `innerHTML`.
@@ -36,6 +36,7 @@ The full plan, status and decisions live in [REFACTOR.md](REFACTOR.md) (read sec
 - 2026-12-23: Phase 1 done. Front-end lives in `frontend/` (assets in `frontend/assets/images|fonts`). Live Server root is `/frontend`.
 - 2026-12-23: Phase 2 done. CSS split into `frontend/assets/css/{base,layout,components,pages}` (35 files), each page links only what it uses. `style.css` deleted.
 - 2026-12-23: Phase 3 done. JS is ES modules in `frontend/assets/js/` (entry `main.js`), no globals. `script.js` / `products.js` deleted. Tests in `tools/` (see tools/README.md). Next: Phase 3.5 (new Figma UI), wait for approval.
+- 2026-12-23: indentation changed 4 → 2 spaces (Q10), whitespace-only commit.
 - Order agreed 2026-12-23: Phases 1–3 (structure only, no UI change) → Phase 3.5 (build the new Figma UI) → Phase 4 → back-end. Push to GitHub last.
 - Admin preview ("View as store owner"): fully clickable, Save/Delete show "Preview mode, changes are not saved"; server runs full validation and business rules first, then refuses to save (REFACTOR.md 3.6.1). Goal: show recruiters the logic, not just the UI.
 - Copy: follow Figma as-is. The 2 "course sold alone" sentences (Home "The Kit", Leo T. testimonial) stay unchanged until the user decides.

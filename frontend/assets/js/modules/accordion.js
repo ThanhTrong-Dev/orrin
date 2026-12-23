@@ -4,21 +4,21 @@
    ========================================================== */
 
 export function initAccordion() {
-    document.querySelectorAll("[data-accordion]").forEach((accordion) => {
-        const items = accordion.querySelectorAll(".accordion__item");
+  document.querySelectorAll("[data-accordion]").forEach((accordion) => {
+    const items = accordion.querySelectorAll(".accordion__item");
 
-        items.forEach((item) => {
-            const btn = item.querySelector(".accordion__btn");
+    items.forEach((item) => {
+      const btn = item.querySelector(".accordion__btn");
 
-            btn.addEventListener("click", () => {
-                const willOpen = !item.classList.contains("is-open");
+      btn.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("is-open");
 
-                items.forEach((other) => {
-                    const open = other === item && willOpen;
-                    other.classList.toggle("is-open", open);
-                    other.querySelector(".accordion__btn").setAttribute("aria-expanded", String(open));
-                });
-            });
+        items.forEach((other) => {
+          const open = other === item && willOpen;
+          other.classList.toggle("is-open", open);
+          other.querySelector(".accordion__btn").setAttribute("aria-expanded", String(open));
         });
+      });
     });
+  });
 }

@@ -2,5 +2,5 @@
    (rê chuột trên điện thoại hay "dính", làm dòng bên cạnh mở nhầm) */
 
 export function initTouchFlag() {
-    document.addEventListener("touchstart", () => document.documentElement.classList.add("is-touch"), { once: true, passive: true });
+  document.addEventListener("touchstart", () => document.documentElement.classList.add("is-touch"), { once: true, passive: true });
 }

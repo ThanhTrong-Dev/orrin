@@ -1,190 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout – Orrin</title>
-    <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
-    <meta name="description" content="Complete your Orrin order.">
-    <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/base/fonts.css">
-    <link rel="stylesheet" href="assets/css/base/tokens.css">
-    <link rel="stylesheet" href="assets/css/base/reset.css">
-    <link rel="stylesheet" href="assets/css/layout/header.css">
-    <link rel="stylesheet" href="assets/css/components/button.css">
-    <link rel="stylesheet" href="assets/css/components/section-label.css">
-    <link rel="stylesheet" href="assets/css/components/stepper.css">
-    <link rel="stylesheet" href="assets/css/components/form.css">
-    <link rel="stylesheet" href="assets/css/components/cart-drawer.css">
-    <link rel="stylesheet" href="assets/css/components/totals.css">
-    <link rel="stylesheet" href="assets/css/components/order.css">
-    <link rel="stylesheet" href="assets/css/pages/checkout.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout – Orrin</title>
+  <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
+  <meta name="description" content="Complete your Orrin order.">
+  <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base/fonts.css">
+  <link rel="stylesheet" href="assets/css/base/tokens.css">
+  <link rel="stylesheet" href="assets/css/base/reset.css">
+  <link rel="stylesheet" href="assets/css/layout/header.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/section-label.css">
+  <link rel="stylesheet" href="assets/css/components/stepper.css">
+  <link rel="stylesheet" href="assets/css/components/form.css">
+  <link rel="stylesheet" href="assets/css/components/cart-drawer.css">
+  <link rel="stylesheet" href="assets/css/components/totals.css">
+  <link rel="stylesheet" href="assets/css/components/order.css">
+  <link rel="stylesheet" href="assets/css/pages/checkout.css">
 </head>
 <body class="page-light">
 
-    <!-- HEADER gọn: chỉ logo và đường quay lại, để khách tập trung thanh toán -->
-    <header class="checkout-bar">
-        <a href="index.html" class="nav__logo">
-            <img class="nav__logo-img" src="assets/images/logo/logo-dark.svg" alt="" width="24" height="24">
-            <span class="nav__wordmark">Orrin</span>
-        </a>
-        <a href="shaving-kits.html#cart" class="checkout-bar__back">← Back to cart</a>
-    </header>
+  <!-- HEADER gọn: chỉ logo và đường quay lại, để khách tập trung thanh toán -->
+  <header class="checkout-bar">
+    <a href="index.html" class="nav__logo">
+      <img class="nav__logo-img" src="assets/images/logo/logo-dark.svg" alt="" width="24" height="24">
+      <span class="nav__wordmark">Orrin</span>
+    </a>
+    <a href="shaving-kits.html#cart" class="checkout-bar__back">← Back to cart</a>
+  </header>
 
-    <main>
-        <!-- THANH TOÁN: form bên trái, tóm tắt đơn bên phải (modules/checkout.js) -->
-        <div class="checkout" hidden>
-            <form class="checkout__form" novalidate>
-                <div class="checkout__head">
-                    <p class="section-label">[checkout]</p>
-                    <h1 class="checkout__title">Complete Your Order</h1>
-                </div>
-
-                <!-- Điện thoại, bước 2: thanh này thay cho phần thông tin đã nhập -->
-                <div class="checkout__edit">
-                    <p>1–2 <span>Your details</span> ✓</p>
-                    <button class="text-link" type="button">Edit</button>
-                </div>
-
-                <!-- BƯỚC 1 -->
-                <section class="checkout__group" data-step="1" aria-labelledby="contact-title">
-                    <h2 class="checkout__group-title" id="contact-title" tabindex="-1"><span>1</span> Contact</h2>
-                    <div class="checkout__row">
-                        <label class="field">
-                            <span class="field__label">Email</span>
-                            <input class="field__input" type="email" name="email" placeholder="you@example.com" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-error="Enter an email like you@example.com.">
-                        </label>
-                        <label class="field">
-                            <span class="field__label">Phone (optional)</span>
-                            <input class="field__input" type="tel" name="phone" placeholder="+1 555 000 0000" autocomplete="tel" pattern="[0-9+()\-. ]{6,20}" data-error="Use numbers only, or leave it empty.">
-                        </label>
-                    </div>
-                </section>
-
-                <section class="checkout__group" data-step="1" aria-labelledby="address-title">
-                    <h2 class="checkout__group-title" id="address-title"><span>2</span> Shipping address</h2>
-                    <div class="checkout__row">
-                        <label class="field">
-                            <span class="field__label">First name</span>
-                            <input class="field__input" type="text" name="first" autocomplete="given-name" required pattern=".*\S.*" data-error="Enter your first name.">
-                        </label>
-                        <label class="field">
-                            <span class="field__label">Last name</span>
-                            <input class="field__input" type="text" name="last" autocomplete="family-name" required pattern=".*\S.*" data-error="Enter your last name.">
-                        </label>
-                    </div>
-                    <label class="field">
-                        <span class="field__label">Address</span>
-                        <input class="field__input" type="text" name="address" placeholder="Street and house number" autocomplete="street-address" required pattern=".*\S.*" data-error="Enter your street and house number.">
-                    </label>
-                    <div class="checkout__row checkout__row--3">
-                        <label class="field">
-                            <span class="field__label">City</span>
-                            <input class="field__input" type="text" name="city" autocomplete="address-level2" required pattern=".*\S.*" data-error="Enter your city.">
-                        </label>
-                        <label class="field">
-                            <span class="field__label">ZIP code</span>
-                            <input class="field__input" type="text" name="zip" placeholder="e.g. 94103" autocomplete="postal-code" required pattern="[A-Za-z0-9 \-]{3,10}" data-error="Enter your ZIP code.">
-                        </label>
-                        <label class="field">
-                            <span class="field__label">Country</span>
-                            <select class="field__input field__input--select" name="country" autocomplete="country-name">
-                                <option>United States</option>
-                                <option>Canada</option>
-                                <option>United Kingdom</option>
-                                <option>Germany</option>
-                                <option>France</option>
-                                <option>Australia</option>
-                                <option>Vietnam</option>
-                            </select>
-                        </label>
-                    </div>
-                    <button class="btn-lime checkout__btn checkout__next" type="submit"><span class="btn-lime__label">Continue to payment</span></button>
-                </section>
-
-                <!-- BƯỚC 2 -->
-                <section class="checkout__group" data-step="2" aria-labelledby="pay-title">
-                    <h2 class="checkout__group-title" id="pay-title" tabindex="-1"><span>3</span> Payment</h2>
-                    <div class="pay" role="radiogroup" aria-labelledby="pay-title">
-                        <label class="pay__option"><span>Card</span><input type="radio" name="payment" value="card" checked></label>
-                        <label class="pay__option"><span>PayPal</span><input type="radio" name="payment" value="paypal"></label>
-                        <label class="pay__option"><span>Bank transfer</span><input type="radio" name="payment" value="bank"></label>
-                    </div>
-
-                    <fieldset class="checkout__card">
-                        <p class="checkout__hint">Demo store: please don’t enter a real card. Use 4242 4242 4242 4242 with any date and code.</p>
-                        <label class="field">
-                            <span class="field__label">Card number</span>
-                            <input class="field__input" type="text" name="card" placeholder="4242 4242 4242 4242" inputmode="numeric" autocomplete="off" required pattern="\d{4} \d{4} \d{4} \d{4}" data-error="Enter all 16 digits.">
-                        </label>
-                        <div class="checkout__row">
-                            <label class="field">
-                                <span class="field__label">Expiration</span>
-                                <input class="field__input" type="text" name="expiry" placeholder="MM / YY" inputmode="numeric" autocomplete="off" required pattern="(0[1-9]|1[0-2]) / \d{2}" data-error="Enter the month and year, like 08 / 28.">
-                            </label>
-                            <label class="field">
-                                <span class="field__label">Security code</span>
-                                <input class="field__input" type="text" name="cvc" placeholder="CVC" inputmode="numeric" autocomplete="off" required pattern="\d{3,4}" data-error="Enter the 3 or 4 digit code.">
-                            </label>
-                        </div>
-                    </fieldset>
-                    <p class="checkout__pay-note" hidden></p>
-
-                    <button class="btn-lime checkout__btn" type="submit"><span class="btn-lime__label" data-order="submit">Place order</span></button>
-                    <p class="checkout__hint">No real payment is taken. 30-day returns on every order.</p>
-                </section>
-            </form>
-
-            <aside class="order" aria-label="Order summary">
-                <img class="order__bg" src="assets/images/stats/stats.jpg" alt="">
-                <details class="order__details" open>
-                    <summary class="order__head">
-                        <span>Order summary</span>
-                        <span class="order__meta"><span data-order="count"></span> <span class="order__short" data-order="short-total"></span></span>
-                    </summary>
-                    <ul class="order__list"></ul>
-                    <form class="order__code" novalidate>
-                        <label class="field">
-                            <span class="field__label">Discount code</span>
-                            <input class="field__input" type="text" name="code" placeholder="Enter code" autocomplete="off">
-                        </label>
-                        <button class="btn-line order__apply" type="submit">Apply</button>
-                        <p class="order__code-msg" role="status"></p>
-                    </form>
-                    <dl class="totals">
-                        <div class="totals__row"><dt>Subtotal</dt><dd data-order="subtotal"></dd></div>
-                        <div class="totals__row" data-order="off-row" hidden><dt>Discount</dt><dd data-order="off"></dd></div>
-                        <div class="totals__row"><dt>Shipping</dt><dd data-order="shipping"></dd></div>
-                        <div class="totals__row totals__row--big"><dt>Total</dt><dd data-order="total"></dd></div>
-                    </dl>
-                </details>
-            </aside>
+  <main>
+    <!-- THANH TOÁN: form bên trái, tóm tắt đơn bên phải (modules/checkout.js) -->
+    <div class="checkout" hidden>
+      <form class="checkout__form" novalidate>
+        <div class="checkout__head">
+          <p class="section-label">[checkout]</p>
+          <h1 class="checkout__title">Complete Your Order</h1>
         </div>
 
-        <!-- GIỎ TRỐNG: vào thẳng trang này mà chưa chọn món nào -->
-        <section class="checkout-msg checkout-empty" hidden>
-            <h1 class="checkout__title">Your Cart Is Empty</h1>
-            <p>Add a set or a single tool first, then come back to check out.</p>
-            <a href="shaving-kits.html" class="btn-lime"><span class="btn-lime__label">Browse the kits</span></a>
+        <!-- Điện thoại, bước 2: thanh này thay cho phần thông tin đã nhập -->
+        <div class="checkout__edit">
+          <p>1–2 <span>Your details</span> ✓</p>
+          <button class="text-link" type="button">Edit</button>
+        </div>
+
+        <!-- BƯỚC 1 -->
+        <section class="checkout__group" data-step="1" aria-labelledby="contact-title">
+          <h2 class="checkout__group-title" id="contact-title" tabindex="-1"><span>1</span> Contact</h2>
+          <div class="checkout__row">
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input class="field__input" type="email" name="email" placeholder="you@example.com" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-error="Enter an email like you@example.com.">
+            </label>
+            <label class="field">
+              <span class="field__label">Phone (optional)</span>
+              <input class="field__input" type="tel" name="phone" placeholder="+1 555 000 0000" autocomplete="tel" pattern="[0-9+()\-. ]{6,20}" data-error="Use numbers only, or leave it empty.">
+            </label>
+          </div>
         </section>
 
-        <!-- ĐẶT HÀNG XONG -->
-        <section class="checkout-msg checkout-done" hidden>
-            <p class="section-label">[order received]</p>
-            <h1 class="checkout__title" tabindex="-1">Thank You, <span data-done="name"></span></h1>
-            <p>Your order is in. Orrin is a demo store, so nothing has been charged and nothing will be shipped.</p>
-            <dl class="totals checkout-done__info">
-                <div class="totals__row"><dt>Order number</dt><dd data-done="number"></dd></div>
-                <div class="totals__row"><dt>Items</dt><dd data-done="items"></dd></div>
-                <div class="totals__row totals__row--big"><dt>Total</dt><dd data-done="total"></dd></div>
-            </dl>
-            <div class="checkout-msg__actions">
-                <a href="shaving-kits.html" class="btn-lime"><span class="btn-lime__label">Back to the shop</span></a>
-                <a href="free-lesson.html" class="btn-line">Watch a free lesson</a>
+        <section class="checkout__group" data-step="1" aria-labelledby="address-title">
+          <h2 class="checkout__group-title" id="address-title"><span>2</span> Shipping address</h2>
+          <div class="checkout__row">
+            <label class="field">
+              <span class="field__label">First name</span>
+              <input class="field__input" type="text" name="first" autocomplete="given-name" required pattern=".*\S.*" data-error="Enter your first name.">
+            </label>
+            <label class="field">
+              <span class="field__label">Last name</span>
+              <input class="field__input" type="text" name="last" autocomplete="family-name" required pattern=".*\S.*" data-error="Enter your last name.">
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">Address</span>
+            <input class="field__input" type="text" name="address" placeholder="Street and house number" autocomplete="street-address" required pattern=".*\S.*" data-error="Enter your street and house number.">
+          </label>
+          <div class="checkout__row checkout__row--3">
+            <label class="field">
+              <span class="field__label">City</span>
+              <input class="field__input" type="text" name="city" autocomplete="address-level2" required pattern=".*\S.*" data-error="Enter your city.">
+            </label>
+            <label class="field">
+              <span class="field__label">ZIP code</span>
+              <input class="field__input" type="text" name="zip" placeholder="e.g. 94103" autocomplete="postal-code" required pattern="[A-Za-z0-9 \-]{3,10}" data-error="Enter your ZIP code.">
+            </label>
+            <label class="field">
+              <span class="field__label">Country</span>
+              <select class="field__input field__input--select" name="country" autocomplete="country-name">
+                <option>United States</option>
+                <option>Canada</option>
+                <option>United Kingdom</option>
+                <option>Germany</option>
+                <option>France</option>
+                <option>Australia</option>
+                <option>Vietnam</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn-lime checkout__btn checkout__next" type="submit"><span class="btn-lime__label">Continue to payment</span></button>
+        </section>
+
+        <!-- BƯỚC 2 -->
+        <section class="checkout__group" data-step="2" aria-labelledby="pay-title">
+          <h2 class="checkout__group-title" id="pay-title" tabindex="-1"><span>3</span> Payment</h2>
+          <div class="pay" role="radiogroup" aria-labelledby="pay-title">
+            <label class="pay__option"><span>Card</span><input type="radio" name="payment" value="card" checked></label>
+            <label class="pay__option"><span>PayPal</span><input type="radio" name="payment" value="paypal"></label>
+            <label class="pay__option"><span>Bank transfer</span><input type="radio" name="payment" value="bank"></label>
+          </div>
+
+          <fieldset class="checkout__card">
+            <p class="checkout__hint">Demo store: please don’t enter a real card. Use 4242 4242 4242 4242 with any date and code.</p>
+            <label class="field">
+              <span class="field__label">Card number</span>
+              <input class="field__input" type="text" name="card" placeholder="4242 4242 4242 4242" inputmode="numeric" autocomplete="off" required pattern="\d{4} \d{4} \d{4} \d{4}" data-error="Enter all 16 digits.">
+            </label>
+            <div class="checkout__row">
+              <label class="field">
+                <span class="field__label">Expiration</span>
+                <input class="field__input" type="text" name="expiry" placeholder="MM / YY" inputmode="numeric" autocomplete="off" required pattern="(0[1-9]|1[0-2]) / \d{2}" data-error="Enter the month and year, like 08 / 28.">
+              </label>
+              <label class="field">
+                <span class="field__label">Security code</span>
+                <input class="field__input" type="text" name="cvc" placeholder="CVC" inputmode="numeric" autocomplete="off" required pattern="\d{3,4}" data-error="Enter the 3 or 4 digit code.">
+              </label>
             </div>
-        </section>
-    </main>
+          </fieldset>
+          <p class="checkout__pay-note" hidden></p>
 
-    <script type="module" src="assets/js/main.js"></script>
+          <button class="btn-lime checkout__btn" type="submit"><span class="btn-lime__label" data-order="submit">Place order</span></button>
+          <p class="checkout__hint">No real payment is taken. 30-day returns on every order.</p>
+        </section>
+      </form>
+
+      <aside class="order" aria-label="Order summary">
+        <img class="order__bg" src="assets/images/stats/stats.jpg" alt="">
+        <details class="order__details" open>
+          <summary class="order__head">
+            <span>Order summary</span>
+            <span class="order__meta"><span data-order="count"></span> <span class="order__short" data-order="short-total"></span></span>
+          </summary>
+          <ul class="order__list"></ul>
+          <form class="order__code" novalidate>
+            <label class="field">
+              <span class="field__label">Discount code</span>
+              <input class="field__input" type="text" name="code" placeholder="Enter code" autocomplete="off">
+            </label>
+            <button class="btn-line order__apply" type="submit">Apply</button>
+            <p class="order__code-msg" role="status"></p>
+          </form>
+          <dl class="totals">
+            <div class="totals__row"><dt>Subtotal</dt><dd data-order="subtotal"></dd></div>
+            <div class="totals__row" data-order="off-row" hidden><dt>Discount</dt><dd data-order="off"></dd></div>
+            <div class="totals__row"><dt>Shipping</dt><dd data-order="shipping"></dd></div>
+            <div class="totals__row totals__row--big"><dt>Total</dt><dd data-order="total"></dd></div>
+          </dl>
+        </details>
+      </aside>
+    </div>
+
+    <!-- GIỎ TRỐNG: vào thẳng trang này mà chưa chọn món nào -->
+    <section class="checkout-msg checkout-empty" hidden>
+      <h1 class="checkout__title">Your Cart Is Empty</h1>
+      <p>Add a set or a single tool first, then come back to check out.</p>
+      <a href="shaving-kits.html" class="btn-lime"><span class="btn-lime__label">Browse the kits</span></a>
+    </section>
+
+    <!-- ĐẶT HÀNG XONG -->
+    <section class="checkout-msg checkout-done" hidden>
+      <p class="section-label">[order received]</p>
+      <h1 class="checkout__title" tabindex="-1">Thank You, <span data-done="name"></span></h1>
+      <p>Your order is in. Orrin is a demo store, so nothing has been charged and nothing will be shipped.</p>
+      <dl class="totals checkout-done__info">
+        <div class="totals__row"><dt>Order number</dt><dd data-done="number"></dd></div>
+        <div class="totals__row"><dt>Items</dt><dd data-done="items"></dd></div>
+        <div class="totals__row totals__row--big"><dt>Total</dt><dd data-done="total"></dd></div>
+      </dl>
+      <div class="checkout-msg__actions">
+        <a href="shaving-kits.html" class="btn-lime"><span class="btn-lime__label">Back to the shop</span></a>
+        <a href="free-lesson.html" class="btn-line">Watch a free lesson</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

@@ -2,162 +2,162 @@
 
 /* Khối đầu trang */
 .course-hero {
-    /* 75px chừa chỗ cho header + 160px khoảng trống (desktop: 235px như Figma) */
-    padding: calc(75px + var(--pad-y) + 48px) var(--pad-x) var(--gap-head);
+  /* 75px chừa chỗ cho header + 160px khoảng trống (desktop: 235px như Figma) */
+  padding: calc(75px + var(--pad-y) + 48px) var(--pad-x) var(--gap-head);
 }
 
 /* Hàng trên: tiêu đề trái, mô tả + nút phải, canh theo đáy */
 .course-hero__head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 32px;
-    margin-bottom: var(--gap-head); /* → ảnh: 80px */
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: var(--gap-head); /* → ảnh: 80px */
 }
 
 .course-hero__titles {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .course-hero__label {
-    color: var(--gray-800);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.5;
-    text-transform: uppercase;
+  color: var(--gray-800);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .course-hero__title {
-    max-width: 8.81em; /* = 775px ở cỡ chữ 88px → xuống hàng như Figma ở mọi màn hình */
-    font-weight: 400;
-    font-size: clamp(40px, 6.11vw, 88px);
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    text-transform: capitalize;
+  max-width: 8.81em; /* = 775px ở cỡ chữ 88px → xuống hàng như Figma ở mọi màn hình */
+  font-weight: 400;
+  font-size: clamp(40px, 6.11vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
 }
 
 .course-hero__aside {
-    flex-shrink: 0;
-    width: 430px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
+  flex-shrink: 0;
+  width: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
 }
 
 .course-hero__text {
-    color: var(--gray-900);
-    font-size: 20px;
-    line-height: 1.5;
+  color: var(--gray-900);
+  font-size: 20px;
+  line-height: 1.5;
 }
 
 /* Ảnh video: tỉ lệ 1344 × 765, lớp tối 30%, nút play ở giữa */
 .course-hero__media {
-    position: relative;
-    aspect-ratio: 1344 / 765;
-    overflow: hidden;
-    margin-bottom: 40px; /* → hàng số liệu */
-    background: var(--dark);
+  position: relative;
+  aspect-ratio: 1344 / 765;
+  overflow: hidden;
+  margin-bottom: 40px; /* → hàng số liệu */
+  background: var(--dark);
 }
 
 .course-hero__media > img {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 104.44%; /* Figma: ảnh cao hơn khung một chút */
-    object-fit: cover;
-    transform: scaleX(-1); /* Figma lật ngang ảnh (giống hero trang chủ) */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 104.44%; /* Figma: ảnh cao hơn khung một chút */
+  object-fit: cover;
+  transform: scaleX(-1); /* Figma lật ngang ảnh (giống hero trang chủ) */
 }
 
 .course-hero__media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--overlay-30);
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-30);
+  pointer-events: none;
 }
 
 .course-hero__play {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 1; /* nằm trên lớp tối */
-    width: clamp(64px, 7.22vw, 104px);
-    height: clamp(64px, 7.22vw, 104px);
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: none;
-    cursor: pointer;
-    transform: translate(-50%, -50%);
-    transition: transform 0.4s ease-in-out;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1; /* nằm trên lớp tối */
+  width: clamp(64px, 7.22vw, 104px);
+  height: clamp(64px, 7.22vw, 104px);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s ease-in-out;
 }
 
 .course-hero__play img {
-    display: block;
-    width: 100%;
-    height: 100%;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .course-hero__play:hover {
-    transform: translate(-50%, -50%) scale(1.08);
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .course-hero__play:focus-visible {
-    outline: 2px solid var(--lime-pastel);
-    outline-offset: 4px;
+  outline: 2px solid var(--lime-pastel);
+  outline-offset: 4px;
 }
 
 @media (max-width: 1024px) {
-    /* Tiêu đề trên, mô tả + nút xếp dọc bên dưới */
-    .course-hero__head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 24px;
-    }
+  /* Tiêu đề trên, mô tả + nút xếp dọc bên dưới */
+  .course-hero__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
 
-    .course-hero__aside {
-        width: auto;
-        max-width: 430px;
-    }
+  .course-hero__aside {
+    width: auto;
+    max-width: 430px;
+  }
 
-    .course-hero__text {
-        font-size: 18px;
-    }
+  .course-hero__text {
+    font-size: 18px;
+  }
 }
 
 @media (max-width: 767px) {
-    .course-hero__aside {
-        width: 100%;
-        max-width: none;
-        align-items: stretch;
-    }
+  .course-hero__aside {
+    width: 100%;
+    max-width: none;
+    align-items: stretch;
+  }
 
-    .course-hero__media {
-        margin-bottom: 24px;
-    }
+  .course-hero__media {
+    margin-bottom: 24px;
+  }
 }
 
 /* Đầu trang */
 .shop-hero {
-    padding-top: calc(75px + var(--pad-y)); /* 75px chừa chỗ cho header */
+  padding-top: calc(75px + var(--pad-y)); /* 75px chừa chỗ cho header */
 }
 
 .shop-hero .course-hero__head {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .shop-hero__text {
-    flex-shrink: 0;
-    width: 455px;
+  flex-shrink: 0;
+  width: 455px;
 }
 
 @media (max-width: 1024px) {
-    .shop-hero__text {
-        width: auto;
-        max-width: 455px;
-    }
+  .shop-hero__text {
+    width: auto;
+    max-width: 455px;
+  }
 }

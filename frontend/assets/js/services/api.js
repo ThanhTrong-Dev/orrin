@@ -7,5 +7,5 @@ import { PRODUCTS } from "../data/products.js";
 
 // Toàn bộ sản phẩm, dạng { slug: sản phẩm }
 export async function getProducts() {
-    return PRODUCTS;
+  return PRODUCTS;
 }

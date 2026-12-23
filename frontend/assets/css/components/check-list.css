@@ -2,77 +2,77 @@
 
 /* 5 ngôi sao */
 .stars {
-    display: inline-flex;
-    gap: 3px;
+  display: inline-flex;
+  gap: 3px;
 }
 
 .stars img {
-    display: block;
-    flex-shrink: 0;
+  display: block;
+  flex-shrink: 0;
 }
 
 .check-list img {
-    display: block;
-    flex-shrink: 0;
+  display: block;
+  flex-shrink: 0;
 }
 
 /* Danh sách có dấu tick */
 .check-list {
-    list-style: none;
-    display: grid;
-    gap: 12px;
+  list-style: none;
+  display: grid;
+  gap: 12px;
 }
 
 .check-list li {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    font-size: 18px;
-    line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 @media (max-width: 767px) {
-    .check-list li {
-        font-size: 16px;
-    }
+  .check-list li {
+    font-size: 16px;
+  }
 }
 
 /* Người đánh giá: vòng tròn chữ cái đầu + tên + ghi chú */
 .person {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    line-height: 1.5;
-    text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  line-height: 1.5;
+  text-align: left;
 }
 
 .person__avatar {
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--gray-100);
-    color: var(--gray-800);
-    font-size: 14px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gray-100);
+  color: var(--gray-800);
+  font-size: 14px;
 }
 
 .person__avatar--lg {
-    width: 56px;
-    height: 56px;
+  width: 56px;
+  height: 56px;
 }
 
 .person__name,
 .person__note {
-    display: block;
+  display: block;
 }
 
 .person__name {
-    font-size: 18px;
+  font-size: 18px;
 }
 
 .person__note {
-    color: var(--gray-700);
-    font-size: 16px;
+  color: var(--gray-700);
+  font-size: 16px;
 }

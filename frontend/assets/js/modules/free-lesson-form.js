@@ -4,15 +4,15 @@
    ========================================================== */
 
 export function initFreeLessonForm() {
-    const freeForm = document.querySelector("[data-free-form]");
-    const freeThanks = document.querySelector("[data-free-thanks]");
+  const freeForm = document.querySelector("[data-free-form]");
+  const freeThanks = document.querySelector("[data-free-thanks]");
 
-    if (!freeForm || !freeThanks) return;
+  if (!freeForm || !freeThanks) return;
 
-    freeForm.querySelector("form").addEventListener("submit", (e) => {
-        e.preventDefault(); // không tải lại trang
-        freeForm.hidden = true;
-        freeThanks.hidden = false;
-        freeThanks.focus(); // để trình đọc màn hình đọc thẻ cảm ơn
-    });
+  freeForm.querySelector("form").addEventListener("submit", (e) => {
+    e.preventDefault(); // không tải lại trang
+    freeForm.hidden = true;
+    freeThanks.hidden = false;
+    freeThanks.focus(); // để trình đọc màn hình đọc thẻ cảm ơn
+  });
 }

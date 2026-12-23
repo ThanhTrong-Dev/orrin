@@ -4,25 +4,25 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: var(--font-sans);
-    color: var(--cream);
-    background: var(--dark);
+  font-family: var(--font-sans);
+  color: var(--cream);
+  background: var(--dark);
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
+  color: inherit;
+  text-decoration: none;
 }
 
 /* Khi menu đang mở thì khoá cuộn trang phía sau */
 body.menu-open {
-    overflow: hidden;
+  overflow: hidden;
 }
 
 /* TRANG KHOÁ HỌC (course.html)
@@ -30,6 +30,6 @@ body.menu-open {
    Phần dưới chỉ là những gì riêng của trang này. */
 /* Trang nền sáng: nền kem, chữ tối */
 body.page-light {
-    background: var(--cream);
-    color: var(--dark);
+  background: var(--cream);
+  color: var(--dark);
 }

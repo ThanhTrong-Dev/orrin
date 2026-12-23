@@ -756,7 +756,7 @@ Vai trò từng phần:
 - **Định nghĩa hoàn thành:**
   - Tài khoản thường gọi `/api/admin/*` bị 403. Admin đổi trạng thái đơn và sửa giá sản phẩm được.
   - Chế độ xem thử: bấm được mọi nút; dữ liệu sai báo lỗi từng ô giống hệt chủ shop; dữ liệu đúng trả `PREVIEW_READ_ONLY` kèm `wouldSave`.
-  - Database không đổi sau khi chạy hết test ở chế độ xem thử, kể cả gửi request thẳng tới API (so số dòng và `updated_at` trước/sau).
+  - Database không đổi sau khi chạy hết test ở chế độ xem thử, kể cả gửi request thẳng tới API (so số dòng và nội dung các bảng trước/sau).
   - Có test tự động cho mọi luật ở mục 3.6.1, kể cả đổi trạng thái đơn sai chiều.
 
 ### ☐ Giai đoạn 12 (tuỳ chọn): Form free lesson và email

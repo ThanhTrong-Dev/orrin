@@ -36,6 +36,7 @@ Figma đã vẽ lại theo luồng mới: nav mới (Course, Shaving Kits, About
 - **GitHub:** public. Trước khi đẩy lên phải dọn code cho gọn đẹp.
 - **Thư mục:** đã dời ra khỏi OneDrive sang `C:\Dev\orrin`.
 - **Chữ trên web:** tạm làm đúng theo Figma. 2 câu cũ nói "mua khoá học riêng" (Home phần "The Kit", testimonial Leo T. ở Course; khung Figma node 4234:1890) **giữ nguyên**, chờ bạn bàn lại rồi mới sửa cả Figma lẫn code.
+- **Thứ tự làm (chốt 2026-12-23):** Giai đoạn 1–3 dọn cấu trúc, giao diện giữ nguyên 100% → **Giai đoạn 3.5** dựng giao diện theo Figma mới → Giai đoạn 4 (HTML, SEO, đồng bộ nav/footer) → back-end. Đẩy lên GitHub để sau cùng.
 - **Git:** tên commit `ThanhTrong`, email ẩn danh noreply của GitHub (chỉ đặt trong repo này, không dùng Gmail thật).
 
 ---
@@ -594,6 +595,17 @@ Vai trò từng phần:
   - Chạy lại toàn bộ bài test cũ (giỏ hàng, checkout, gallery, lọc/sắp xếp, timeline, carousel, menu).
   - `window` không còn biến riêng của dự án.
 - **Commit:** `refactor(js): convert script.js into ES modules`
+
+### ☐ Giai đoạn 3.5: Giao diện theo Figma mới (thêm 2026-12-23)
+- **Mục tiêu:** front-end khớp trang "UI Design" trong Figma (bỏ qua Wireframes và layer "Old (unused)"). Chỉ giao diện, chưa có back-end.
+- **Việc làm:**
+  - Nav mới: Course, Shaving Kits, About us, Free lesson, Log in, giỏ hàng.
+  - Thêm trang About, Log in (có "View as student" / "View as store owner", tạm chưa chạy thật), Order confirmed.
+  - Chỉnh các trang cũ cho khớp Figma.
+  - Chữ: làm đúng Figma. 2 câu ở khung node 4234:1890 giữ nguyên tới khi bạn quyết.
+- **Chưa làm ở đây:** Admin 4 màn hình (Giai đoạn 9), Lesson Player (Giai đoạn 10).
+- **Rủi ro:** việc lớn, nên chia nhỏ mỗi trang một commit `feat(ui): ...`, xong trang nào dừng cho bạn duyệt trang đó.
+- **Định nghĩa hoàn thành:** từng trang so với ảnh chụp Figma ở desktop và mobile, console không lỗi, giỏ hàng và checkout vẫn chạy.
 
 ### ☐ Giai đoạn 4: HTML, SEO, nav/footer
 - **Mục tiêu:** HTML sạch, đồng bộ, đủ thẻ SEO.

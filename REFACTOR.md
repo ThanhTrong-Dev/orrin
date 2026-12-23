@@ -767,6 +767,7 @@ Vai trò từng phần:
   - README tiếng Anh gồm: giới thiệu, ảnh chụp, link demo, tài khoản demo, công nghệ, tính năng, cách chạy ở máy, cấu trúc thư mục, những gì đã học.
   - Deploy: Render (back-end, phục vụ luôn front-end) + Neon (database).
   - Thêm trang 404.
+  - Xem lại các mục ghi tạm ở mục 8 (ví dụ nút "Exit preview") và quyết làm hay bỏ.
   - Chạy lại toàn bộ checklist mục 7 trên link thật.
 - **Định nghĩa hoàn thành:** người lạ mở link, xem sản phẩm, thêm giỏ, đặt đơn demo, đăng nhập bằng tài khoản demo được, không lỗi console.
 - **Commit:** `docs: add README` · `chore: deploy config`
@@ -805,6 +806,7 @@ Vai trò từng phần:
 - Thay 4 video process và video bài học khi bạn có nội dung.
 - Trang About, Blog/Contact/Privacy/Terms, link mạng xã hội.
 - Quyết định font Reckless: mua bản quyền, hoặc bỏ hẳn và dùng Georgia.
+- **Nút "Exit preview" (ghi tạm 2026-12-23, chưa chốt):** nút trên dải báo chế độ xem thử, bấm là thoát phiên xem thử và về Home. Xem Figma đã vẽ chưa ở Giai đoạn 3.5; quyết định làm hay không ở Giai đoạn cuối.
 - **Trước khi đẩy repo public:** `fonts/` đang chứa Sequel Sans (font có bản quyền). Đẩy lên là phát tán lại font, cần quyết định bỏ ra khỏi repo (thêm vào `.gitignore` và gỡ khỏi lịch sử Git) hay thay font khác.
 
 ---

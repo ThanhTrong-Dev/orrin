@@ -1,0 +1,34 @@
+# Orrin
+
+Straight-razor course + shaving-kit shop. Personal portfolio demo.
+The full plan, status and decisions live in [REFACTOR.md](REFACTOR.md) (read section 0 first).
+
+## Stack
+- Front-end: plain HTML / CSS / JS. No framework, no build tool.
+- Back-end (planned): Node.js + Express + PostgreSQL, hosted free on Render + Neon.
+- Design source: Figma file `i47mUgqzkSQfUlGJCWKGfH`, page "UI Design" only. Ignore the Wireframes page and layers named "Old (unused)".
+
+## Scope
+- Real: products DB, admin CRUD (owner only), orders saved to DB, read-only preview mode on Log in.
+- Demo only: Lesson Player, videos, payment. Student sign-up is on hold.
+
+## Working rules
+1. Do not change existing UI or features unless asked.
+2. No framework, no build tool on the front-end.
+3. Never delete a file until the user approves the list.
+4. Do only the requested phase, then stop, summarise, give a checklist and wait.
+5. After each phase, update REFACTOR.md and this file.
+6. Save usage: check only the changed area plus the console; few full-page screenshots.
+
+## Conventions
+- Font: Sequel Sans on the web (Figma fonts do not matter).
+- Keep button effects. Mobile cards use 12px padding.
+- Code comments in Vietnamese. Files are UTF-8, LF.
+- Cart: `sessionStorage` key `orrin-cart-2`, `cart:change` event, max qty 10, free shipping from $150 (else $9).
+- Commits: Conventional Commits.
+
+## Status
+- 2026-12-23: removed unused files (see REFACTOR.md 1.5).
+- 2026-12-23: Phase 0 done. Moved to `C:\Dev\orrin`, Node v26.15.1 installed, git repo on `main` (local identity uses GitHub noreply email), zip backup in `C:\Dev`. Not pushed. Next: Phase 1, wait for approval.
+- Copy: follow Figma as-is. The 2 "course sold alone" sentences (Home "The Kit", Leo T. testimonial) stay unchanged until the user decides.
+- Before going public: `fonts/` holds licensed Sequel Sans; decide whether to keep it out of the repo.

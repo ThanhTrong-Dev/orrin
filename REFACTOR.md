@@ -1,0 +1,771 @@
+# REFACTOR.md: Kế hoạch tái cấu trúc và xây back-end cho Orrin
+
+> Trạng thái: **xong Giai đoạn 0 (2026-12-23), chờ duyệt trước Giai đoạn 1**.
+> Ngày audit: 2026-12-18. Cập nhật: 2026-12-23 (xem mục 0, các quyết định mới ở đó thay cho phần cũ nếu khác nhau).
+> Cách đọc: mục 1 là hiện trạng, mục 2–5 là đề xuất, mục 6 là lộ trình làm, mục 9 là những câu bạn cần trả lời trước.
+
+Thuật ngữ hay gặp (giải thích một lần ở đây):
+
+- **front-end**: phần chạy trong trình duyệt (HTML/CSS/JS).
+- **back-end**: chương trình chạy trên server, nói chuyện với database.
+- **API**: các "địa chỉ" mà front-end gọi để lấy hoặc gửi dữ liệu, ví dụ `GET /api/products`.
+- **endpoint**: một địa chỉ API cụ thể.
+- **database**: nơi lưu dữ liệu lâu dài, dạng bảng.
+- **deploy**: đưa web lên mạng cho người khác vào xem.
+- **ES modules**: cách chia JS thành nhiều file, file nào cần gì thì `import` cái đó.
+- **token (design token)**: biến CSS chứa màu, cỡ chữ, khoảng cách... dùng chung.
+
+---
+
+## 0. Quyết định mới (2026-12-23)
+
+Figma đã vẽ lại theo luồng mới: nav mới (Course, Shaving Kits, About us, Free lesson, Log in, giỏ hàng), thêm About, Log in, Lesson Player, Order confirmed và Admin 4 màn hình.
+
+| Phần | Làm thật hay demo |
+|---|---|
+| Sản phẩm trong database + admin thêm/sửa/ẩn | **Thật** |
+| Đơn hàng lưu vào database, admin xem và đổi trạng thái | **Thật** |
+| Đăng nhập admin | **Thật**, chỉ chủ shop (bạn) có tài khoản, không có đăng ký admin |
+| Xem thử ("View as student" / "View as store owner") ở trang Log in | **Thật**, nhưng chỉ đọc, không lưu gì |
+| Tạo tài khoản học viên | **Tạm gác**, Figma chưa có màn này, bạn sẽ quyết sau |
+| Lesson Player, video bài học | Demo giao diện, không có video |
+| Thanh toán | Demo, không trừ tiền thật |
+
+- **Công nghệ:** (a) Node.js + Express + PostgreSQL. Render free + Neon free, đã kiểm tra 2026-12-23: 0 đồng, không cần thẻ.
+- **Bán khoá học:** chỉ bán theo bộ, bộ nào cũng kèm khoá 10 bài; dụng cụ lẻ không kèm khoá. Khách không cần đăng nhập vẫn đặt hàng được.
+- **GitHub:** public. Trước khi đẩy lên phải dọn code cho gọn đẹp.
+- **Thư mục:** đã dời ra khỏi OneDrive sang `C:\Dev\orrin`.
+- **Chữ trên web:** tạm làm đúng theo Figma. 2 câu cũ nói "mua khoá học riêng" (Home phần "The Kit", testimonial Leo T. ở Course; khung Figma node 4234:1890) **giữ nguyên**, chờ bạn bàn lại rồi mới sửa cả Figma lẫn code.
+- **Git:** tên commit `ThanhTrong`, email ẩn danh noreply của GitHub (chỉ đặt trong repo này, không dùng Gmail thật).
+
+---
+
+## 1. Hiện trạng (audit)
+
+### 1.1 Các trang HTML
+
+| Trang | Dòng | CSS / JS dùng | Các section chính |
+|---|---|---|---|
+| `index.html` | 688 | style.css, script.js | hero, about, features, testimonial, process (4 video), stats, curriculum, guarantee, compare, pricing, shop, footer |
+| `course.html` | 569 | style.css, script.js | course-hero, outcomes (timeline 5 bước), lessons, mentors, pricing, testimonial, faq, cta |
+| `free-lesson.html` | 206 | style.css, script.js | free-hero (form + thẻ cảm ơn), learn-section, solo-quote |
+| `shaving-kits.html` | 472 | style.css, script.js | shop-hero, sets, tools (lọc + sắp xếp + phân trang), benefits, cta |
+| `kit-detail.html` | 415 | style.css, **products.js**, script.js | kit (gallery + thông tin + accordion), in-box, kit-lessons, reviews, related |
+| `checkout.html` | 179 | style.css, script.js | checkout (3 nhóm form + tóm tắt đơn), trang giỏ trống, trang đặt hàng xong |
+
+Mọi trang đều có `lang="en"`, `<title>` riêng, meta description và favicon. **Chưa trang nào có Open Graph.**
+
+### 1.2 style.css
+
+- **6.521 dòng, 134 KB, 27 `@media`.** Mọi trang nạp toàn bộ file, kể cả phần của trang khác.
+- **Thứ tự các nhóm** (theo comment trong file):
+
+| Dòng | Nhóm |
+|---|---|
+| 1–62 | 0. Khai báo font, 1. biến `:root`, 2. reset |
+| 63–1663 | Trang chủ: hero, nút, header, about, features, testimonial, process, stats, curriculum, guarantee, compare, pricing, shop, footer, hamburger, nav dính |
+| 1664–2357 | Responsive trang chủ (tablet ≤1024, mobile ≤767) |
+| 2358–2712 | Trang nền sáng: `nav--light`, nút giỏ hàng, course-hero dùng chung |
+| 2713–3659 | Trang Course: outcomes, lessons, mentors, FAQ/accordion, CTA, kèm responsive |
+| 3660–4248 | Trang Shaving Kits: sets, tools, phân trang, bộ lọc, benefits, kèm responsive |
+| 4249–5250 | Trang Kit Detail: breadcrumb, sản phẩm, in the box, lessons, reviews, related, kèm responsive |
+| 5251–5587 | Trang Free Lesson, kèm responsive |
+| 5588–6419 | Giỏ hàng (drawer) và Checkout, kèm responsive |
+| 6420–6521 | Khối "SỬA LỖI SAU ĐỢT KIỂM TRA": ghi đè lên các phần phía trên |
+
+- **Kiểu responsive:** desktop-first (`max-width`). Media query đang **gom theo trang, đặt cuối mỗi phần**, không nằm cạnh component.
+- **Biến đã có:** `--cream --dark --lime-pastel --brown --gray-200/300/700/800/900 --line --font-sans --font-serif --pad-x --pad-y --gap-head --btn-h`, cộng `--side --step-w --border` trong từng section.
+- **Giá trị viết cứng lặp lại** (ngoài `:root`):
+  - Màu:
+    - `#b4b0ad` ×17, `#fff` ×11, `#433a34` ×10, `#e8e7e7` ×3, `#1c130d` ×3 (trùng `--dark` mà không dùng biến).
+    - Thêm `#a3341f`, `#9c9793`, `#a4a2a1`.
+  - Màu tối có độ trong: `rgba(28,19,12,…)` có 8 mức khác nhau, `rgba(82,78,76,.08)` ×3.
+  - Cỡ chữ:
+    - Cỡ cố định: `16px` ×59, `18px` ×35, `20px` ×32, `14px` ×22, `32px` ×9, `24px` ×7.
+    - Cỡ co giãn: `clamp(36px, 4.72vw, 68px)` ×8, `clamp(40px, 6.11vw, 88px)` ×3, cùng nhiều `clamp()` khác.
+  - Transition: `0.3s` ×29, `0.4s` ×24, cộng 8 giá trị lẻ (0.15s, 0.25s, 0.28s, 0.35s, 0.45s, 0.7s, 0.9s).
+  - Breakpoint `1024px` / `767px` lặp trong 19 media query. CSS không cho dùng biến trong `@media`, nên chỉ ghi quy ước được.
+  - `--btn-h` bị khai báo lại ở 6 chỗ khác nhau.
+- **Chỗ trùng hoặc rối:**
+  - Khối "SỬA LỖI…" ở cuối ghi đè lên style phía trên, nên đọc một component phải xem 2–3 nơi.
+  - Mỗi trang có responsive riêng, nên style của một component (ví dụ nút, accordion) nằm rải ở nhiều chỗ.
+  - `.course-hero` được dùng lại cho `.shop-hero`, còn nhãn `[curriculum]` thì dùng chung. Đây là những component nên tách riêng.
+  - `!important` có 2 chỗ.
+- **Font:** `--font-serif: "Reckless"` (style.css:34) được `.nav__wordmark` dùng (style.css:219), nhưng **không có file font Reckless**. Trình duyệt đang hiện Georgia thay vào.
+
+### 1.3 script.js và products.js
+
+**script.js** có 1.620 dòng, là classic script (không phải module), chia theo mục:
+
+| Dòng | Mục | Chạy ở trang |
+|---|---|---|
+| 1 | Chữ sáng dần khi cuộn (`[data-reveal]`) | index, course |
+| 79 | Process: video chạy khi hover/tap | index |
+| 116 | Slideshow testimonial (kéo thả, vòng lặp) | index, course |
+| 276 | Menu hamburger, khoá cuộn, `inert` | tất cả |
+| 325 | Nav dính khi cuộn | tất cả |
+| 404 | Outcomes: timeline 5 bước | course |
+| 636 | Lessons: bấm bài thì đổi tên video | course |
+| 658 | FAQ accordion | course, kit-detail |
+| 680 | Thanh cuộn ngang của bảng compare | index |
+| 745 | Form free lesson → thẻ cảm ơn | free-lesson |
+| 762 | 9b: đổ dữ liệu sản phẩm theo `?item=`, nút Back | kit-detail |
+| 910 | 10: giỏ hàng (sessionStorage, drawer, thêm/sửa/xoá, Buy now) | tất cả |
+| 1258 | 11: lọc, sắp xếp, phân trang | shaving-kits |
+| 1425 | 12: checkout (validate, mã giảm giá, 2 bước trên mobile) | checkout |
+| 1584 | 13: đổi ảnh gallery | kit-detail |
+
+- **Biến toàn cục:**
+  - Script không phải module, nên khoảng 30 `const/let/function` khai báo ở ngoài cùng đều thành biến toàn cục, ví dụ `nav`, `carousel`, `filters`, `checkout`, `CART_KEY`, `readCart`, `money`...
+  - `kitProduct` là biến toàn cục dùng chung giữa mục 9b và 10d.
+  - `PRODUCTS` trong products.js cũng là biến toàn cục.
+- **Điểm tốt nên giữ:**
+  - Phần lớn các mục đã có kiểu "không có phần tử thì bỏ qua".
+  - Không thấy hàm nào khai báo mà không dùng.
+  - Comment tiếng Việt rõ ràng.
+- **Điểm cần chú ý:**
+  - Có 81 `addEventListener` trong một file.
+  - Có 3 chỗ dùng `innerHTML`. Khi dữ liệu đến từ API thì phải escape (chống chèn mã độc, gọi là XSS) hoặc chuyển sang `textContent`.
+  - Hằng số kinh doanh viết cứng ở front-end: phí ship và mốc miễn ship (script.js:917–920), mã `ORRIN10` (script.js:1433). Sau này phải chuyển lên server, vì front-end ai cũng sửa được.
+  - Giỏ hàng lưu trong `sessionStorage`: tải lại trang thì vẫn còn, **đóng tab thì mất**.
+- **products.js** (134 dòng) có 12 sản phẩm trong object `PRODUCTS`, gồm tên, giá, ảnh, mô tả, included, materials, box, lessons, reviews. Comment trong file ghi rõ: đổi tên hay giá ở đây thì **phải đổi tay cả thẻ bên shaving-kits.html**, tức dữ liệu đang bị lặp ở 2 nơi.
+
+### 1.4 HTML lặp giữa các trang
+
+| Khối | Tình trạng |
+|---|---|
+| Footer (61 dòng) | **Giống hệt nhau** ở 5 trang. Checkout không có footer (cố ý). |
+| Nav | **Lệch nhau.** Xem chi tiết bên dưới. |
+| Testimonial | Cùng một slideshow (khoảng 21 card) copy ở `index.html` và `course.html`. |
+| Pricing (3 bộ) | Có ở cả `index.html` và `course.html`. |
+
+Chi tiết chỗ lệch của nav:
+
+- `index.html`:
+  - Dùng nav tối, `logo.svg`, có comment.
+  - Logo trỏ `href="#"` (index.html:25).
+- `course`, `free-lesson`, `kit-detail`, `shaving-kits`:
+  - Dùng `nav--light` và `logo-dark.svg`.
+  - Logo trỏ `index.html`.
+- `kit-detail` và `shaving-kits` có thêm nút giỏ hàng (bạn đã quyết định chỉ 2 trang này có).
+- `checkout` dùng header rút gọn (6 dòng, cố ý).
+
+### 1.5 Những thứ KHÔNG dùng
+
+> ✅ Đã dọn 2026-12-23: xoá `scissors.png`, `.tag--lime`, thư mục `videos/` rỗng và 4 dòng `<source>` gọi video. Khung `<video>` vẫn giữ ảnh poster nên giao diện không đổi, không còn lỗi 404. `CLAUDE.md` giữ lại và đã viết nội dung (không xoá vì mỗi giai đoạn cần cập nhật nó). Font Reckless để nguyên.
+
+| Mục | Đường dẫn | Lý do |
+|---|---|---|
+| Ảnh kéo cắt (240 KB) | `images/shop/scissors.png` | Không file HTML/CSS/JS nào gọi tới |
+| Class `.tag--lime` | style.css:3055 | Không có trong HTML hay JS |
+| 4 video | `videos/process-1.mp4` → `process-4.mp4` | HTML có gọi (index.html:245, 257, 269, 281) nhưng **file không tồn tại**. Thư mục `videos/` đang rỗng. Hover vào dòng process sẽ gây lỗi 404 ngầm; người xem chỉ thấy ảnh poster. |
+| Font Reckless | style.css:34 | Khai báo nhưng không có file, nên đang hiện Georgia |
+| `CLAUDE.md` | gốc dự án | File rỗng (0 byte) |
+| Hàm JS | — | Không phát hiện hàm thừa |
+
+Ghi chú: công cụ quét còn báo `org` và `w3` là class không dùng, nhưng đó là chữ trong URL `w3.org`, không phải class thật.
+
+### 1.6 Lỗi và điểm yếu
+
+- **Link `href="#"`:** index 9, các trang khác 8, checkout 0. Gồm Blog, Contact, Privacy, Terms và mạng xã hội trong footer, cùng logo ở index.html:25. Footer "About Us" đang tạm trỏ `index.html#about`.
+- **Nút bấm không có chức năng:**
+  - Nút play: course.html:58 và :146; free-lesson.html:85; kit-detail.html:219, :233, :247.
+  - Mũi tên reviews: kit-detail.html:277.
+- **Đường dẫn hỏng:** chỉ có 4 video ở trên. Lần quét trước không có 404 nào khác và không có lỗi console ở 6 độ rộng màn hình.
+- **Ảnh:**
+  - Mọi `<img>` đều có `alt`; ảnh trang trí dùng `alt=""`.
+  - Còn thiếu `loading="lazy"` ở nhiều ảnh dưới màn hình đầu. Ví dụ course.html có 0/29 ảnh lazy.
+  - Còn thiếu `width/height` ở nhiều ảnh. Ví dụ index có 27/58 ảnh có, shaving-kits 5/23.
+  - Có `style="..."` viết thẳng trong HTML để cắt ảnh theo Figma: index 30 chỗ, kit-detail 11 chỗ.
+- **Ngữ nghĩa:**
+  - Mọi `<button>` đều có `type`; không có `div/span` giả làm nút.
+  - checkout.html có 3 thẻ `<h1>` cho 3 trạng thái (form, giỏ trống, đã đặt). Mỗi lúc chỉ hiện một nên chấp nhận được, nhưng có thể đổi sang 1 `<h1>` duy nhất.
+- **Ảnh nặng nhất** (tổng ảnh 3,8 MB, đã nén một lần):
+
+| Ảnh | Dung lượng |
+|---|---|
+| `hero-bg.jpg` | 352 KB |
+| `shop/master-set-large.png` | 338 KB |
+| `shop/razor-large.png` | 203 KB |
+| `curriculum/step-3.jpg` | 198 KB |
+
+- **Font:** `.otf` và `.ttf` tổng 136 KB. Tên file có dấu cách, ví dụ `Sequel Sans Roman Disp.otf`, nên CSS phải viết `%20`.
+- **SEO:** thiếu Open Graph, nên chia sẻ link sẽ không có ảnh preview. Chưa có trang 404.
+
+### 1.7 Dữ liệu viết cứng, sau này nên lấy từ back-end
+
+| Dữ liệu | Đang nằm ở |
+|---|---|
+| 12 sản phẩm (tên, giá, ảnh, mô tả...) | `products.js` **và** 12 thẻ trong `shaving-kits.html` (bị lặp) |
+| Giá 3 bộ (Foundation / Expert / Master) | pricing ở `index.html`, `course.html`, bảng compare ở `index.html` |
+| Danh sách bài học | `course.html` (lessons), `products.js` (lessons của từng kit), `kit-detail.html` |
+| Reviews sản phẩm | `kit-detail.html` (chỉ Expert Set có) |
+| Testimonials | `index.html` và `course.html` (bị lặp) |
+| FAQ, mentors, stats | `course.html`, `index.html` (nội dung tĩnh, **có thể giữ HTML**) |
+| Phí ship, mốc miễn ship, mã giảm giá | `script.js:917–920`, `script.js:1433` |
+
+---
+
+## 2. Đề xuất công nghệ back-end
+
+| Tiêu chí | (a) Node.js + Express + PostgreSQL | (b) PHP + MySQL (XAMPP) | (c) Supabase |
+|---|---|---|---|
+| Độ khó với người mới | Trung bình. Cùng ngôn ngữ JS với front-end, không phải học ngôn ngữ mới. | Dễ bắt đầu ở máy mình (XAMPP bấm là chạy), nhưng thêm một ngôn ngữ mới (PHP). | Dễ nhất. Gần như không viết server, gọi thẳng database từ JS. |
+| Học được cách back-end vận hành | **Cao.** Tự viết route, validate, hash mật khẩu, session, phân quyền. | Cao, nhưng nhiều tài liệu PHP cũ dạy cách viết không an toàn. | Thấp đến trung bình. Auth, API, phân quyền (Row Level Security) đều có sẵn, nên khó giải thích "bên trong chạy thế nào". |
+| Tài liệu, cộng đồng | Rất lớn và hiện đại | Lớn nhưng nhiều nguồn cũ | Tốt, đang phát triển |
+| Chi phí, deploy miễn phí | Back-end lên Render (gói free, ngủ sau ~15 phút không ai vào, lần đầu mở chờ khoảng 1 phút). Database PostgreSQL miễn phí ở Neon. | **Khó nhất.** XAMPP chỉ chạy ở máy mình; host PHP miễn phí (InfinityFree...) chậm, nhiều quảng cáo, hay giới hạn. | Gói free đủ dùng. Front-end lên Netlify/GitHub Pages. Project ngừng hoạt động sau khoảng 1 tuần không ai dùng (bấm bật lại được). |
+| Giá trị portfolio/CV | **Cao.** Express + PostgreSQL + REST API là bộ rất phổ biến khi tuyển. | Trung bình. Hợp với tuyển WordPress/PHP. | Trung bình đến cao. Thể hiện biết dùng công cụ hiện đại, nhưng ít thể hiện kỹ năng back-end. |
+
+> Ghi chú: chính sách gói miễn phí của Render, Neon và Supabase hay thay đổi. Đến lúc deploy sẽ kiểm tra lại.
+
+### Khuyên dùng: (a) Node.js + Express + PostgreSQL
+
+1. **Cùng ngôn ngữ JavaScript** với front-end bạn đang học, nên học một lần dùng được cả hai phía.
+2. **Bạn tự tay làm** mọi thứ một back-end thật cần có (route, validate, bcrypt, session, phân quyền, SQL có tham số), nên giải thích được khi đi phỏng vấn.
+3. **Deploy miễn phí được.** Mẹo: cho Express phục vụ luôn thư mục `frontend/`, thì front-end và API chạy chung một địa chỉ. Khi đó cookie đăng nhập đơn giản, gần như không phải lo CORS.
+
+Đề xuất kèm theo:
+
+- **PostgreSQL** (không dùng SQLite), vì máy mình và server thật dùng cùng một loại database. Dùng **Neon** (cloud, miễn phí) ngay từ lúc làm ở máy, không phải cài database.
+- **Thư viện tối thiểu:**
+  - `express`: khung server.
+  - `pg`: kết nối PostgreSQL.
+  - `bcryptjs`: hash mật khẩu, bản thuần JS nên cài trên Windows không lỗi.
+  - `express-session` + `connect-pg-simple`: lưu phiên đăng nhập vào database.
+  - `zod`: kiểm tra dữ liệu gửi lên.
+  - `helmet`: thêm header bảo mật.
+  - `express-rate-limit`: chặn thử mật khẩu liên tục.
+  - Dùng sẵn tính năng của Node 20+ (`node --watch`, `--env-file`) thay cho nodemon và dotenv.
+- **Lưu ý:** máy hiện **chưa cài Node.js**, cần cài bản LTS trước Giai đoạn 5.
+
+> **☑ MÌNH SẼ CHỌN:** **(a)** Node.js + Express + PostgreSQL (chốt 2026-12-23).
+
+---
+
+## 3. Tính năng back-end và thiết kế dữ liệu
+
+> Mục này viết theo lựa chọn (a). Nếu bạn chọn khác, bảng dữ liệu vẫn dùng được gần như nguyên vẹn.
+
+### 3.0 Quy ước chung
+
+- **Tiền lưu bằng số nguyên "cent"** (`price_cents INTEGER`, ví dụ $199 → `19900`) để tránh lỗi làm tròn số thập phân.
+- **Giá luôn do server tính** khi tạo đơn. Front-end gửi lên chỉ `product_id` và `qty`, không bao giờ gửi giá.
+- **Format lỗi thống nhất:**
+  ```json
+  { "error": { "code": "VALIDATION_ERROR", "message": "Email is invalid.", "fields": { "email": "Email is invalid." } } }
+  ```
+- **Mã lỗi dùng chung:**
+
+| Mã | Khi nào |
+|---|---|
+| `400` | Dữ liệu sai |
+| `401` | Chưa đăng nhập |
+| `403` | Không đủ quyền |
+| `404` | Không tìm thấy |
+| `409` | Trùng, ví dụ email đã đăng ký |
+| `429` | Gửi quá nhiều lần |
+| `500` | Lỗi server |
+
+- **Quyền truy cập:** 🌐 ai cũng gọi được · 🔒 cần đăng nhập · 🛡️ chỉ admin.
+
+### 3.1 Sản phẩm và khóa học (thay products.js)
+
+| Method | Đường dẫn | Gửi lên | Trả về | Lỗi | Quyền |
+|---|---|---|---|---|---|
+| GET | `/api/products?category=set\|tool&sort=popular\|price_asc\|price_desc&page=1&limit=9` | query | `{ items: [...], page, totalPages, total }` | 400 (tham số sai) | 🌐 |
+| GET | `/api/products/:slug` | — | sản phẩm + ảnh + included/materials/box + lessons + reviews | 404 | 🌐 |
+| GET | `/api/courses/:slug` | — | khóa học + danh sách bài (bài nào miễn phí thì có video) | 404 | 🌐 |
+| GET | `/api/testimonials` | — | danh sách testimonial | — | 🌐 |
+
+### 3.2 Giỏ hàng
+
+Giỏ được gắn với **session**: khách chưa đăng nhập cũng có giỏ. Khi đăng nhập thì giỏ gắn sang `user_id`. Như vậy tải lại trang hay đóng tab vẫn còn, trong thời hạn của session.
+
+| Method | Đường dẫn | Gửi lên | Trả về | Lỗi | Quyền |
+|---|---|---|---|---|---|
+| GET | `/api/cart` | — | `{ items: [{productId, slug, name, img, unitPrice, qty, color}], subtotal, shipping, total }` | — | 🌐 |
+| POST | `/api/cart/items` | `{ productId, qty, color? }` | giỏ mới | 400, 404, 409 (vượt 10 cái) | 🌐 |
+| PATCH | `/api/cart/items/:id` | `{ qty }` | giỏ mới | 400, 404 | 🌐 |
+| DELETE | `/api/cart/items/:id` | — | giỏ mới | 404 | 🌐 |
+
+### 3.3 Checkout (demo, không thanh toán thật)
+
+| Method | Đường dẫn | Gửi lên | Trả về | Lỗi | Quyền |
+|---|---|---|---|---|---|
+| POST | `/api/discounts/validate` | `{ code }` | `{ code, percent }` | 404 | 🌐 |
+| POST | `/api/orders` | `{ email, firstName, lastName, phone?, address, city, zip, country, discountCode? }` (sản phẩm lấy từ giỏ ở server) | `201 { orderId, number, total }` | 400, 409 (giỏ rỗng) | 🌐 (hoặc 🔒, xem câu hỏi Q4) |
+| GET | `/api/orders/:number` | — | chi tiết đơn, cho trang đặt hàng thành công | 404, 403 (không phải đơn của mình) | 🌐 qua session đặt đơn / 🔒 |
+
+Trang checkout và trang thành công ghi rõ: *"Demo portfolio: no real payment is taken."*
+
+### 3.4 Tài khoản
+
+> Cập nhật 2026-12-23: chỉ làm `login` / `logout` / `me` cho **admin** trước. `register` tạm gác (chờ bạn quyết). Thêm `POST /api/auth/preview` `{ role: "student" | "owner" }`: tạo phiên xem thử, mọi lệnh ghi (POST/PATCH/DELETE vào admin) trả `403 { error: "Preview mode: nothing is saved" }`.
+
+| Method | Đường dẫn | Gửi lên | Trả về | Lỗi | Quyền |
+|---|---|---|---|---|---|
+| POST | `/api/auth/register` | `{ name, email, password }` | `201 { user }` và đăng nhập luôn | 400, 409 | 🌐 |
+| POST | `/api/auth/login` | `{ email, password }` | `{ user }` | 400, 401, 429 | 🌐 |
+| POST | `/api/auth/logout` | — | `204` | — | 🔒 |
+| GET | `/api/auth/me` | — | `{ user }` hoặc `401` | 401 | 🌐 |
+| POST | `/api/auth/forgot-password` *(làm sau)* | `{ email }` | luôn `204` (không tiết lộ email có tồn tại hay không) | 429 | 🌐 |
+| POST | `/api/auth/reset-password` *(làm sau)* | `{ token, password }` | `204` | 400 | 🌐 |
+
+### 3.5 Dashboard học viên (cần bạn xác nhận, xem câu hỏi Q1)
+
+> Cập nhật 2026-12-23: Lesson Player chỉ là giao diện demo với dữ liệu mẫu. Các endpoint dưới đây **chưa làm** cho tới khi bạn quyết vụ tài khoản học viên.
+
+| Method | Đường dẫn | Trả về | Quyền |
+|---|---|---|---|
+| GET | `/api/me/courses` | khóa học đã có quyền học | 🔒 |
+| GET | `/api/me/courses/:slug/progress` | danh sách bài + đã xem bài nào | 🔒 (403 nếu chưa có quyền học) |
+| PUT | `/api/me/lessons/:id/progress` | `{ completed: true }` → `204` | 🔒 |
+| GET | `/api/me/orders` | đơn hàng đã đặt | 🔒 |
+
+### 3.6 Dashboard admin (làm sau cùng, dựa trên 4 màn hình đã thiết kế ở Figma)
+
+| Method | Đường dẫn | Ghi chú | Quyền |
+|---|---|---|---|
+| GET | `/api/admin/stats` | doanh thu, số đơn, sản phẩm bán chạy (cho biểu đồ) | 🛡️ |
+| GET | `/api/admin/orders?status=&page=` | danh sách đơn | 🛡️ |
+| PATCH | `/api/admin/orders/:id` | `{ status }` | 🛡️ |
+| GET / POST / PATCH / DELETE | `/api/admin/products[/:id]` | quản lý sản phẩm (DELETE = ẩn sản phẩm, không xoá hẳn) | 🛡️ |
+| GET / PATCH | `/api/admin/courses[/:id]`, `/api/admin/lessons/:id` | sửa khóa học và bài học | 🛡️ |
+
+### 3.7 Database (PostgreSQL)
+
+Ký hiệu: **PK** = khóa chính (mã định danh duy nhất của mỗi dòng), **FK** = khóa ngoại (trỏ sang bảng khác).
+
+```
+users            id PK (serial) · email TEXT UNIQUE NOT NULL · password_hash TEXT NOT NULL
+                 · name TEXT · role TEXT CHECK (role IN ('user','admin')) DEFAULT 'user'
+                 · created_at TIMESTAMPTZ DEFAULT now()
+
+products         id PK · slug TEXT UNIQUE · name TEXT · category TEXT CHECK ('set','tool')
+                 · price_cents INT CHECK (>= 0) · note TEXT · pill TEXT · description TEXT
+                 · details JSONB      -- included / materials / box / colors (ít khi lọc nên gom vào JSON cho gọn)
+                 · popularity INT · is_active BOOLEAN DEFAULT true · created_at
+
+product_images   id PK · product_id FK → products ON DELETE CASCADE · url TEXT · alt TEXT · position INT
+
+courses          id PK · slug UNIQUE · title · description
+lessons          id PK · course_id FK → courses · position INT · title · duration_sec INT
+                 · video_url TEXT NULL · is_free BOOLEAN
+product_lessons  product_id FK · lesson_id FK · PK (product_id, lesson_id)   -- "Lessons that use this kit"
+course_products  course_id FK · product_id FK · PK (course_id, product_id)   -- mua bộ nào thì có khóa nào
+
+reviews          id PK · product_id FK · author_name · rating INT CHECK (1–5) · body · created_at
+testimonials     id PK · author_name · role · quote · image_url · position
+
+carts            id PK · session_id TEXT UNIQUE NULL · user_id FK → users NULL UNIQUE · updated_at
+cart_items       id PK · cart_id FK → carts ON DELETE CASCADE · product_id FK · qty INT CHECK (1–10)
+                 · color TEXT NULL · UNIQUE (cart_id, product_id, color)
+
+discount_codes   code TEXT PK · percent INT CHECK (1–100) · is_active BOOLEAN
+orders           id PK · number TEXT UNIQUE (vd ORR-1042) · user_id FK NULL · email · first_name · last_name
+                 · phone NULL · address · city · zip · country
+                 · subtotal_cents · discount_cents · shipping_cents · total_cents · discount_code NULL
+                 · status TEXT CHECK ('pending','processing','shipped','cancelled') · created_at
+order_items      id PK · order_id FK → orders ON DELETE CASCADE · product_id FK
+                 · product_name TEXT · unit_price_cents INT · qty INT · color NULL
+                 -- lưu lại tên và giá lúc mua, để sau này sửa giá sản phẩm thì đơn cũ không đổi
+
+enrollments      user_id FK · course_id FK · order_id FK NULL · created_at · PK (user_id, course_id)
+lesson_progress  user_id FK · lesson_id FK · completed_at · PK (user_id, lesson_id)
+free_lesson_signups  id PK · name · email · created_at
+password_resets  token_hash TEXT PK · user_id FK · expires_at · used_at NULL   (làm sau)
+session          (bảng do connect-pg-simple tự tạo)
+```
+
+Quan hệ chính:
+
+- `products` 1–n `product_images`, 1–n `reviews`.
+- `products` n–n `lessons`, qua bảng `product_lessons`.
+- `carts` 1–n `cart_items`. `orders` 1–n `order_items`.
+- `users` 1–n `orders`. `users` n–n `courses`, qua bảng `enrollments`.
+- Đặt đơn có bộ kit, nếu đã đăng nhập, thì tự tạo `enrollments` cho khóa học tương ứng.
+
+---
+
+## 4. Cây thư mục đề xuất
+
+```
+orrin/
+├── frontend/                      ← mọi thứ trình duyệt tải về
+│   ├── index.html  course.html  free-lesson.html  shaving-kits.html
+│   ├── kit-detail.html  checkout.html
+│   ├── login.html  account.html  admin.html        (thêm ở các giai đoạn sau)
+│   ├── 404.html
+│   └── assets/
+│       ├── css/
+│       │   ├── base/        tokens.css · fonts.css · reset.css · typography.css
+│       │   ├── layout/      header.css · footer.css · container.css
+│       │   ├── components/  button.css · card.css · accordion.css · carousel.css
+│       │   │                cart-drawer.css · form.css · breadcrumb.css · pagination.css · tag.css
+│       │   └── pages/       home.css · course.css · free-lesson.css · shop.css
+│       │                    kit-detail.css · checkout.css · account.css · admin.css
+│       ├── js/
+│       │   ├── main.js              ← điểm vào duy nhất (type="module"), gọi init của từng module
+│       │   ├── modules/     nav.js · sticky-nav.js · reveal.js · process.js · carousel.js
+│       │   │                timeline.js · lessons.js · accordion.js · compare-scroll.js
+│       │   │                free-lesson-form.js · product-detail.js · gallery.js
+│       │   │                cart.js · filter-sort.js · checkout.js
+│       │   ├── services/    api.js  ← MỌI lệnh gọi back-end đi qua đây
+│       │   └── utils/       money.js · dom.js (tạo phần tử, escape) · storage.js
+│       ├── fonts/           sequel-sans-roman.otf · sequel-sans-medium.ttf
+│       ├── images/          hero/ · about/ · features/ · process/ · curriculum/ · guarantee/
+│       │                    shop/ · products/ · course/ · testimonials/ · footer/ · icons/ · logo/
+│       └── videos/
+├── backend/                       ← server Node.js
+│   ├── src/
+│   │   ├── routes/          products.routes.js · cart.routes.js · orders.routes.js · auth.routes.js ...
+│   │   │                    (nhận request, chỉ định controller nào xử lý)
+│   │   ├── controllers/     (đọc dữ liệu request, gọi repository, trả JSON)
+│   │   ├── repositories/    (chỉ chỗ này mới viết SQL)
+│   │   ├── middleware/      require-auth.js · require-admin.js · validate.js · error-handler.js
+│   │   ├── config/          db.js · session.js
+│   │   ├── validators/      (schema zod cho từng loại dữ liệu gửi lên)
+│   │   └── utils/           http-error.js · money.js
+│   ├── server.js                  ← file khởi động: tạo app Express, phục vụ ../frontend và /api
+│   ├── package.json
+│   └── .env.example               ← mẫu các biến bí mật (không chứa giá trị thật)
+├── database/
+│   ├── schema.sql                 ← tạo bảng
+│   └── seed.sql                   ← dữ liệu mẫu lấy từ nội dung web hiện tại (12 sản phẩm, bài học, review...)
+├── docs/
+│   └── screenshots/               ← ảnh chụp cho README
+├── README.md  CLAUDE.md  REFACTOR.md
+├── .gitignore  .editorconfig
+```
+
+Vai trò từng phần:
+
+- **`frontend/`**: giữ nguyên HTML/CSS/JS thuần.
+- **`assets/css/`**: thứ tự nạp đi từ chung tới riêng. `base` là nền tảng, `layout` là khung trang, `components` là các khối dùng lại, `pages` là phần riêng từng trang.
+- **`assets/js/`**:
+  - `modules/` mỗi file một chức năng.
+  - `services/api.js` là "cổng" duy nhất ra back-end.
+  - `utils/` là hàm nhỏ dùng chung.
+- **`backend/`**: chia 3 lớp. `routes` là cửa vào, `controllers` xử lý, `repositories` nói chuyện với database. Sửa SQL không đụng tới route và ngược lại.
+- **`database/`**: chạy `schema.sql` rồi `seed.sql` là có database y như web hiện tại.
+- **`docs/`**: ảnh minh hoạ cho README.
+
+---
+
+## 5. Tiêu chuẩn code
+
+### HTML
+
+- **Đúng ngữ nghĩa:**
+  - Dùng `header > nav`, `main`, `section` (có tiêu đề), `article` (card review, sản phẩm), `footer`.
+  - Thứ gì bấm để làm việc gì đó thì dùng `button`; thứ gì chuyển trang thì dùng `a`.
+- **Mỗi trang có:**
+  - `lang="en"`, `<title>` riêng, `meta description` và favicon (**đã có**).
+  - Open Graph: `og:title`, `og:description`, `og:image`, `og:url`, `og:type`, cùng `twitter:card`. Phần này **thiếu**.
+- **Ảnh:**
+  - Ảnh có nội dung thì `alt` mô tả; ảnh trang trí thì `alt=""`.
+  - Ảnh dưới màn hình đầu dùng `loading="lazy"`.
+  - Ảnh nào cũng có `width`/`height` để layout không nhảy lúc ảnh tải xong.
+- **Nav và footer giống nhau ở mọi trang.** So sánh các cách tránh copy:
+
+| Cách | Ưu điểm | Nhược điểm |
+|---|---|---|
+| **A. HTML tĩnh**, bọc bằng `<!-- NAV:START -->…<!-- NAV:END -->`, kèm script `scripts/sync-partials.js` để chép bản gốc sang mọi trang (chạy tay khi sửa) | SEO tốt nhất. Không nháy. Trang vẫn mở được khi JS lỗi. | Có thêm một script tiện ích, chạy bằng Node. |
+| B. JS chèn nav/footer lúc trang tải | Sửa một chỗ | Google đọc kém hơn. Nháy khi tải. Không có JS thì mất menu. |
+| C. Server render (EJS...) | Sửa một chỗ, SEO tốt | Trang không còn là HTML thuần, và front-end phụ thuộc server. |
+
+**Đề xuất cách A.** Trang đang dùng (`aria-current`) và nút giỏ hàng xử lý bằng thuộc tính `data-` trên `<body>`.
+
+### CSS
+
+- **Mọi giá trị lặp lại đều là biến trong `tokens.css`:**
+  - Màu, kể cả các mức `rgba` của màu tối.
+  - Font và thang cỡ chữ, ví dụ `--text-14/16/18/20/24/32` và `--display-lg: clamp(...)`.
+  - Spacing, bo góc, đổ bóng.
+  - Thời gian và kiểu chuyển động (`--dur-fast: .15s`, `--dur: .3s`, `--dur-slow: .4s`).
+- **Breakpoint:** CSS không cho dùng biến trong `@media`, nên chỉ ghi quy ước ở đầu `tokens.css`: chỉ dùng `1280 / 1024 / 767 / 374px`.
+- **BEM** (`block__element--modifier`): giữ đúng kiểu đang dùng (`nav__logo`, `accordion__panel`, `nav--light`).
+- **Giữ desktop-first** (`max-width`).
+  - Lý do: toàn bộ 6.521 dòng và thiết kế Figma đều đi từ desktop. Đổi sang mobile-first là viết lại gần hết và rất dễ làm lệch giao diện, trái với mục tiêu "không đổi giao diện".
+  - Quy định: chỉ dùng `max-width`, không trộn `min-width`, trừ khi cần một khoảng màn hình cụ thể (đã có 3 chỗ).
+- **Media query nằm cùng file với component tương ứng**, ngay dưới style của component đó.
+- **Mỗi trang chỉ nạp file nó cần**, theo thứ tự `base → layout → components → pages`. Dùng nhiều thẻ `<link>`, không dùng `@import` vì chậm hơn.
+- Bỏ dần `!important` và khối "SỬA LỖI…": gộp vào đúng component.
+
+### JavaScript
+
+- **ES modules:**
+  - `<script type="module" src="assets/js/main.js">`. Không còn biến toàn cục.
+  - Mỗi module `export function initX()`.
+  - Lưu ý: module chỉ chạy qua server (Live Server hoặc Express), không chạy khi mở file trực tiếp bằng đường dẫn `file://`.
+- **Module tự kiểm tra trước khi chạy:** `const root = document.querySelector(".filters"); if (!root) return;`
+- **Gọi API:**
+  - Tất cả đi qua `services/api.js`: một hàm `request()` chung, gửi cookie (`credentials: "include"`), đọc format lỗi thống nhất và ném lỗi có `message`.
+  - Giao diện luôn có 3 trạng thái: **đang tải** (skeleton hoặc nút disabled), **lỗi** (dòng báo cho người dùng và nút thử lại), **có dữ liệu**.
+- **Không dùng `innerHTML` với dữ liệu từ server.** Dùng `textContent`, hoặc hàm `escape()` trong `utils/dom.js`.
+- Tên biến và hàm bằng tiếng Anh, rõ nghĩa. Comment tiếng Việt ngắn cho logic khó.
+
+### Back-end
+
+- **Chia lớp:** route → (middleware validate/auth) → controller → repository → database.
+- **Validate ở server** bằng zod, cho mọi `body`, `query`, `params`. Lỗi trả đúng format ở mục 3.0, do một `error-handler` chung xử lý.
+- **Mật khẩu** hash bằng bcrypt, cost 10–12. Không bao giờ trả `password_hash` ra ngoài.
+- **Đăng nhập bằng session cookie**, không dùng JWT. Lý do:
+  - Front-end và API chạy chung một địa chỉ, nên cookie `httpOnly` là đơn giản và an toàn nhất. JS không đọc được cookie này, nên kẻ chèn mã cũng không lấy được.
+  - Đăng xuất là xoá session ngay, còn JWT thì phải đợi hết hạn.
+  - Cookie: `httpOnly`, `sameSite: "lax"`, `secure` khi chạy https.
+- **Phân quyền:** middleware `requireAuth` và `requireAdmin` (kiểm tra `role`).
+- **Bí mật để trong `.env`:** `DATABASE_URL`, `SESSION_SECRET`... Có `.env.example` chỉ ghi tên biến. `.gitignore` chặn `.env`.
+- **CORS:** vì chạy chung địa chỉ nên mặc định **tắt**. Chỉ bật cho `http://127.0.0.1:5500` khi phát triển bằng Live Server, nếu cần.
+- **Chống SQL injection:** chỉ dùng câu lệnh có tham số (`pool.query("... WHERE id = $1", [id])`), không bao giờ ghép chuỗi.
+- **Giới hạn đăng nhập sai:** `express-rate-limit` cho `/api/auth/login` (ví dụ 5 lần mỗi 15 phút cho mỗi IP). Thêm `helmet`.
+
+### Chung
+
+- **Tên file và thư mục:** kebab-case, không dấu cách, không chữ hoa. Ví dụ `Sequel Sans Roman Disp.otf` → `sequel-sans-roman.otf`.
+- **`.editorconfig`:** thụt 2 dấu cách, UTF-8, LF, có dòng trống cuối file. Hiện code đang thụt **4** dấu cách; đổi sang 2 sẽ làm ở giai đoạn tách file.
+- **Git commit theo Conventional Commits:** `feat:` thêm tính năng · `fix:` sửa lỗi · `refactor:` sắp xếp lại không đổi chức năng · `chore:` việc lặt vặt · `docs:` tài liệu · `style:` chỉ đổi định dạng code.
+
+---
+
+## 6. Các giai đoạn thực hiện
+
+> Mỗi giai đoạn: làm xong → kiểm tra theo mục 7 → commit → cập nhật REFACTOR.md và CLAUDE.md → **dừng, chờ bạn duyệt**.
+
+### ☑ Giai đoạn 0: Sao lưu và Git (xong 2026-12-23)
+- **Mục tiêu:** có điểm quay lại an toàn trước khi đụng code.
+- **Việc làm:**
+  - Máy **đã có Git 2.53**.
+  - `git init`, tạo `.gitignore` (`node_modules/`, `.env`, `.DS_Store`, `Thumbs.db`) và `.editorconfig`.
+  - Commit `chore: initial snapshot`.
+  - Nén thêm một bản zip dự phòng.
+  - Dời dự án sang `C:\Dev\orrin` **trước** `git init` (đã chốt Q8).
+- **File ảnh hưởng:** chỉ thêm file mới.
+- **Rủi ro:** OneDrive đồng bộ thư mục `.git` (và sau này `node_modules` với hàng nghìn file) có thể gây xung đột hoặc chậm.
+- **Định nghĩa hoàn thành:** `git log` có 1 commit, `git status` sạch, có file zip.
+- **Kết quả:**
+  - Node v26.15.1, npm 11.21.3 đã cài ở `C:\Program Files\nodejs`. Cần mở lại VS Code để terminal nhận lệnh `node`.
+  - Thêm `.gitignore`, `.editorconfig`, `.gitattributes` (ép LF, ảnh và font là file nhị phân).
+  - Zip dự phòng: `C:\Dev\orrin-backup-2026-12-23.zip`.
+  - Chưa đẩy lên GitHub.
+
+### ☐ Giai đoạn 1: Thư mục và tên file
+- **Mục tiêu:** đúng cây thư mục ở mục 4, phần `frontend/`. Chưa tách CSS/JS.
+- **Việc làm:**
+  - Dời 6 trang HTML vào `frontend/`; dời `images/`, `fonts/` vào `frontend/assets/` (thư mục `videos/` đã xoá).
+  - Đổi tên font sang kebab-case.
+  - Chia lại thư mục ảnh theo section nếu cần.
+  - Sửa mọi đường dẫn trong HTML, CSS, JS và `products.js`.
+- **File ảnh hưởng:** tất cả HTML, style.css (đường dẫn font, ảnh nền), products.js, script.js.
+- **Rủi ro:** sót một đường dẫn sẽ thành ảnh trắng hoặc 404. Live Server phải mở từ thư mục `frontend/`.
+- **Định nghĩa hoàn thành:** quét 6 trang không có 404 nào, giao diện y hệt.
+- **Commit:** `refactor: restructure folders and kebab-case file names`
+
+### ☐ Giai đoạn 2: Tách CSS
+- **Mục tiêu:** style.css thành các file nhỏ, dùng token, không đổi giao diện.
+- **Việc làm, theo 2 bước an toàn:**
+  1. **Cắt nguyên khối, giữ đúng thứ tự** thành các file theo mục 4. Mọi trang nạp đủ các file theo **cùng thứ tự cũ**. Thứ tự rất quan trọng vì CSS file sau đè file trước.
+  2. Mới đến:
+     - Dời media query về cạnh component.
+     - Gộp khối "SỬA LỖI…" vào đúng chỗ.
+     - Thay giá trị viết cứng bằng token.
+     - Cho mỗi trang chỉ nạp file nó cần.
+     - Đổi thụt lề sang 2 dấu cách.
+- **File ảnh hưởng:** style.css (sẽ xoá sau khi tách xong), tất cả HTML (thẻ `<link>`).
+- **Rủi ro:** **cao nhất trong phần front-end.** Đổi thứ tự là có thể làm lệch giao diện mà khó thấy. Cách giảm rủi ro: chụp ảnh từng trang ở 1440/768/375 **trước**, rồi so sánh **sau**.
+- **Định nghĩa hoàn thành:**
+  - Ảnh so sánh trước/sau không khác.
+  - Hover, menu, giỏ hàng, accordion vẫn chạy.
+  - Không còn mã màu hex viết cứng ngoài `tokens.css`, trừ các trường hợp có ghi chú.
+- **Commit:** `refactor(css): split stylesheet into base/layout/components/pages`
+
+### ☐ Giai đoạn 3: Chuyển JS sang ES modules
+- **Mục tiêu:** script.js và products.js thành các module theo mục 4.
+- **Việc làm:**
+  - Mỗi mục trong script.js thành một module có `init()`, gọi từ `main.js`.
+  - `PRODUCTS` thành `export`. Tạm giữ làm dữ liệu cho tới Giai đoạn 6.
+  - Bỏ biến toàn cục `kitProduct`: module product-detail trả dữ liệu cho cart.
+  - Đổi 3 chỗ `innerHTML`.
+  - Thêm `services/api.js`. Lúc này nó đọc `products.js`, để sau này chỉ cần đổi bên trong.
+- **File ảnh hưởng:** script.js, products.js (xoá sau khi tách), các thẻ `<script>` trong HTML, cùng script nhỏ trong `<head>` của kit-detail.
+- **Rủi ro:** module chạy **sau** khi HTML đọc xong (giống `defer`), nên có thể đổi thứ tự khởi tạo. Hiện tượng "nháy" ở kit-detail phải giữ được.
+- **Định nghĩa hoàn thành:**
+  - Console không lỗi ở 6 trang.
+  - Chạy lại toàn bộ bài test cũ (giỏ hàng, checkout, gallery, lọc/sắp xếp, timeline, carousel, menu).
+  - `window` không còn biến riêng của dự án.
+- **Commit:** `refactor(js): convert script.js into ES modules`
+
+### ☐ Giai đoạn 4: HTML, SEO, nav/footer
+- **Mục tiêu:** HTML sạch, đồng bộ, đủ thẻ SEO.
+- **Việc làm:**
+  - Thêm Open Graph và ảnh `og-image.jpg` (1200×630).
+  - Thêm `loading="lazy"` và `width/height` cho ảnh còn thiếu.
+  - Dời `style="..."` cắt ảnh sang CSS khi hợp lý.
+  - Đồng bộ nav/footer theo cách đã chọn (Q6). Logo index trỏ `index.html`.
+  - Xử lý các `href="#"` theo ý bạn (ẩn, hoặc trỏ trang "coming soon").
+- **File ảnh hưởng:** 6 trang HTML, có thể thêm `scripts/sync-partials.js`.
+- **Rủi ro:** thấp. Thêm `width/height` sai tỉ lệ có thể làm méo ảnh, nên CSS phải giữ `height: auto` hoặc `object-fit`.
+- **Định nghĩa hoàn thành:**
+  - Nav/footer khớp nhau 100% (so bằng `diff`) trừ các phần được phép khác.
+  - Có đủ thẻ OG ở mọi trang.
+  - Giao diện không đổi.
+- **Commit:** `feat(seo): add open graph, lazy images, sync nav and footer`
+
+### ☐ Giai đoạn 5: Khung back-end và database
+- **Mục tiêu:** server Express chạy được, có database với dữ liệu mẫu.
+- **Việc làm:**
+  - Cài Node.js LTS.
+  - Tạo `backend/` theo mục 4: `server.js` phục vụ `frontend/`, có route `GET /api/health`.
+  - Tạo database trên Neon; viết `schema.sql` và `seed.sql` (12 sản phẩm, ảnh, bài học, review, testimonial, mã ORRIN10, một tài khoản admin mẫu).
+  - Viết `.env.example`; thêm error handler chung, `helmet`, session.
+- **File ảnh hưởng:** chỉ thêm mới.
+- **Rủi ro:** lần đầu cài đặt môi trường. Lỗi kết nối database thường do sai `DATABASE_URL` hoặc thiếu `?sslmode=require`.
+- **Định nghĩa hoàn thành:**
+  - `npm run dev` mở được web ở `http://localhost:3000` y như Live Server.
+  - `/api/health` trả `{ ok: true, db: true }`.
+  - Bảng có đủ dữ liệu mẫu.
+- **Commit:** `feat(backend): scaffold express server, database schema and seed`
+
+### ☐ Giai đoạn 6: API sản phẩm và khóa học
+- **Việc làm:**
+  - Viết endpoint 3.1.
+  - `kit-detail` lấy dữ liệu từ `/api/products/:slug`.
+  - `shaving-kits` lấy danh sách, lọc, sắp xếp, phân trang qua API (xem Q7).
+  - Có trạng thái loading và lỗi. Xoá `products.js`.
+- **Định nghĩa hoàn thành:**
+  - Đổi giá trong database thì web đổi theo, mà không phải sửa HTML.
+  - Slug sai thì hiện trang lỗi đẹp, không hiện trang trắng.
+  - `?category=abc` trả 400.
+- **Commit:** `feat(products): serve products from API`
+
+### ☐ Giai đoạn 7: Giỏ hàng
+- **Việc làm:**
+  - Viết endpoint 3.2; `cart.js` chuyển từ `sessionStorage` sang API.
+  - Giữ nguyên drawer, giới hạn 10 cái, Buy now.
+  - Phí ship tính ở server.
+- **Định nghĩa hoàn thành:**
+  - Đóng tab rồi mở lại, giỏ vẫn còn.
+  - Thêm cái thứ 11 thì server trả 409 và web báo "Max 10 in cart".
+- **Commit:** `feat(cart): persist cart on server`
+
+### ☐ Giai đoạn 8: Checkout và đơn hàng
+- **Việc làm:**
+  - Viết endpoint 3.3: validate ở server, tính tiền ở server, tạo đơn trong một transaction (gói nhiều lệnh SQL, lỗi giữa chừng thì huỷ hết), xoá giỏ.
+  - Trang thành công hiện mã đơn. Thêm dòng "Demo, no real payment".
+- **Định nghĩa hoàn thành:**
+  - Đơn xuất hiện trong database với giá đúng, kể cả khi cố tình sửa giá ở trình duyệt.
+  - Dữ liệu sai trả 400 kèm lỗi từng ô.
+- **Commit:** `feat(orders): create demo orders`
+
+### ☐ Giai đoạn 9: Đăng nhập admin + chế độ xem thử
+
+> Cập nhật 2026-12-23: làm `login.html` theo Figma (Welcome Back + 2 nút xem thử). Phần đăng ký học viên tạm gác. Các mục bên dưới giữ để tham khảo khi bạn quyết.
+
+- **Việc làm:**
+  - Viết endpoint 3.4; thêm `login.html` (có phần đăng ký) và nút tài khoản trên nav.
+  - Thêm rate limit cho đăng nhập.
+  - Quên mật khẩu **để sau**, vì cần dịch vụ gửi email.
+- **Định nghĩa hoàn thành:**
+  - Đăng ký → đăng xuất → đăng nhập lại được.
+  - Sai mật khẩu 6 lần thì bị 429.
+  - Database chỉ có `password_hash`, không có mật khẩu gốc.
+- **Commit:** `feat(auth): register, login, logout`
+
+### ☐ Giai đoạn 10: Lesson Player (giao diện demo)
+
+> Cập nhật 2026-12-23: chỉ làm giao diện theo Figma với dữ liệu mẫu, không có video, không lưu tiến độ.
+
+- **Việc làm:** viết endpoint 3.5; thêm `account.html` gồm khóa học, tiến độ, đơn đã đặt.
+- **Định nghĩa hoàn thành:** mua bộ kit thì thấy khóa học; đánh dấu bài đã xem thì tải lại trang vẫn còn; người khác không xem được (403).
+
+### ☐ Giai đoạn 11: Dashboard admin
+- **Việc làm:** viết endpoint 3.6; làm `admin.html` theo 4 màn hình Figma đã thiết kế.
+- **Định nghĩa hoàn thành:** tài khoản thường gọi `/api/admin/*` bị 403; admin đổi trạng thái đơn và sửa giá sản phẩm được.
+
+### ☐ Giai đoạn 12 (tuỳ chọn): Form free lesson và email
+- **Việc làm:** lưu đăng ký vào `free_lesson_signups`; gửi email bài học, kèm quên mật khẩu, bằng Resend nếu bạn muốn (Q12).
+
+### ☐ Giai đoạn cuối: README, deploy, kiểm tra tổng thể
+- **Việc làm:**
+  - README tiếng Anh gồm: giới thiệu, ảnh chụp, link demo, tài khoản demo, công nghệ, tính năng, cách chạy ở máy, cấu trúc thư mục, những gì đã học.
+  - Deploy: Render (back-end, phục vụ luôn front-end) + Neon (database).
+  - Thêm trang 404.
+  - Chạy lại toàn bộ checklist mục 7 trên link thật.
+- **Định nghĩa hoàn thành:** người lạ mở link, xem sản phẩm, thêm giỏ, đặt đơn demo, đăng nhập bằng tài khoản demo được, không lỗi console.
+- **Commit:** `docs: add README` · `chore: deploy config`
+
+---
+
+## 7. Cách kiểm tra (checklist sau mỗi giai đoạn)
+
+**Front-end**
+- [ ] 6 trang mở được, **console không lỗi**, không file nào 404 (tab Network).
+- [ ] Giao diện giữ nguyên ở **1440px, 768px, 375px**. Chỉ chụp so sánh chỗ vừa sửa.
+- [ ] Hover nút, hover card features, hover process (desktop), chạm process (mobile).
+- [ ] Menu hamburger mở/đóng, Tab không thoát ra ngoài menu, nav dính khi cuộn.
+- [ ] Testimonial kéo được, timeline outcomes chạy, accordion mở/đóng.
+- [ ] Giỏ hàng: thêm, sửa số lượng, xoá, Buy now, giới hạn 10, tải lại trang vẫn còn.
+- [ ] Shaving Kits: lọc, sắp xếp, phân trang. Kit detail: đổi ảnh, nút Back, đúng sản phẩm theo `?item=`.
+- [ ] Checkout: báo lỗi khi bỏ trống hay sai email, mã ORRIN10, đặt hàng xong.
+- [ ] Bật "giảm chuyển động" trong máy thì hiệu ứng tắt đúng.
+
+**Back-end** (thử bằng tab Network hoặc file `.http` trong VS Code)
+- [ ] Mỗi endpoint mới: gửi đúng → mã 200/201 và dữ liệu đúng.
+- [ ] Gửi thiếu hoặc sai → 400 với format lỗi chung. Slug không có → 404.
+- [ ] Gọi endpoint 🔒 khi chưa đăng nhập → 401. User thường gọi endpoint 🛡️ → 403.
+- [ ] Không có giá trị bí mật nào trong code đã commit (`git grep -i "password\|secret"`).
+
+---
+
+## 8. Việc nên làm sau (không tự làm)
+
+- Nén ảnh sang **WebP/AVIF**, dùng `<picture>` có ảnh dự phòng.
+- Đổi font sang **.woff2** (nhẹ hơn khoảng 30–50%).
+- Đo **Lighthouse** (hiệu năng, khả năng truy cập, SEO), mục tiêu ≥ 90.
+- Test trên **điện thoại thật** (iPhone Safari và Android Chrome).
+- Trang **404** riêng.
+- Dòng chú thích **"Demo portfolio, not a real store"** ở footer và checkout.
+- Thay 4 video process và video bài học khi bạn có nội dung.
+- Trang About, Blog/Contact/Privacy/Terms, link mạng xã hội.
+- Quyết định font Reckless: mua bản quyền, hoặc bỏ hẳn và dùng Georgia.
+- **Trước khi đẩy repo public:** `fonts/` đang chứa Sequel Sans (font có bản quyền). Đẩy lên là phát tán lại font, cần quyết định bỏ ra khỏi repo (thêm vào `.gitignore` và gỡ khỏi lịch sử Git) hay thay font khác.
+
+---
+
+## 9. Câu hỏi cho bạn (cần trả lời trước khi bắt đầu)
+
+**Trước Giai đoạn 0**
+
+> ✅ Đã trả lời 2026-12-23: Q8 dời sang `C:\Dev\orrin`, Q9 public (dọn code trước khi đẩy), Q13 đã dọn, Q1 xem mục 0 (đăng ký học viên tạm gác), Q2 chọn (a), Q3 cài Node LTS, Q4 có, Q5 xem mục 0.
+
+- **Q8. Dời thư mục ra khỏi OneDrive?**
+  - Đề xuất dời sang `C:\Dev\orrin`. OneDrive đồng bộ `.git` và `node_modules` dễ gây xung đột và rất chậm.
+  - Có thể giữ OneDrive làm bản sao lưu zip.
+- **Q9. Repo GitHub để public hay private?**
+  - Portfolio thường để **public**, để nhà tuyển dụng xem code.
+  - Trước đây bạn từng hỏi về việc giữ code riêng tư.
+- **Q13. Danh sách xoá ở mục 1.5:** bạn có duyệt xoá `scissors.png`, `.tag--lime`, các dòng gọi 4 video chưa có, và `CLAUDE.md` rỗng (thay bằng bản có nội dung) không?
+
+**Trước phần front-end (Giai đoạn 1–4)**
+
+- **Q6. Nav/footer:** chọn cách A (HTML tĩnh + script đồng bộ, đề xuất), B (JS chèn) hay C (server render)?
+- **Q10. Đổi thụt lề từ 4 sang 2 dấu cách?** Việc này làm thay đổi gần như mọi dòng, nên khó xem lại lịch sử Git. Đề xuất: đổi **một lần** trong commit riêng `style:`.
+- **Q11. Các link `href="#"`:** tạm ẩn đi, hay trỏ tới một trang "Coming soon" chung?
+
+**Trước phần back-end (Giai đoạn 5 trở đi)**
+
+- **Q1. Tài khoản học viên và dashboard học viên.**
+  - Trước đây bạn đã quyết định: *không có tài khoản khách hàng, không có dashboard học viên; bài học miễn phí gửi qua email; chỉ có dashboard admin*.
+  - Bản yêu cầu mới lại có đăng ký/đăng nhập và dashboard học viên.
+  - Bạn muốn theo hướng nào? Nếu bỏ phần tài khoản khách thì bỏ Giai đoạn 9–10 (chỉ giữ đăng nhập admin) và dự án ngắn hơn nhiều.
+- **Q2. Công nghệ back-end:** a, b hay c? Điền vào ô "MÌNH SẼ CHỌN" ở mục 2.
+- **Q3. Cho phép cài Node.js LTS** lên máy? Cần cho lựa chọn (a), và cho script đồng bộ nav/footer.
+- **Q4. Khách chưa đăng nhập có được đặt hàng không** (guest checkout)? Đề xuất: **có**, giống web hiện tại. Đăng nhập chỉ để xem lại đơn và khóa học.
+- **Q5. Khóa học bán thế nào?**
+  - Nội dung hiện tại nói "khóa học đi kèm mọi bộ kit".
+  - Vậy mua bộ kit nào thì tự có quyền học? Có bán khóa học riêng không?
+  - Mua dụng cụ lẻ thì có quyền học không?
+- **Q7. Thẻ sản phẩm ở Shaving Kits:** render bằng JS từ API, đề xuất vì hết cảnh dữ liệu lặp 2 nơi (Google vẫn đọc được, chỉ kém hơn một chút)? Hay giữ HTML tĩnh?
+- **Q12. Email** (bài học miễn phí, quên mật khẩu): làm luôn trong dự án (cần tài khoản Resend miễn phí và một tên miền để gửi ổn định), hay để sau?
+- **Q14. Video bài học:** nếu sau này có video, bạn muốn để ở đâu (YouTube để chế độ không công khai, Cloudinary...)? Việc này chỉ ảnh hưởng cột `video_url`.
+- **Q15. Ngôn ngữ README:** đề xuất **tiếng Anh**, kèm một đoạn tóm tắt tiếng Việt nếu bạn muốn.

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaving Kits &amp; Tools – Orrin</title>
+    <!-- Dùng chung style.css với trang chủ (màu, font, nút, header, footer...) -->
+    <meta name="description" content="Straight razor kits and single tools: razors, strops, brushes, whetstones and care. Every set includes the full Orrin course.">
+    <link rel="icon" href="images/logo-dark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-light">
+
+    <!-- HEADER: giống trang chủ nhưng bản nền sáng (class nav--light) -->
+    <header class="nav nav--light">
+        <a href="index.html" class="nav__logo">
+            <img class="nav__logo-img" src="images/logo-dark.svg" alt="" width="24" height="24">
+            <span class="nav__wordmark">Orrin</span>
+        </a>
+
+        <nav class="nav__links" id="nav-menu" aria-label="Main">
+            <a href="index.html" class="nav__link">Home</a>
+            <a href="course.html" class="nav__link">Course</a>
+            <a href="shaving-kits.html" class="nav__link" aria-current="page">Shaving Kits</a>
+            <a href="kit-detail.html" class="nav__link">Expert Set</a>
+            <a href="free-lesson.html" class="nav__link">Free Lesson</a>
+        </nav>
+
+        <!-- Giỏ hàng + Enroll now (số món do script.js mục 10 đếm) -->
+        <div class="nav__actions">
+            <button class="nav__cart" type="button" aria-label="Cart, 0 items">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                    <path d="M3.5 6.5h13l-.9 11H4.4z"/>
+                    <path d="M7 9V5.25a3 3 0 0 1 6 0V9"/>
+                </svg>
+                <span class="nav__cart-count" aria-hidden="true">0</span>
+            </button>
+            <a href="course.html#pricing" class="btn-outline">Enroll now</a>
+        </div>
+
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+            <span class="nav__toggle-bar"></span>
+            <span class="nav__toggle-bar"></span>
+        </button>
+    </header>
+
+    <main>
+        <!-- ĐẦU TRANG: dùng lại kiểu chữ của course-hero, shop-hero chỉ chỉnh khoảng cách -->
+        <section class="course-hero shop-hero">
+            <div class="course-hero__head">
+                <div class="course-hero__titles">
+                    <p class="course-hero__label">[shop]</p>
+                    <h1 class="course-hero__title">Shaving Kits<br>&amp; Tools</h1>
+                </div>
+                <p class="course-hero__text shop-hero__text">Every set includes the full Orrin course. Start with a set, or restock single tools whenever you need them.</p>
+            </div>
+        </section>
+
+        <!-- SETS: 3 bộ dụng cụ -->
+        <section class="sets" id="sets" aria-labelledby="sets-title">
+            <div class="store-head">
+                <div class="store-head__titles">
+                    <p class="section-label">[course + kit]</p>
+                    <h2 class="store-head__title" id="sets-title">Start With A Set</h2>
+                </div>
+                <a href="course.html#pricing" class="section-label store-head__link">Compare sets →</a>
+            </div>
+
+            <div class="sets__grid">
+                <article class="set-card">
+                    <a href="kit-detail.html?item=foundation-set" class="set-card__img" aria-label="View Foundation Set">
+                        <img src="images/shop/razor-large.png" alt="Straight razor with a dark wooden handle">
+                    </a>
+                    <div class="set-card__info">
+                        <div class="set-card__row">
+                            <h3 class="set-card__name">Foundation Set</h3>
+                            <p class="set-card__price">$199</p>
+                        </div>
+                        <p class="set-card__tagline">Everything a beginner needs to start.</p>
+                        <p class="set-card__text">Full course + eBook · 5/8&quot; straight razor · Coticule whetstone</p>
+                    </div>
+                    <a href="kit-detail.html?item=foundation-set" class="btn-line set-card__btn">View set</a>
+                </article>
+
+                <article class="set-card">
+                    <a href="kit-detail.html?item=expert-set" class="set-card__img" aria-label="View Expert Set">
+                        <img src="images/shop/master-set-large.png" alt="Razor, strop, brush, whetstones, soap and balm laid out together">
+                        <span class="pill">Most popular</span>
+                    </a>
+                    <div class="set-card__info">
+                        <div class="set-card__row">
+                            <h3 class="set-card__name">Expert Set</h3>
+                            <p class="set-card__price">$289</p>
+                        </div>
+                        <p class="set-card__tagline">The complete toolkit for daily shaving.</p>
+                        <p class="set-card__text">Everything in Foundation · Badger brush &amp; leather strop · Soap &amp; aftershave balm</p>
+                    </div>
+                    <a href="kit-detail.html?item=expert-set" class="btn-lime set-card__btn set-card__btn--lime"><span class="btn-lime__label">View set</span></a>
+                </article>
+
+                <article class="set-card">
+                    <a href="kit-detail.html?item=master-set" class="set-card__img" aria-label="View Master Set">
+                        <img src="images/shop/master-set-small.jpg" alt="Full set with razor, case, strop, brush, razor oil and care products">
+                    </a>
+                    <div class="set-card__info">
+                        <div class="set-card__row">
+                            <h3 class="set-card__name">Master Set</h3>
+                            <p class="set-card__price">$379</p>
+                        </div>
+                        <p class="set-card__tagline">For those who want every detail perfected.</p>
+                        <p class="set-card__text">Everything in Expert · 6/8&quot; Bismarck razor · Tension strop &amp; razor oil</p>
+                    </div>
+                    <a href="kit-detail.html?item=master-set" class="btn-line set-card__btn">View set</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- INDIVIDUAL TOOLS: bộ lọc bên trái + lưới sản phẩm bên phải.
+             Thêm sản phẩm: chép 1 thẻ <li class="product"> rồi đổi data-category / data-price / data-stock ("in" hoặc "out").
+             Số lượng trong bộ lọc và số trang tự tính (script.js mục 11) -->
+        <section class="tools" id="tools" aria-labelledby="tools-title">
+            <div class="store-head store-head--tall">
+                <div class="store-head__titles">
+                    <p class="section-label">[single tools]</p>
+                    <h2 class="store-head__title" id="tools-title">Individual Tools</h2>
+                </div>
+                <div class="store-head__sort">
+                    <p class="store-head__count" aria-live="polite">9 products</p>
+                    <!-- Sắp xếp: script.js mục 11 -->
+                    <div class="sort">
+                        <button class="sort-btn" type="button" aria-expanded="false" aria-controls="sort-menu">Sort by: <span class="sort-btn__value">Most popular</span> <span aria-hidden="true">↓</span></button>
+                        <ul class="sort__menu" id="sort-menu" hidden>
+                            <li><button type="button" data-sort="popular" aria-pressed="true">Most popular</button></li>
+                            <li><button type="button" data-sort="low" aria-pressed="false">Price: low to high</button></li>
+                            <li><button type="button" data-sort="high" aria-pressed="false">Price: high to low</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools__body">
+                <aside class="filters" aria-label="Filters">
+                    <div class="filters__head">
+                        <p class="filters__title">Filters</p>
+                        <button class="filters__clear" type="button">Clear all</button>
+                    </div>
+
+                    <div class="filters__groups">
+                        <div class="filters__group filters__group--open">
+                            <button class="section-label filters__name" type="button" aria-expanded="true" aria-controls="filter-category">Category <span class="filters__sign" aria-hidden="true">–</span></button>
+                            <ul class="filters__options" id="filter-category">
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="category" value="all" checked>
+                                        <span>All</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="category" value="razors">
+                                        <span>Razors</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="category" value="brushes">
+                                        <span>Brushes</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="category" value="strops">
+                                        <span>Strops</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="category" value="stones">
+                                        <span>Stones</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="category" value="care">
+                                        <span>Soaps &amp; care</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="filters__group">
+                            <button class="section-label filters__name" type="button" aria-expanded="false" aria-controls="filter-price">Price <span class="filters__sign" aria-hidden="true">+</span></button>
+                            <ul class="filters__options" id="filter-price" hidden>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="price" value="0-49">
+                                        <span>Under $50</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="price" value="50-100">
+                                        <span>$50 – $100</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="price" value="101-9999">
+                                        <span>Over $100</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="filters__group">
+                            <button class="section-label filters__name" type="button" aria-expanded="false" aria-controls="filter-stock">Availability <span class="filters__sign" aria-hidden="true">+</span></button>
+                            <ul class="filters__options" id="filter-stock" hidden>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="stock" value="in">
+                                        <span>In stock</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="filters__option">
+                                        <input class="filters__box" type="checkbox" name="stock" value="out">
+                                        <span>Sold out</span>
+                                        <span class="filters__count"></span>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </aside>
+
+                <!-- Khung ngoài che đường kẻ thừa ở mép phải và mép dưới lưới -->
+                <div class="products">
+                    <ul class="products__grid">
+                        <li class="product" data-category="razors" data-price="119" data-stock="in">
+                            <a href="kit-detail.html?item=straight-razor" class="product__img" aria-label="View 5/8&quot; Straight Razor">
+                                <img src="images/shop/razor-small.jpg" alt="Open straight razor with a tortoiseshell handle" loading="lazy">
+                                <span class="pill">Best seller</span>
+                            </a>
+                            <div class="product__info">
+                                <h3 class="product__name">5/8&quot; Straight Razor</h3>
+                                <p class="product__price">$119</p>
+                                <p class="product__note">Carbon steel</p>
+                            </div>
+                            <button class="btn-line product__btn" type="button">Add to cart</button>
+                        </li>
+                        <li class="product" data-category="razors" data-price="169" data-stock="in">
+                            <a href="kit-detail.html?item=bismarck-razor" class="product__img" aria-label="View 6/8&quot; Bismarck Razor">
+                                <img src="images/shop-page/bismarck-razor.jpg" alt="Straight razor with a dark wooden handle" loading="lazy">
+                            </a>
+                            <div class="product__info">
+                                <h3 class="product__name">6/8&quot; Bismarck Razor</h3>
+                                <p class="product__price">$169</p>
+                                <p class="product__note">Carbon steel</p>
+                            </div>
+                            <button class="btn-line product__btn" type="button">Add to cart</button>
+                        </li>
+                        <li class="product" data-category="brushes" data-price="59" data-stock="in">
+                            <a href="kit-detail.html?item=badger-brush" class="product__img" aria-label="View Badger Brush">
+                                <img src="images/shop/brushes.jpg" alt="Four badger brushes with wooden handles" loading="lazy">
+                            </a>
+                            <div class="product__info">
+                                <h3 class="product__name">Badger Brush</h3>
+                                <p class="product__price">$59</p>
+                                <p class="product__note">Best badger hair</p>
+                            </div>
+                            <button class="btn-line product__btn" type="button">Add to cart</button>
+                        </li>
+                        <li class="product" data-category="strops" data-price="45" data-stock="in">
+                            <a href="kit-detail.html?item=leather-strop" class="product__img" aria-label="View Leather Strop">
+                                <img src="images/shop-page/leather-strop.jpg" alt="Black leather strop with a brass clip" loading="lazy">
+                            </a>
+                            <div class="product__info">
+                                <h3 class="product__name">Leather Strop</h3>
+                                <p class="product__price">$45</p>
+                                <p class="product__note">Black · Brown</p>
+                            </div>
+                            <button class="btn-line product__btn" type="button">Add to cart</button>
+                        </li>
+                        <li class="product" data-category="strops" data-price="65" data-stock="in">
+                            <a href="kit-detail.html?item=tension-strop" class="product__img" aria-label="View Tension Strop">
+                                <img src="images/shop-page/tension-strop.jpg" alt="Brown paddle strop with a wooden handle" loading="lazy">
+                                <span class="pill">New</span>
+                            </a>
+                            <div class="product__info">
+                                <h3 class="product__name">Tension Strop</h3>
+                                <p class="product__price">$65</p>
+                                <p class="product__note">Brown</p>
+                            </div>
+                            <button class="btn-line product__btn" type="button">Add to cart</button>
+                        </li>
+                        <li class="product" data-category="stones" data-price="79" data-stock="in">
+                            <a href="kit-detail.html?item=coticule-whetstone" class="product__img" aria-label="View Coticule Whetstone">
+                                <img src="images/shop-page/coticule-whetstone.jpg" alt="Two-layer whetstone" loading="lazy">
+                            </a>
+                            <div class="product__info">
+                                <h3 class="product__name">Coticule Whetstone</h3>
+                                <p class="product__price">$79</p>
+                                <p class="product__note">8000 grit</p>
+                            </div>
+                            <button class="btn-line product__btn" type="button">Add to cart</button>
+                        </li>
+                        <li class="product" data-category="care" data-price="18" data-stock="in">
+                            <a href="kit-detail.html?item=shaving-soap" class="product__img" aria-label="View Shaving Soap">
+                                <img src="images/shop-page/shaving-soap.jpg" alt="Shaving soap in a black bowl" loading="lazy">
+                            </a>
+                            <div class="product__info">
+                                <h3 class="product__name">Shaving Soap</h3>
+                                <p class="product__price">$18</p>
+                                <p class="product__note">Sandalwood</p>
+                            </div>
+                            <button class="btn-line product__btn" type="button">Add to cart</button>
+                        </li>
+                        <li class="product" data-category="care" data-price="22" data-stock="in">
+                            <a href="kit-detail.html?item=aftershave-balm" class="product__img" aria-label="View Aftershave Balm">
+                                <img src="images/shop-page/aftershave-balm.jpg" alt="Amber jar of aftershave balm" loading="lazy">
+                            </a>
+                            <div class="product__info">
+                                <h3 class="product__name">Aftershave Balm</h3>
+                                <p class="product__price">$22</p>
+                                <p class="product__note">Unscented</p>
+                            </div>
+                            <button class="btn-line product__btn" type="button">Add to cart</button>
+                        </li>
+                        <li class="product" data-category="care" data-price="12" data-stock="in">
+                            <a href="kit-detail.html?item=razor-oil" class="product__img" aria-label="View Razor Oil">
+                                <img src="images/shop-page/razor-oil.jpg" alt="Amber dropper bottle of razor oil" loading="lazy">
+                            </a>
+                            <div class="product__info">
+                                <h3 class="product__name">Razor Oil</h3>
+                                <p class="product__price">$12</p>
+                                <p class="product__note">30 ml</p>
+                            </div>
+                            <button class="btn-line product__btn" type="button">Add to cart</button>
+                        </li>
+                    </ul>
+                    <p class="products__empty" hidden></p>
+                </div>
+            </div>
+
+            <nav class="pagination" aria-label="Product pages">
+                <a href="#tools" class="section-label pagination__link" data-page="prev">← Previous</a>
+                <a href="#tools" class="section-label pagination__page is-current" data-page="1" aria-current="page">1</a>
+                <a href="#tools" class="section-label pagination__page" data-page="2">2</a>
+                <a href="#tools" class="section-label pagination__page" data-page="3">3</a>
+                <a href="#tools" class="section-label pagination__link" data-page="next">Next →</a>
+            </nav>
+        </section>
+
+        <!-- BENEFITS: 3 cam kết; icon dùng lại class .icon của trang chủ -->
+        <section class="benefits" aria-label="Why buy from Orrin">
+            <div class="benefit">
+                <span class="icon" aria-hidden="true">
+                    <span class="icon__part" style="inset: 17.76% 9.7%"><span class="icon__fill" style="inset: -2.55% -3.06%"><img src="images/icons/laptop.svg" alt=""></span></span>
+                </span>
+                <h2 class="benefit__name">Course included</h2>
+                <p class="benefit__text">Every set unlocks all 10 lessons and mentor feedback on your shaves.</p>
+            </div>
+            <div class="benefit">
+                <span class="icon" aria-hidden="true">
+                    <span class="icon__part" style="inset: 66.67% 18.75% 10.42% 18.75%"><span class="icon__fill" style="inset: 0 -2.5% -7.52% -2.5%"><img src="images/icons/box-body.svg" alt=""></span></span>
+                    <span class="icon__part" style="inset: 22.92% 6.25% 47.92% 6.25%"><span class="icon__fill" style="inset: -6.57% -2.89%"><img src="images/icons/box-rear-flaps.svg" alt=""></span></span>
+                    <span class="icon__part" style="inset: 52.08% 6.25% 22.92% 6.25%"><span class="icon__fill" style="inset: -7.34% -3.3%"><img src="images/icons/box-front-flaps.svg" alt=""></span></span>
+                </span>
+                <h2 class="benefit__name">Free shipping</h2>
+                <p class="benefit__text">On every order over $150, tracked from our workshop to your door.</p>
+            </div>
+            <div class="benefit">
+                <span class="icon" aria-hidden="true">
+                    <span class="icon__part" style="inset: 7.19% 7.18% 7.18% 7.19%"><span class="icon__fill" style="inset: -1.92%"><img src="images/icons/check-circle-line.svg" alt=""></span></span>
+                </span>
+                <h2 class="benefit__name">30-day trial</h2>
+                <p class="benefit__text">Try the course and the tools for 30 days. Not for you? Send it back for a full refund.</p>
+            </div>
+        </section>
+        <!-- CTA: ảnh nền + lớp tối 72%, chữ và 2 nút ở giữa -->
+        <section class="cta" aria-labelledby="cta-title">
+            <img class="cta__bg" src="images/stats/stats.jpg" alt="">
+            <div class="cta__content">
+                <div class="cta__titles">
+                    <h2 class="cta__title" id="cta-title">Start with a Free Lesson Today</h2>
+                    <p class="cta__text">20 minutes, no card needed. See if the straight razor is for you.</p>
+                </div>
+                <div class="cta__actions">
+                    <a href="free-lesson.html" class="btn-lime cta__btn"><span class="btn-lime__label">Watch a free lesson</span></a>
+                    <a href="#sets" class="btn-outline cta__btn cta__btn--outline">Compare kits</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <!-- Hàng trên: logo + 3 cột link, ngăn nhau bởi đường kẻ dọc -->
+        <div class="footer__top">
+            <div class="footer__brand">
+                <a href="#" aria-label="Orrin – back to top">
+                    <img src="images/footer/logo-mark.svg" alt="" width="48" height="48">
+                </a>
+            </div>
+
+            <nav class="footer__col" aria-label="Shop">
+                <h2 class="footer__heading">Shop</h2>
+                <ul class="footer__links">
+                    <li><a href="shaving-kits.html#tools" class="footer__link">Razors</a></li>
+                    <li><a href="shaving-kits.html" class="footer__link">Shaving Supplies</a></li>
+                    <li><a href="shaving-kits.html#tools" class="footer__link">Grooming</a></li>
+                    <li><a href="course.html" class="footer__link">Courses</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer__col" aria-label="Company">
+                <h2 class="footer__heading">Company</h2>
+                <ul class="footer__links">
+                    <li><a href="index.html" class="footer__link">Home</a></li>
+                    <li><a href="index.html#about" class="footer__link">About Us</a></li>
+                    <li><a href="#" class="footer__link">Blog</a></li>
+                    <li><a href="#" class="footer__link">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer__col">
+                <h2 class="footer__heading">Follow us</h2>
+                <ul class="footer__links">
+                    <li>
+                        <a href="#" class="footer__link footer__social">
+                            <img src="images/icons/instagram.svg" alt="" width="16" height="16"> Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="footer__link footer__social">
+                            <img src="images/icons/youtube.svg" alt="" width="16" height="16"> Youtube
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="footer__link footer__social">
+                            <img src="images/icons/facebook.svg" alt="" width="16" height="16"> Facebook
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hàng dưới: bản quyền trái, link pháp lý phải -->
+        <div class="footer__bottom">
+            <p>&copy; 2025 Orrin</p>
+            <div class="footer__legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

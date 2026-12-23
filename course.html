@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Course – Orrin</title>
+    <!-- Dùng chung style.css với trang chủ (màu, font, nút, header, footer...) -->
+    <meta name="description" content="The Orrin course: 10 video lessons from master barbers that take you from your first stroke to a calm daily shaving ritual.">
+    <link rel="icon" href="images/logo-dark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-light">
+
+    <!-- HEADER: giống trang chủ nhưng bản nền sáng (class nav--light) -->
+    <header class="nav nav--light">
+        <a href="index.html" class="nav__logo">
+            <img class="nav__logo-img" src="images/logo-dark.svg" alt="" width="24" height="24">
+            <span class="nav__wordmark">Orrin</span>
+        </a>
+
+        <nav class="nav__links" id="nav-menu" aria-label="Main">
+            <a href="index.html" class="nav__link">Home</a>
+            <a href="course.html" class="nav__link" aria-current="page">Course</a>
+            <a href="shaving-kits.html" class="nav__link">Shaving Kits</a>
+            <a href="kit-detail.html" class="nav__link">Expert Set</a>
+            <a href="free-lesson.html" class="nav__link">Free Lesson</a>
+        </nav>
+
+        <a href="#pricing" class="btn-outline">Enroll now</a>
+
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+            <span class="nav__toggle-bar"></span>
+            <span class="nav__toggle-bar"></span>
+        </button>
+    </header>
+
+    <main>
+        <!-- COURSE HERO: tiêu đề + mô tả + nút, ảnh video lớn, 4 con số -->
+        <section class="course-hero">
+
+            <div class="course-hero__head">
+                <div class="course-hero__titles">
+                    <p class="course-hero__label">[the course]</p>
+                    <h1 class="course-hero__title">Learn the Straight Razor in 10 Lessons</h1>
+                </div>
+
+                <div class="course-hero__aside">
+                    <p class="course-hero__text">Video lessons from master barbers, practised at home with the tools you’ll use daily.</p>
+                    <a href="free-lesson.html" class="btn-lime btn-lime--sm">
+                        <span class="btn-lime__label">Watch a free lesson</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Ảnh video: lớp tối 30% + nút play tròn ở giữa (chưa gắn video) -->
+            <div class="course-hero__media">
+                <img src="images/hero-bg.jpg" alt="Barber shaving a client's beard with a straight razor">
+                <button class="course-hero__play" type="button" aria-label="Play the free lesson">
+                    <img src="images/icons/play-button.svg" alt="" width="104" height="104">
+                </button>
+            </div>
+
+            <!-- 4 con số; dt = nhãn, dd = giá trị (giống section Stats trang chủ) -->
+            <dl class="course-stats">
+                <div class="course-stat">
+                    <dt class="course-stat__label">Video lessons</dt>
+                    <dd class="course-stat__value">10</dd>
+                </div>
+                <div class="course-stat">
+                    <dt class="course-stat__label">Of guided practice</dt>
+                    <dd class="course-stat__value">3h 50m</dd>
+                </div>
+                <div class="course-stat">
+                    <dt class="course-stat__label">No experience needed</dt>
+                    <dd class="course-stat__value">Beginner</dd>
+                </div>
+                <div class="course-stat">
+                    <dt class="course-stat__label">Access &amp; updates</dt>
+                    <dd class="course-stat__value">Lifetime</dd>
+                </div>
+            </dl>
+
+        </section>
+
+        <!-- OUTCOMES: nền nâu đậm, dòng thời gian 5 bước tự chạy (JS) -->
+        <section class="outcomes" aria-labelledby="outcomes-title">
+            <div class="outcomes__intro">
+                <div class="outcomes__titles">
+                    <p class="section-label">[what you’ll learn]</p>
+                    <h2 class="outcomes__title" id="outcomes-title">Five Skills.<br>One Calm Ritual.</h2>
+                </div>
+                <p class="outcomes__text">From your very first stroke to a daily routine. Each step builds on the last — so by lesson ten, the straight razor feels natural.</p>
+            </div>
+
+            <!-- Khung nhìn che phần thừa; băng ngang (track) trượt sang trái theo bước đang chọn -->
+            <div class="timeline" data-timeline>
+                <ol class="timeline__track" data-timeline-track>
+                    <li class="timeline__step is-active">
+                        <button class="timeline__btn" type="button" aria-current="step">
+                            <span class="timeline__dot" aria-hidden="true"></span>
+                            <span class="timeline__num">[01]</span>
+                            <span class="timeline__name">Choose the Right Razor</span>
+                            <span class="timeline__desc">Blade sizes, grinds and what suits your beard and skin.</span>
+                        </button>
+                    </li>
+                    <li class="timeline__step">
+                        <button class="timeline__btn" type="button">
+                            <span class="timeline__dot" aria-hidden="true"></span>
+                            <span class="timeline__num">[02]</span>
+                            <span class="timeline__name">Keep a Razor-Sharp Edge</span>
+                            <span class="timeline__desc">Hone and strop like a barber, in a few minutes a week.</span>
+                        </button>
+                    </li>
+                    <li class="timeline__step">
+                        <button class="timeline__btn" type="button">
+                            <span class="timeline__dot" aria-hidden="true"></span>
+                            <span class="timeline__num">[03]</span>
+                            <span class="timeline__name">Prep Like a Barber</span>
+                            <span class="timeline__desc">Hot towel, soap and a lather that protects your skin.</span>
+                        </button>
+                    </li>
+                    <li class="timeline__step">
+                        <button class="timeline__btn" type="button">
+                            <span class="timeline__dot" aria-hidden="true"></span>
+                            <span class="timeline__num">[04]</span>
+                            <span class="timeline__name">Shave Close, without Cuts</span>
+                            <span class="timeline__desc">The angles, stretches and passes that actually work.</span>
+                        </button>
+                    </li>
+                    <li class="timeline__step">
+                        <button class="timeline__btn" type="button">
+                            <span class="timeline__dot" aria-hidden="true"></span>
+                            <span class="timeline__num">[05]</span>
+                            <span class="timeline__name">Care for Skin &amp; Tools</span>
+                            <span class="timeline__desc">Aftercare and storage so your kit lasts for decades.</span>
+                        </button>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- LESSONS: video bên trái dính lại khi cuộn (sticky), danh sách 10 bài bên phải -->
+        <section class="lessons" id="lessons" aria-labelledby="lessons-title">
+            <div class="lessons__video">
+                <img src="images/course/lesson-video.jpg" alt="Straight razor lesson preview">
+                <button class="lessons__play" type="button" aria-label="Play lesson">
+                    <img src="images/icons/play-button.svg" alt="" width="84" height="84">
+                </button>
+                <p class="lessons__caption">
+                    <span class="lessons__now" data-now-num>Now playing · Lesson 01</span>
+                    <span class="lessons__now-title" data-now-title>Understanding Straight Razors</span>
+                </p>
+            </div>
+
+            <div class="lessons__body">
+                <div class="lessons__head">
+                    <div class="lessons__titles">
+                        <p class="section-label">[curriculum]</p>
+                        <h2 class="lessons__title" id="lessons-title">10 Lessons</h2>
+                    </div>
+                    <p class="lessons__text">From your very first stroke to a daily ritual — 3h 50m of video across three modules. Not sure yet? Try the free sample lesson first.</p>
+                </div>
+
+                <!-- Bấm 1 bài → ô video bên trái đổi tên bài đang phát (JS) -->
+                <ol class="lesson-list">
+                    <li><button class="lesson is-active" type="button" data-num="01" aria-pressed="true">
+                        <span class="lesson__tags"><span class="tag">Module 1</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">01</span> Understanding Straight Razors</span><span class="lesson__meta"><span class="lesson__time">18 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                    <li><button class="lesson" type="button" data-num="02" aria-pressed="false">
+                        <span class="lesson__tags"><span class="tag">Module 1</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">02</span> Choosing Your First Razor</span><span class="lesson__meta"><span class="lesson__time">21 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                    <li><button class="lesson" type="button" data-num="03" aria-pressed="false">
+                        <span class="lesson__tags"><span class="tag">Module 1</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">03</span> Honing a Straight Razor</span><span class="lesson__meta"><span class="lesson__time">22 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                    <li><button class="lesson" type="button" data-num="04" aria-pressed="false">
+                        <span class="lesson__tags"><span class="tag">Module 1</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">04</span> Stropping a Straight Razor</span><span class="lesson__meta"><span class="lesson__time">18 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                    <li><button class="lesson" type="button" data-num="05" aria-pressed="false">
+                        <span class="lesson__tags"><span class="tag">Module 2</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">05</span> Prep: Soap, Lather &amp; Hot Towel</span><span class="lesson__meta"><span class="lesson__time">24 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                    <li><button class="lesson" type="button" data-num="06" aria-pressed="false">
+                        <span class="lesson__tags"><span class="tag">Module 2</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">06</span> The Shave: Angles &amp; Stretches</span><span class="lesson__meta"><span class="lesson__time">31 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                    <li><button class="lesson" type="button" data-num="07" aria-pressed="false">
+                        <span class="lesson__tags"><span class="tag">Module 2</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">07</span> Against the Grain &amp; Touch-ups</span><span class="lesson__meta"><span class="lesson__time">27 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                    <li><button class="lesson" type="button" data-num="08" aria-pressed="false">
+                        <span class="lesson__tags"><span class="tag">Module 3</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">08</span> Skincare after Shaving</span><span class="lesson__meta"><span class="lesson__time">20 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                    <li><button class="lesson" type="button" data-num="09" aria-pressed="false">
+                        <span class="lesson__tags"><span class="tag">Module 3</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">09</span> Equipment Care &amp; Storage</span><span class="lesson__meta"><span class="lesson__time">25 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                    <li><button class="lesson" type="button" data-num="10" aria-pressed="false">
+                        <span class="lesson__tags"><span class="tag">Module 3</span></span>
+                        <span class="lesson__row"><span class="lesson__name"><span class="lesson__num">10</span> Building Your Daily Ritual</span><span class="lesson__meta"><span class="lesson__time">24 min</span><span class="lesson__icon" aria-hidden="true">+</span></span></span>
+                    </button></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- MENTORS: lưới 3 cột kẻ đường viền, nền nâu đậm -->
+        <section class="mentors" aria-labelledby="mentors-title">
+            <div class="mentors__head">
+                <p class="section-label">[your mentors]</p>
+                <h2 class="mentors__title" id="mentors-title">Learn from Master Barbers</h2>
+                <p class="mentors__text">Years behind the chair, now teaching you the same way they train new barbers — and reviewing your shaves.</p>
+            </div>
+
+            <div class="mentors__grid">
+                <!-- Hàng 1: ảnh lớn (2 cột) + chú thích ở đáy -->
+                <div class="mentors__cell mentors__cell--wide">
+                    <img class="mentor__img mentor__img--wide" src="images/about.jpg" alt="Elias Varga shaving a client with a straight razor">
+                </div>
+                <div class="mentors__cell mentors__cell--caption">
+                    <div class="mentor__caption">
+                        <div class="mentor__title-row">
+                            <p class="mentor__title"><span class="mentor__role">Head barber</span><span class="mentor__name">Elias Varga</span></p>
+                            <p class="mentor__years">15 yrs</p>
+                        </div>
+                        <p class="mentor__bio">Opened two barbershops and has trained more than 40 barbers. Leads the shaving and honing lessons.</p>
+                    </div>
+                </div>
+
+                <!-- Hàng 2: ô trống + 2 mentor -->
+                <div class="mentors__cell mentors__cell--empty" aria-hidden="true"></div>
+                <div class="mentors__cell">
+                    <img class="mentor__img" src="images/course/marco.jpg" alt="Marco Bellini coaching a barber in the shop">
+                    <div class="mentor__caption">
+                        <div class="mentor__title-row">
+                            <p class="mentor__title"><span class="mentor__role">Master barber</span><span class="mentor__name">Marco Bellini</span></p>
+                            <p class="mentor__years">11 yrs</p>
+                        </div>
+                        <p class="mentor__bio">Specialist in straight-razor technique. Reviews student shave videos every week.</p>
+                    </div>
+                </div>
+                <div class="mentors__cell">
+                    <img class="mentor__img" src="images/course/nadia.jpg" alt="Hot towel prep before a shave">
+                    <div class="mentor__caption">
+                        <div class="mentor__title-row">
+                            <p class="mentor__title"><span class="mentor__role">Skincare specialist</span><span class="mentor__name">Nadia Okafor</span></p>
+                            <p class="mentor__years">8 yrs</p>
+                        </div>
+                        <p class="mentor__bio">Covers prep and aftercare — the routines that keep irritation away.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- KITS: dùng lại y nguyên section Pricing của trang chủ -->
+        <section class="pricing" id="pricing">
+            <div class="pricing__header">
+                <h2 class="pricing__title">Everything you need for a Flawless Shave</h2>
+                <p class="pricing__intro">Every set includes the full course, so you learn with the exact tools you'll use at home. Pay once: no subscription, and the course is yours for life.</p>
+            </div>
+
+            <div class="pricing__plans">
+                <article class="plan">
+                    <div class="plan__head">
+                        <h3 class="plan__name">Foundation Set</h3>
+                        <p class="plan__tagline">Everything a beginner needs to start</p>
+                    </div>
+                    <p class="plan__price"><span class="plan__amount">$199</span> <span class="plan__note">(One-time)</span></p>
+                    <a href="kit-detail.html?item=foundation-set" class="btn-line plan__btn">Choose Foundation</a>
+                    <ul class="plan__features">
+                        <li><img src="images/icons/check-circle-gray.svg" alt="" width="18" height="18"> Full 10-part course + eBook</li>
+                        <li><img src="images/icons/check-circle-gray.svg" alt="" width="18" height="18"> 5/8" straight razor</li>
+                        <li><img src="images/icons/check-circle-gray.svg" alt="" width="18" height="18"> Coticule whetstone</li>
+                    </ul>
+                </article>
+
+                <article class="plan plan--featured">
+                    <span class="plan__badge">Most Popular</span>
+                    <div class="plan__head">
+                        <h3 class="plan__name">Expert Set</h3>
+                        <p class="plan__tagline">The complete toolkit for daily shaving</p>
+                    </div>
+                    <p class="plan__price"><span class="plan__amount">$289</span> <span class="plan__note">(One-time)</span></p>
+                    <a href="kit-detail.html" class="btn-lime plan__btn plan__btn--lime"><span class="btn-lime__label">Choose Expert</span></a>
+                    <ul class="plan__features">
+                        <li><img src="images/icons/check-circle-dark.svg" alt="" width="18" height="18"> Everything in Foundation</li>
+                        <li><img src="images/icons/check-circle-dark.svg" alt="" width="18" height="18"> Badger brush + leather strop</li>
+                        <li><img src="images/icons/check-circle-dark.svg" alt="" width="18" height="18"> Shaving soap &amp; aftershave balm</li>
+                    </ul>
+                </article>
+
+                <article class="plan">
+                    <div class="plan__head">
+                        <h3 class="plan__name">Master Set</h3>
+                        <p class="plan__tagline">For those who want every detail perfected</p>
+                    </div>
+                    <p class="plan__price"><span class="plan__amount">$379</span> <span class="plan__note">(One-time)</span></p>
+                    <a href="kit-detail.html?item=master-set" class="btn-line plan__btn">Choose Master</a>
+                    <ul class="plan__features">
+                        <li><img src="images/icons/check-circle-gray.svg" alt="" width="18" height="18"> Everything in Expert</li>
+                        <li><img src="images/icons/check-circle-gray.svg" alt="" width="18" height="18"> 6/8" Bismarck razor</li>
+                        <li><img src="images/icons/check-circle-gray.svg" alt="" width="18" height="18"> Tension strop + razor oil</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- TESTIMONIAL: dùng lại y nguyên của trang chủ (JS carousel dùng chung) -->
+        <section class="testimonial" id="testimonial">
+
+            <div class="testimonial__header">
+                <h2 class="testimonial__title">Shave with Intention. Finish with Precision.</h2>
+
+                <div class="testimonial__meta">
+                    <p class="testimonial__label">[testimonial]</p>
+
+                    <div class="carousel-arrows">
+                        <button class="arrow-btn arrow-btn--prev" type="button" aria-label="Previous testimonial" data-carousel-prev>
+                            <span class="arrow-btn__icon" aria-hidden="true">
+                                <span class="icon__part" style="inset: 30.53% 9.13% 28.6% 9.13%"><span class="icon__fill" style="inset: -18.02% -4.51% -9.01% -4.51%"><img src="images/icons/arrow.svg" alt=""></span></span>
+                            </span>
+                        </button>
+                        <button class="arrow-btn" type="button" aria-label="Next testimonial" data-carousel-next>
+                            <span class="arrow-btn__icon" aria-hidden="true">
+                                <span class="icon__part" style="inset: 30.53% 9.13% 28.6% 9.13%"><span class="icon__fill" style="inset: -18.02% -4.51% -9.01% -4.51%"><img src="images/icons/arrow.svg" alt=""></span></span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khung nhìn: chỉ hiện phần giữa của "băng chuyền" -->
+            <div class="carousel" data-carousel>
+                <!-- Băng chuyền: các card xếp hàng ngang, JS sẽ trượt nó qua lại -->
+                <div class="carousel__track" data-carousel-track>
+
+                    <article class="t-card">
+                        <img class="t-card__img" src="images/testimonials/testimonial-1.jpg" alt="" style="left: -14.58%; top: -4.46%; width: 130.39%; height: 106.16%">
+                        <div class="t-card__quote">
+                            <p class="t-card__text">"The honing and stropping lessons finally made it click. I sent in a video of my second shave and got notes back that fixed my angle straight away."</p>
+                            <p class="t-card__author">
+                                <span class="t-card__name">Daniel K.</span>
+                                <span class="t-card__role">Architect</span>
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="t-card">
+                        <img class="t-card__img" src="images/testimonials/testimonial-2.jpg" alt="" style="left: -22.69%; top: -20.39%; width: 130.19%; height: 125.39%">
+                        <div class="t-card__quote">
+                            <p class="t-card__text">"Ten lessons, none of them rushed. I paused, practised, then watched the next one. By lesson six I was shaving with a straight razor on my own."</p>
+                            <p class="t-card__author">
+                                <span class="t-card__name">Manuel M.</span>
+                                <span class="t-card__role">Artist</span>
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="t-card">
+                        <img class="t-card__img" src="images/testimonials/testimonial-3.jpg" alt="" style="left: -9.7%; top: -19.89%; width: 113.37%; height: 122.97%">
+                        <div class="t-card__quote">
+                            <p class="t-card__text">"I already had a razor, so I only bought the course. The prep lesson alone changed my skin — no more redness after shaving."</p>
+                            <p class="t-card__author">
+                                <span class="t-card__name">Leo T.</span>
+                                <span class="t-card__role">Student</span>
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ: ảnh bên trái, accordion bên phải (mỗi lần chỉ mở 1 câu — JS) -->
+        <section class="faq" id="faq" aria-labelledby="faq-title">
+            <div class="faq__head">
+                <p class="section-label faq__label">[faq]</p>
+                <h2 class="faq__title" id="faq-title">Answers to every question about the course</h2>
+            </div>
+
+            <div class="faq__body">
+                <div class="faq__media">
+                    <div class="faq__images">
+                        <img class="faq__img" src="images/course/lesson-video.jpg" alt="Barber in gloves shaving a beard with a straight razor">
+                        <img class="faq__img faq__img--contain" src="images/shop/razor-large.png" alt="Straight razor with a wooden handle">
+                    </div>
+                    <p class="faq__note">Can’t find your answer? Message us — we usually reply within a day.</p>
+                </div>
+
+                <div class="accordion" data-accordion>
+                    <div class="accordion__item is-open">
+                        <h3 class="accordion__heading">
+                            <button class="accordion__btn" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-q1">
+                                <span>Do I need any shaving experience?</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="accordion__panel" id="faq-1" role="region" aria-labelledby="faq-q1">
+                            <div><p class="accordion__answer">No. Lesson 1 starts from zero — most students are switching from cartridge razors and have never held a straight razor.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion__item">
+                        <h3 class="accordion__heading">
+                            <button class="accordion__btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-q2">
+                                <span>Which kit should I choose?</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-q2">
+                            <div><p class="accordion__answer">Foundation has everything a beginner needs. Expert adds a badger brush, leather strop and soap for daily shaving. Master is for those who want every detail perfected.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion__item">
+                        <h3 class="accordion__heading">
+                            <button class="accordion__btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q3">
+                                <span>Can I take the course without a kit?</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="accordion__panel" id="faq-3" role="region" aria-labelledby="faq-q3">
+                            <div><p class="accordion__answer">Not right now. The course comes with every set, so each lesson matches the tools in your hands. The Foundation Set is the simplest way to start.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion__item">
+                        <h3 class="accordion__heading">
+                            <button class="accordion__btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-q4">
+                                <span>How long do I have access to the course?</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="accordion__panel" id="faq-4" role="region" aria-labelledby="faq-q4">
+                            <div><p class="accordion__answer">For life. You keep every lesson and every future update, and can rewatch any step before you shave.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion__item">
+                        <h3 class="accordion__heading">
+                            <button class="accordion__btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-q5">
+                                <span>How does mentor feedback work?</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="accordion__panel" id="faq-5" role="region" aria-labelledby="faq-q5">
+                            <div><p class="accordion__answer">Upload a short video of your shave. A master barber watches it and sends you personal notes on angle, pressure and stretches within 48 hours.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion__item">
+                        <h3 class="accordion__heading">
+                            <button class="accordion__btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-q6">
+                                <span>Is a straight razor safe for beginners?</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="accordion__panel" id="faq-6" role="region" aria-labelledby="faq-q6">
+                            <div><p class="accordion__answer">Yes, when you learn the right angles first. The lessons go step by step, so you build control before your first full shave.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion__item">
+                        <h3 class="accordion__heading">
+                            <button class="accordion__btn" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-q7">
+                                <span>When will my kit arrive?</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="accordion__panel" id="faq-7" role="region" aria-labelledby="faq-q7">
+                            <div><p class="accordion__answer">You’ll get a tracking link by email as soon as your kit ships. The course is online, so you can start watching while you wait.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion__item">
+                        <h3 class="accordion__heading">
+                            <button class="accordion__btn" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-q8">
+                                <span>What if the course isn’t for me?</span>
+                                <span class="accordion__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="accordion__panel" id="faq-8" role="region" aria-labelledby="faq-q8">
+                            <div><p class="accordion__answer">Try the course and the tools for 30 days. Not for you? Send it back for a full refund.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA: ảnh nền + lớp tối 72%, chữ và 2 nút ở giữa -->
+        <section class="cta" aria-labelledby="cta-title">
+            <img class="cta__bg" src="images/stats/stats.jpg" alt="">
+            <div class="cta__content">
+                <div class="cta__titles">
+                    <h2 class="cta__title" id="cta-title">Start with a Free Lesson Today</h2>
+                    <p class="cta__text">20 minutes, no card needed. See if the straight razor is for you.</p>
+                </div>
+                <div class="cta__actions">
+                    <a href="free-lesson.html" class="btn-lime cta__btn"><span class="btn-lime__label">Watch a free lesson</span></a>
+                    <a href="#pricing" class="btn-outline cta__btn cta__btn--outline">Compare kits</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <!-- Hàng trên: logo + 3 cột link, ngăn nhau bởi đường kẻ dọc -->
+        <div class="footer__top">
+            <div class="footer__brand">
+                <a href="#" aria-label="Orrin – back to top">
+                    <img src="images/footer/logo-mark.svg" alt="" width="48" height="48">
+                </a>
+            </div>
+
+            <nav class="footer__col" aria-label="Shop">
+                <h2 class="footer__heading">Shop</h2>
+                <ul class="footer__links">
+                    <li><a href="shaving-kits.html#tools" class="footer__link">Razors</a></li>
+                    <li><a href="shaving-kits.html" class="footer__link">Shaving Supplies</a></li>
+                    <li><a href="shaving-kits.html#tools" class="footer__link">Grooming</a></li>
+                    <li><a href="course.html" class="footer__link">Courses</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer__col" aria-label="Company">
+                <h2 class="footer__heading">Company</h2>
+                <ul class="footer__links">
+                    <li><a href="index.html" class="footer__link">Home</a></li>
+                    <li><a href="index.html#about" class="footer__link">About Us</a></li>
+                    <li><a href="#" class="footer__link">Blog</a></li>
+                    <li><a href="#" class="footer__link">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer__col">
+                <h2 class="footer__heading">Follow us</h2>
+                <ul class="footer__links">
+                    <li>
+                        <a href="#" class="footer__link footer__social">
+                            <img src="images/icons/instagram.svg" alt="" width="16" height="16"> Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="footer__link footer__social">
+                            <img src="images/icons/youtube.svg" alt="" width="16" height="16"> Youtube
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="footer__link footer__social">
+                            <img src="images/icons/facebook.svg" alt="" width="16" height="16"> Facebook
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hàng dưới: bản quyền trái, link pháp lý phải -->
+        <div class="footer__bottom">
+            <p>&copy; 2025 Orrin</p>
+            <div class="footer__legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

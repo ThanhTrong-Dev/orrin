@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Lesson – Orrin</title>
+    <!-- Dùng chung style.css với trang chủ (màu, font, nút, header, footer...) -->
+    <meta name="description" content="Get a free 20-minute straight razor lesson in your inbox. No card needed.">
+    <link rel="icon" href="images/logo-dark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-light">
+
+    <!-- HEADER: giống trang chủ nhưng bản nền sáng (class nav--light) -->
+    <header class="nav nav--light">
+        <a href="index.html" class="nav__logo">
+            <img class="nav__logo-img" src="images/logo-dark.svg" alt="" width="24" height="24">
+            <span class="nav__wordmark">Orrin</span>
+        </a>
+
+        <nav class="nav__links" id="nav-menu" aria-label="Main">
+            <a href="index.html" class="nav__link">Home</a>
+            <a href="course.html" class="nav__link">Course</a>
+            <a href="shaving-kits.html" class="nav__link">Shaving Kits</a>
+            <a href="kit-detail.html" class="nav__link">Expert Set</a>
+            <a href="free-lesson.html" class="nav__link" aria-current="page">Free Lesson</a>
+        </nav>
+
+        <a href="course.html#pricing" class="btn-outline">Enroll now</a>
+
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+            <span class="nav__toggle-bar"></span>
+            <span class="nav__toggle-bar"></span>
+        </button>
+    </header>
+
+    <main>
+        <!-- ĐẦU TRANG: form nhận bài học bên trái, ảnh video bên phải -->
+        <section class="free-hero" aria-labelledby="free-title">
+            <div class="free-hero__left" data-free-form>
+                <div class="free-hero__titles">
+                    <p class="section-label">[Free lesson]</p>
+                    <h1 class="free-hero__title" id="free-title">Your First Straight<br>Razor Shave — Free</h1>
+                    <p class="free-hero__text">Get a free 20-minute sample lesson in your inbox. No card, no catch.</p>
+                </div>
+
+                <ul class="check-list">
+                    <li><img src="images/icons/check-circle.svg" alt="" width="19" height="19"> A 20-minute video lesson</li>
+                    <li><img src="images/icons/check-circle.svg" alt="" width="19" height="19"> The 5-step prep routine (PDF)</li>
+                    <li><img src="images/icons/check-circle.svg" alt="" width="19" height="19"> Which razor to buy first</li>
+                </ul>
+
+                <!-- Bản tĩnh: bấm gửi chỉ hiện thẻ cảm ơn, CHƯA gửi dữ liệu đi đâu -->
+                <form class="free-form">
+                    <label class="field">
+                        <span class="section-label">First name</span>
+                        <input class="field__input" type="text" name="name" placeholder="Your first name" autocomplete="given-name" required pattern=".*\S.*" title="Enter your first name.">
+                    </label>
+                    <label class="field">
+                        <span class="section-label">Email</span>
+                        <input class="field__input" type="email" name="email" placeholder="you@email.com" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email like you@email.com.">
+                    </label>
+                    <label class="filters__option free-form__agree">
+                        <input class="filters__box" type="checkbox" name="agree">
+                        <span>I agree to receive shaving tips by email</span>
+                    </label>
+                    <button class="btn-lime free-form__btn" type="submit"><span class="btn-lime__label">Send me the lesson</span></button>
+                    <p class="free-form__note">No spam. Unsubscribe anytime.</p>
+                </form>
+            </div>
+
+            <!-- Thẻ cảm ơn: ẩn sẵn, hiện ra sau khi gửi form (script.js mục 9) -->
+            <div class="thanks" data-free-thanks tabindex="-1" hidden>
+                <img src="images/icons/check-circle-line.svg" alt="" width="50" height="50">
+                <h2 class="thanks__title">Check Your Inbox</h2>
+                <p class="thanks__text">Your free lesson is on its way. While you wait, see what the full course covers.</p>
+                <div class="thanks__actions">
+                    <a href="course.html" class="btn-lime btn-lime--sm"><span class="btn-lime__label">Explore the full course</span></a>
+                    <a href="index.html" class="btn-line thanks__home">Back to home</a>
+                </div>
+            </div>
+
+            <div class="free-hero__media">
+                <img class="free-hero__img" src="images/hero-bg.jpg" alt="Barber shaving a client's beard with a straight razor">
+                <button class="play-btn play-btn--lg" type="button" aria-label="Play the sample lesson"><img src="images/icons/play.svg" alt="" width="24" height="24"></button>
+                <p class="free-hero__caption">Sample lesson <span>20 min</span></p>
+            </div>
+        </section>
+
+        <!-- WHAT YOU'LL LEARN: 3 chương -->
+        <section class="learn-section" aria-labelledby="learn-title">
+            <div class="store-head store-head--tall store-head--page">
+                <div class="store-head__titles">
+                    <p class="section-label">[Inside the lesson]</p>
+                    <h2 class="store-head__title" id="learn-title">What You’ll Learn<br>In 20 Minutes</h2>
+                </div>
+                <p class="store-head__text">Three short chapters that take you from unboxing to your first calm, careful passes.</p>
+            </div>
+            <ul class="learn-grid">
+                <li class="learn">
+                    <img class="learn__img" src="images/course/lesson-video.jpg" alt="" loading="lazy">
+                    <div class="learn__info">
+                        <p class="learn__num">01</p>
+                        <h3 class="learn__name">Meet The Straight Razor</h3>
+                        <p class="learn__text">Parts of the blade and why it shaves closer than a cartridge.</p>
+                    </div>
+                </li>
+                <li class="learn">
+                    <img class="learn__img" src="images/course/nadia.jpg" alt="" loading="lazy">
+                    <div class="learn__info">
+                        <p class="learn__num">02</p>
+                        <h3 class="learn__name">Prep Like A Barber</h3>
+                        <p class="learn__text">Hot towel, soap and a lather that protects your skin.</p>
+                    </div>
+                </li>
+                <li class="learn">
+                    <img class="learn__img" src="images/about.jpg" alt="" loading="lazy">
+                    <div class="learn__info">
+                        <p class="learn__num">03</p>
+                        <h3 class="learn__name">Your First Passes</h3>
+                        <p class="learn__text">The right angle, the stretch and the safest first strokes.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- TESTIMONIAL: 1 lời nhận xét ở giữa -->
+        <section class="solo-quote" aria-label="Student review">
+            <figure>
+                <span class="stars" role="img" aria-label="5 out of 5 stars"><img src="images/icons/star-lg.svg" alt="" width="20" height="20"><img src="images/icons/star-lg.svg" alt="" width="20" height="20"><img src="images/icons/star-lg.svg" alt="" width="20" height="20"><img src="images/icons/star-lg.svg" alt="" width="20" height="20"><img src="images/icons/star-lg.svg" alt="" width="20" height="20"></span>
+                <blockquote>“Zero barber experience and honestly a bit scared. The lessons are clear and calm — now it’s the most relaxing ten minutes of my morning.”</blockquote>
+                <figcaption class="person">
+                    <span class="person__avatar person__avatar--lg" aria-hidden="true">LT</span>
+                    <span class="person__text"><span class="person__name">Leo T.</span><span class="person__note">Student</span></span>
+                </figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <!-- Hàng trên: logo + 3 cột link, ngăn nhau bởi đường kẻ dọc -->
+        <div class="footer__top">
+            <div class="footer__brand">
+                <a href="#" aria-label="Orrin – back to top">
+                    <img src="images/footer/logo-mark.svg" alt="" width="48" height="48">
+                </a>
+            </div>
+
+            <nav class="footer__col" aria-label="Shop">
+                <h2 class="footer__heading">Shop</h2>
+                <ul class="footer__links">
+                    <li><a href="shaving-kits.html#tools" class="footer__link">Razors</a></li>
+                    <li><a href="shaving-kits.html" class="footer__link">Shaving Supplies</a></li>
+                    <li><a href="shaving-kits.html#tools" class="footer__link">Grooming</a></li>
+                    <li><a href="course.html" class="footer__link">Courses</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer__col" aria-label="Company">
+                <h2 class="footer__heading">Company</h2>
+                <ul class="footer__links">
+                    <li><a href="index.html" class="footer__link">Home</a></li>
+                    <li><a href="index.html#about" class="footer__link">About Us</a></li>
+                    <li><a href="#" class="footer__link">Blog</a></li>
+                    <li><a href="#" class="footer__link">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer__col">
+                <h2 class="footer__heading">Follow us</h2>
+                <ul class="footer__links">
+                    <li>
+                        <a href="#" class="footer__link footer__social">
+                            <img src="images/icons/instagram.svg" alt="" width="16" height="16"> Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="footer__link footer__social">
+                            <img src="images/icons/youtube.svg" alt="" width="16" height="16"> Youtube
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="footer__link footer__social">
+                            <img src="images/icons/facebook.svg" alt="" width="16" height="16"> Facebook
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hàng dưới: bản quyền trái, link pháp lý phải -->
+        <div class="footer__bottom">
+            <p>&copy; 2025 Orrin</p>
+            <div class="footer__legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

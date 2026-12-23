@@ -1,0 +1,13 @@
+# Thư viện Node (cài lại bằng npm install)
+node_modules/
+
+# Biến môi trường, mật khẩu
+.env
+.env.*
+
+# File rác của hệ điều hành
+.DS_Store
+Thumbs.db
+
+# Cài đặt Claude Code riêng trên máy
+.claude/settings.local.json

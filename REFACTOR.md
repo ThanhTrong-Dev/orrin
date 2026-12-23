@@ -38,7 +38,7 @@ Figma đã vẽ lại theo luồng mới: nav mới (Course, Shaving Kits, About
 - **Chữ trên web:** tạm làm đúng theo Figma. 2 câu cũ nói "mua khoá học riêng" (Home phần "The Kit", testimonial Leo T. ở Course; khung Figma node 4234:1890) **giữ nguyên**, chờ bạn bàn lại rồi mới sửa cả Figma lẫn code.
 - **Thứ tự làm (chốt 2026-12-23):** Giai đoạn 1–3 dọn cấu trúc, giao diện giữ nguyên 100% → **Giai đoạn 3.5** dựng giao diện theo Figma mới → Giai đoạn 4 (HTML, SEO, đồng bộ nav/footer) → back-end. Đẩy lên GitHub để sau cùng.
 - **Chế độ xem thử admin (chốt 2026-12-23):** người xem bấm "View as store owner" thì dùng được trang admin như thật: mở form, gõ, bấm Save/Delete. Khi bấm thì hiện "Preview mode, changes are not saved". Server luôn chặn việc ghi vào database ở chế độ này, chỉ tài khoản chủ shop mới sửa thật. Mục đích: cho nhà tuyển dụng thấy logic bên trong, không chỉ giao diện.
-  - *Đề xuất, chờ duyệt:* ở chế độ xem thử, server vẫn chạy kiểm tra dữ liệu thật (sai thì báo lỗi từng ô) rồi mới từ chối lưu, để người xem thấy cả phần validate.
+  - **Đã chốt:** ở chế độ xem thử, server vẫn chạy kiểm tra dữ liệu và luật nghiệp vụ như thật (sai thì báo lỗi từng ô) rồi mới từ chối lưu. Chi tiết ở mục 3.6.1.
 - **Git:** tên commit `ThanhTrong`, email ẩn danh noreply của GitHub (chỉ đặt trong repo này, không dùng Gmail thật).
 
 ---
@@ -303,7 +303,7 @@ Trang checkout và trang thành công ghi rõ: *"Demo portfolio: no real payment
 
 ### 3.4 Tài khoản
 
-> Cập nhật 2026-12-23: chỉ làm `login` / `logout` / `me` cho **admin** trước. `register` tạm gác (chờ bạn quyết). Thêm `POST /api/auth/preview` `{ role: "student" | "owner" }`: tạo phiên xem thử, mọi lệnh ghi (POST/PATCH/DELETE vào admin) trả `403 { error: "Preview mode: nothing is saved" }`.
+> Cập nhật 2026-12-23: chỉ làm `login` / `logout` / `me` cho **admin** trước. `register` tạm gác (chờ bạn quyết). Thêm `POST /api/auth/preview` `{ role: "student" | "owner" }`: tạo phiên xem thử. Lệnh ghi vào admin **vẫn được kiểm tra dữ liệu như thật**, sau đó mới bị từ chối lưu (xem mục 3.6.1).
 
 | Method | Đường dẫn | Gửi lên | Trả về | Lỗi | Quyền |
 |---|---|---|---|---|---|
@@ -334,6 +334,65 @@ Trang checkout và trang thành công ghi rõ: *"Demo portfolio: no real payment
 | PATCH | `/api/admin/orders/:id` | `{ status }` | 🛡️ |
 | GET / POST / PATCH / DELETE | `/api/admin/products[/:id]` | quản lý sản phẩm (DELETE = ẩn sản phẩm, không xoá hẳn) | 🛡️ |
 | GET / PATCH | `/api/admin/courses[/:id]`, `/api/admin/lessons/:id` | sửa khóa học và bài học | 🛡️ |
+
+#### 3.6.1 Chế độ xem thử admin và kiểm tra dữ liệu (chốt 2026-12-23)
+
+**Mục tiêu:** người xem portfolio dùng trang admin như chủ shop, thấy được logic thật ở server, nhưng database không bao giờ bị đổi.
+
+**Phiên đăng nhập (session) có 3 loại**, lưu ở server, front-end không tự khai được:
+
+| Loại | Đọc admin | Ghi admin |
+|---|---|---|
+| `owner` (chủ shop đăng nhập thật) | được | được |
+| `preview-owner` ("View as store owner") | được | kiểm tra như thật, rồi **không lưu** |
+| khách / `preview-student` | 403 | 403 |
+
+**Thứ tự xử lý một lệnh ghi** (POST/PATCH/DELETE `/api/admin/*`), giống nhau cho cả `owner` và `preview-owner` tới bước 4:
+
+1. Kiểm tra phiên: không có quyền thì `401` / `403`.
+2. Kiểm tra dữ liệu gửi lên (kiểu, độ dài, khoảng giá trị). Sai thì `400 VALIDATION_ERROR` kèm lỗi từng ô.
+3. Kiểm tra luật nghiệp vụ, chỉ cần **đọc** database (slug trùng, sản phẩm có tồn tại, đổi trạng thái đơn có hợp lệ). Sai thì `404` / `409` / `422`.
+4. Tính trước kết quả sẽ lưu (giá đổi sang cent, slug tự tạo, trạng thái mới).
+5. Nếu là `owner`: ghi vào database trong một transaction, trả `200` kèm dữ liệu mới.
+   Nếu là `preview-owner`: **không mở lệnh ghi nào**, trả `403 PREVIEW_READ_ONLY` kèm `wouldSave` (kết quả bước 4), để giao diện hiện "Everything checks out. Preview mode, changes are not saved." và cho thấy dữ liệu lẽ ra sẽ lưu.
+
+```json
+{ "error": { "code": "PREVIEW_READ_ONLY", "message": "Preview mode, changes are not saved.",
+  "wouldSave": { "name": "Foundation Set", "slug": "foundation-set", "price_cents": 14900 } } }
+```
+
+**Hai lớp chặn ghi**, để lỡ quên ở một chỗ vẫn an toàn:
+- Middleware `blockPreviewWrites` đứng ngay trước bước 5, chung cho mọi route admin.
+- Hàm truy cập database chỉ mở transaction ghi khi phiên là `owner`; gặp `preview-owner` thì ném lỗi.
+
+**Luật kiểm tra sản phẩm** (dùng chung cho thêm mới và sửa):
+
+| Ô | Luật | Lỗi |
+|---|---|---|
+| `name` | bắt buộc, cắt khoảng trắng hai đầu, 2–80 ký tự | 400 |
+| `slug` | tự tạo từ `name` nếu bỏ trống; chỉ `a-z`, `0-9`, `-`; không trùng sản phẩm khác | 400 / 409 |
+| `category` | `set` hoặc `tool` | 400 |
+| `price` | số, từ 0.01 đến 10,000 USD, tối đa 2 chữ số thập phân; server đổi sang `price_cents` | 400 |
+| `description` | tối đa 2,000 ký tự | 400 |
+| `images` | sản phẩm đang bán phải có ít nhất 1 ảnh; `alt` bắt buộc | 400 |
+| `is_active` | `true` / `false`. "Delete" = đặt `false` (ẩn), không xoá hẳn | 400 |
+| bộ (`set`) | phải gắn với khóa học (vì bộ nào cũng kèm khóa 10 bài) | 422 |
+
+**Luật đổi trạng thái đơn hàng:**
+
+```
+pending ──► processing ──► shipped
+   │             │
+   └──► cancelled ◄┘          shipped và cancelled là trạng thái cuối, không đổi được nữa
+```
+
+Đổi sai chiều (ví dụ `shipped → pending`) trả `422 INVALID_STATUS_TRANSITION`, nêu rõ trạng thái hiện tại và các trạng thái được phép.
+
+**Front-end:**
+- Kiểm tra ngay trên form theo cùng bộ luật để báo lỗi nhanh, nhưng **server là nơi quyết định cuối cùng**.
+- Lỗi từ server hiện ngay dưới đúng ô; ô đầu tiên bị lỗi được focus.
+- Ở chế độ xem thử có dải báo cố định "Preview mode, changes are not saved" trên đầu trang admin.
+- Bấm Save hợp lệ ở chế độ xem thử: hiện thông báo kèm tóm tắt `wouldSave`, form giữ nguyên để người xem thử tiếp.
 
 ### 3.7 Database (PostgreSQL)
 
@@ -694,7 +753,11 @@ Vai trò từng phần:
 
 ### ☐ Giai đoạn 11: Dashboard admin
 - **Việc làm:** viết endpoint 3.6; làm `admin.html` theo 4 màn hình Figma đã thiết kế.
-- **Định nghĩa hoàn thành:** tài khoản thường gọi `/api/admin/*` bị 403; admin đổi trạng thái đơn và sửa giá sản phẩm được; chế độ xem thử bấm được mọi nút, hiện "Preview mode, changes are not saved", và database không đổi (kể cả khi gửi request thẳng tới API).
+- **Định nghĩa hoàn thành:**
+  - Tài khoản thường gọi `/api/admin/*` bị 403. Admin đổi trạng thái đơn và sửa giá sản phẩm được.
+  - Chế độ xem thử: bấm được mọi nút; dữ liệu sai báo lỗi từng ô giống hệt chủ shop; dữ liệu đúng trả `PREVIEW_READ_ONLY` kèm `wouldSave`.
+  - Database không đổi sau khi chạy hết test ở chế độ xem thử, kể cả gửi request thẳng tới API (so số dòng và `updated_at` trước/sau).
+  - Có test tự động cho mọi luật ở mục 3.6.1, kể cả đổi trạng thái đơn sai chiều.
 
 ### ☐ Giai đoạn 12 (tuỳ chọn): Form free lesson và email
 - **Việc làm:** lưu đăng ký vào `free_lesson_signups`; gửi email bài học, kèm quên mật khẩu, bằng Resend nếu bạn muốn (Q12).

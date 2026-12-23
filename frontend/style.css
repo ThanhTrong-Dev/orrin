@@ -1,7 +1,7 @@
 /* ========== 0. KHAI BÁO FONT ========== */
 @font-face {
     font-family: "Sequel Sans";
-    src: url("fonts/Sequel%20Sans%20Roman%20Disp.otf") format("opentype");
+    src: url("assets/fonts/sequel-sans-roman.otf") format("opentype");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -9,7 +9,7 @@
 
 @font-face {
     font-family: "Sequel Sans";
-    src: url("fonts/Sequel%20Sans%20Medium%20Disp.ttf") format("truetype");
+    src: url("assets/fonts/sequel-sans-medium.ttf") format("truetype");
     font-weight: 500;
     font-style: normal;
     font-display: swap;
@@ -583,7 +583,7 @@ a {
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: url("images/icons/arrow-circle.svg") center / 100% 100% no-repeat;
+    background: url("assets/images/icons/arrow-circle.svg") center / 100% 100% no-repeat;
     cursor: pointer;
     transition: background-color 0.3s ease-in-out;
 }

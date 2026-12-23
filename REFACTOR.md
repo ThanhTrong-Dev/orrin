@@ -1,6 +1,6 @@
 # REFACTOR.md: Kế hoạch tái cấu trúc và xây back-end cho Orrin
 
-> Trạng thái: **xong Giai đoạn 0 (2026-12-23), chờ duyệt trước Giai đoạn 1**.
+> Trạng thái: **xong Giai đoạn 1 (2026-12-23), chờ duyệt trước Giai đoạn 2**.
 > Ngày audit: 2026-12-18. Cập nhật: 2026-12-23 (xem mục 0, các quyết định mới ở đó thay cho phần cũ nếu khác nhau).
 > Cách đọc: mục 1 là hiện trạng, mục 2–5 là đề xuất, mục 6 là lộ trình làm, mục 9 là những câu bạn cần trả lời trước.
 
@@ -611,7 +611,7 @@ Vai trò từng phần:
   - Zip dự phòng: `C:\Dev\orrin-backup-2026-12-23.zip`.
   - Chưa đẩy lên GitHub.
 
-### ☐ Giai đoạn 1: Thư mục và tên file
+### ☑ Giai đoạn 1: Thư mục và tên file (xong 2026-12-23)
 - **Mục tiêu:** đúng cây thư mục ở mục 4, phần `frontend/`. Chưa tách CSS/JS.
 - **Việc làm:**
   - Dời 6 trang HTML vào `frontend/`; dời `images/`, `fonts/` vào `frontend/assets/` (thư mục `videos/` đã xoá).
@@ -620,6 +620,12 @@ Vai trò từng phần:
   - Sửa mọi đường dẫn trong HTML, CSS, JS và `products.js`.
 - **File ảnh hưởng:** tất cả HTML, style.css (đường dẫn font, ảnh nền), products.js, script.js.
 - **Rủi ro:** sót một đường dẫn sẽ thành ảnh trắng hoặc 404. Live Server phải mở từ thư mục `frontend/`.
+- **Kết quả:**
+  - 6 trang HTML cùng `style.css`, `script.js`, `products.js` nằm trong `frontend/`. CSS và JS tạm để đó, Giai đoạn 2–3 mới dời vào `assets/css/`, `assets/js/`.
+  - Font đổi tên: `sequel-sans-roman.otf`, `sequel-sans-medium.ttf`, trong `frontend/assets/fonts/`.
+  - Ảnh trong `frontend/assets/images/`. Chia lại: `hero/hero-bg.jpg`, `about/about.jpg`, `logo/logo.svg` + `logo/logo-dark.svg`, `shop-page/` đổi thành `products/`. Các thư mục khác giữ tên.
+  - `.vscode/settings.json` đặt gốc Live Server là `/frontend`; `launch.json` mở `frontend/index.html`.
+  - Kiểm tra: 65 đường dẫn ảnh/font đều có file thật; Chrome headless mở 7 trang (kit-detail thử 2 sản phẩm): 0 lỗi console, 0 ảnh hỏng, 0 request 404.
 - **Định nghĩa hoàn thành:** quét 6 trang không có 404 nào, giao diện y hệt.
 - **Commit:** `refactor: restructure folders and kebab-case file names`
 

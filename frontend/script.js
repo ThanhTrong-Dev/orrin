@@ -981,9 +981,9 @@ function createCartLine(item, index) {
             <p class="cart-line__note"></p>
             <div class="cart-line__row cart-line__row--actions">
                 <div class="stepper stepper--sm" role="group">
-                    <button type="button" data-act="minus"><img src="images/icons/minus.svg" alt="" width="12" height="12"></button>
+                    <button type="button" data-act="minus"><img src="assets/images/icons/minus.svg" alt="" width="12" height="12"></button>
                     <span class="stepper__value" aria-live="polite"></span>
-                    <button type="button" data-act="plus"><img src="images/icons/plus.svg" alt="" width="12" height="12"></button>
+                    <button type="button" data-act="plus"><img src="assets/images/icons/plus.svg" alt="" width="12" height="12"></button>
                 </div>
                 <button class="text-link" type="button" data-act="remove">Remove</button>
             </div>
@@ -1082,8 +1082,8 @@ if (cartBtn) {
 
     // 2 món gợi ý khi giỏ trống
     const popular = [
-        { name: "Expert Set", note: "Black strop", price: 289, qty: 1, img: "images/shop/master-set-large.png" },
-        { name: "5/8\" Straight Razor", note: "Carbon steel", price: 119, qty: 1, img: "images/shop/razor-small.jpg" },
+        { name: "Expert Set", note: "Black strop", price: 289, qty: 1, img: "assets/images/shop/master-set-large.png" },
+        { name: "5/8\" Straight Razor", note: "Carbon steel", price: 119, qty: 1, img: "assets/images/shop/razor-small.jpg" },
     ];
     popular.forEach((item) => {
         const li = document.createElement("li");

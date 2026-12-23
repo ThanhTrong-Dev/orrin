@@ -30,6 +30,7 @@ The full plan, status and decisions live in [REFACTOR.md](REFACTOR.md) (read sec
 ## Status
 - 2026-12-23: removed unused files (see REFACTOR.md 1.5).
 - 2026-12-23: Phase 0 done. Moved to `C:\Dev\orrin`, Node v26.15.1 installed, git repo on `main` (local identity uses GitHub noreply email), zip backup in `C:\Dev`. Not pushed. Next: Phase 1, wait for approval.
+- 2026-12-23: Phase 1 done. Front-end lives in `frontend/` (assets in `frontend/assets/images|fonts`). Live Server root is `/frontend`. Next: Phase 2, wait for approval.
 - Order agreed 2026-12-23: Phases 1–3 (structure only, no UI change) → Phase 3.5 (build the new Figma UI) → Phase 4 → back-end. Push to GitHub last.
 - Admin preview ("View as store owner"): fully clickable, Save/Delete show "Preview mode, changes are not saved"; server runs full validation and business rules first, then refuses to save (REFACTOR.md 3.6.1). Goal: show recruiters the logic, not just the UI.
 - Copy: follow Figma as-is. The 2 "course sold alone" sentences (Home "The Kit", Leo T. testimonial) stay unchanged until the user decides.

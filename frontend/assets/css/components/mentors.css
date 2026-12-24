@@ -256,3 +256,32 @@
     max-width: none;
   }
 }
+
+/* Bản nền sáng (trang About, Figma "Mentors – Grid (Light)"):
+   nền kem, kẻ xám nhạt, chữ tối; tiêu đề cách trên 80px */
+.mentors--light {
+  --border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--dark);
+}
+
+.mentors--light .section-label,
+.mentors--light .mentor__role,
+.mentors--light .mentor__years {
+  color: var(--gray-700);
+}
+
+.mentors--light .mentors__text,
+.mentors--light .mentor__bio {
+  color: var(--gray-900);
+}
+
+.mentors--light .mentors__head {
+  padding-top: 80px;
+}
+
+@media (max-width: 767px) {
+  .mentors--light .mentors__head {
+    padding-top: var(--pad-y);
+  }
+}

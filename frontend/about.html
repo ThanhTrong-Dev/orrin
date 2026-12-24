@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – Orrin</title>
+  <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
+  <meta name="description" content="Orrin is a small team of barbers teaching the straight razor: our story, our numbers, what we believe and the mentors behind every lesson.">
+  <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base/fonts.css">
+  <link rel="stylesheet" href="assets/css/base/tokens.css">
+  <link rel="stylesheet" href="assets/css/base/reset.css">
+  <link rel="stylesheet" href="assets/css/layout/header.css">
+  <link rel="stylesheet" href="assets/css/layout/footer.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/icon.css">
+  <link rel="stylesheet" href="assets/css/components/feature.css">
+  <link rel="stylesheet" href="assets/css/components/section-label.css">
+  <link rel="stylesheet" href="assets/css/components/mentors.css">
+  <link rel="stylesheet" href="assets/css/components/cta.css">
+  <link rel="stylesheet" href="assets/css/components/stepper.css">
+  <link rel="stylesheet" href="assets/css/components/cart-drawer.css">
+  <link rel="stylesheet" href="assets/css/components/totals.css">
+  <link rel="stylesheet" href="assets/css/pages/about.css">
+</head>
+<body class="page-about">
+
+  <!-- HERO: ảnh nền + tiêu đề lớn ở đáy, header nền tối nằm trong (giống trang chủ) -->
+  <section class="about-hero" aria-labelledby="about-title">
+    <img class="about-hero__img" src="assets/images/about/team-hero.jpg" alt="">
+
+  <header class="nav">
+
+    <!-- 1. Logo: icon + chữ ORRIN -->
+    <a href="index.html" class="nav__logo">
+      <img src="assets/images/logo/logo.svg" alt="" width="24" height="24">
+      <span class="nav__wordmark">Orrin</span>
+    </a>
+
+    <!-- 2. Menu: desktop nằm giữa; tablet / điện thoại thành màn hình phủ kín (nút 2 gạch) -->
+    <nav class="nav__links" id="nav-menu" aria-label="Main">
+      <a href="course.html" class="nav__link">Course
+        <svg class="nav__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>
+      </a>
+      <a href="shaving-kits.html" class="nav__link">Shaving Kits
+        <svg class="nav__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>
+      </a>
+      <a href="about.html" class="nav__link" aria-current="page">About us
+        <svg class="nav__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>
+      </a>
+
+      <!-- 2 nút cuối menu: chỉ hiện trong menu phủ kín -->
+      <div class="nav__menu-actions">
+        <a href="free-lesson.html" class="btn-lime nav__menu-btn"><span class="btn-lime__label">Free lesson</span></a>
+        <a href="login.html" class="btn-outline nav__menu-btn">Log in</a>
+      </div>
+    </nav>
+
+    <!-- 3. Bên phải: Log in + giỏ hàng (số món do modules/cart.js đếm) + nút Free lesson -->
+    <div class="nav__actions">
+      <div class="nav__extras">
+        <a href="login.html" class="nav__link nav__login">Log in</a>
+        <button class="nav__cart" type="button" aria-label="Cart, 0 items">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.33333" aria-hidden="true">
+            <path d="M1.70833 1.70833L2.62417 1.685C2.82203 1.68001 3.0152 1.74561 3.16911 1.87005C3.32302 1.99449 3.42761 2.16965 3.46417 2.36417L5.70583 14.32C5.74161 14.5111 5.84307 14.6837 5.99267 14.8079C6.14227 14.932 6.33058 15 6.525 15H15"/>
+            <path d="M3.8025 4.16667H17.4983C17.6223 4.16642 17.7448 4.19384 17.8569 4.24694C17.9689 4.30004 18.0677 4.37748 18.1461 4.47362C18.2244 4.56975 18.2803 4.68215 18.3096 4.80262C18.339 4.9231 18.3411 5.04861 18.3158 5.17L17.4608 10.3583C17.3781 10.7346 17.1676 11.0705 16.8651 11.309C16.5626 11.5475 16.1868 11.6739 15.8017 11.6667H5.20833"/>
+            <path d="M16.6667 16.6667C16.6667 17.5871 15.9205 18.3333 15 18.3333C14.0795 18.3333 13.3333 17.5871 13.3333 16.6667C13.3333 15.7462 14.0795 15 15 15C15.9205 15 16.6667 15.7462 16.6667 16.6667Z"/>
+            <path d="M8.33333 16.6667C8.33333 17.5871 7.58714 18.3333 6.66667 18.3333C5.74619 18.3333 5 17.5871 5 16.6667C5 15.7462 5.74619 15 6.66667 15C7.58714 15 8.33333 15.7462 8.33333 16.6667Z"/>
+          </svg>
+          <span class="nav__cart-count" aria-hidden="true" hidden>0</span>
+        </button>
+      </div>
+      <a href="free-lesson.html" class="btn-outline nav__cta">Free lesson</a>
+    </div>
+
+    <!-- 4. Nút menu 2 gạch: chỉ hiện trên tablet / điện thoại -->
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <span class="nav__toggle-bar"></span>
+      <span class="nav__toggle-bar"></span>
+    </button>
+
+  </header>
+
+    <h1 class="about-hero__title" id="about-title">We’re A Small Team Of Barbers Teaching The Straight Razor.</h1>
+  </section>
+
+  <main>
+    <!-- OUR STORY: câu mở đầu 2 màu + ảnh + 3 đoạn kể -->
+    <section class="story" aria-label="Our story">
+      <!-- Nửa sau sáng dần từng chữ khi cuộn (modules/reveal.js, giống trang chủ) -->
+      <p class="story__lead">Since our first barbershop workshop <span class="story__lead-muted" data-reveal>in 2015, we’ve taught more than 2,400 people to shave with a straight razor.</span></p>
+      <div class="story__body">
+        <img class="story__img" src="assets/images/about/story-razors.jpg" alt="Four straight razors lying across an open hand" loading="lazy">
+        <div class="story__text">
+          <p>It started behind the chair. Clients kept asking how to get the same shave at home, so we began running small weekend workshops and showed them.</p>
+          <p>The razor was never the hard part. Most people just had nobody to watch their hands. So we filmed every lesson up close, and we look at your shave too.</p>
+          <p>The tools came last. We ship them with the course because a lesson only works with the right razor in your hand.</p>
+          <a href="#mentors" class="story__link">Meet the mentors ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS: 3 con số + ảnh lớn -->
+    <section class="about-stats" aria-labelledby="about-stats-title">
+      <h2 class="about-stats__title" id="about-stats-title">A Decade Of Teaching In Real Numbers</h2>
+      <dl class="about-stats__list">
+        <div class="about-stats__item"><dt class="about-stats__label">Years of teaching</dt><dd class="about-stats__value">10+</dd></div>
+        <div class="about-stats__item"><dt class="about-stats__label">Students</dt><dd class="about-stats__value">2,400+</dd></div>
+        <div class="about-stats__item"><dt class="about-stats__label">Average rating</dt><dd class="about-stats__value">4.9/5</dd></div>
+      </dl>
+      <img class="about-stats__img" src="assets/images/about/razor-in-hand.jpg" alt="Tattooed hand holding a closed straight razor" loading="lazy">
+    </section>
+
+    <!-- VALUES: 3 card, rê chuột thì hiện câu mô tả (dùng lại card .feature của trang chủ) -->
+    <section class="features values" aria-labelledby="values-title">
+      <div class="values__head">
+        <h2 class="features__title values__title" id="values-title">Craft, Patience<br> And Tools For Life</h2>
+        <p class="values__intro">Three things we agreed on before filming the first lesson.</p>
+      </div>
+
+      <div class="features__grid">
+      <article class="feature" tabindex="0">
+        <div class="feature__head">
+          <span class="icon" aria-hidden="true">
+            <span class="icon__part" style="inset: 7.19% 7.18% 7.18% 7.19%"><span class="icon__fill" style="inset: -1.92%"><img src="assets/images/icons/check-circle.svg" alt=""></span></span>
+          </span>
+          <h3 class="feature__name">Craft over shortcuts</h3>
+          <p class="feature__text">We teach the full ritual, from honing to aftercare. Nothing gets skipped to save a minute.</p>
+        </div>
+        <div class="feature__desc">
+          <p>We teach the full ritual, from honing to aftercare. Nothing gets skipped to save a minute.</p>
+        </div>
+      </article>
+
+      <article class="feature" tabindex="0">
+        <div class="feature__head">
+          <span class="icon" aria-hidden="true">
+            <span class="icon__part" style="inset: 29.17% 10.42%"><span class="icon__fill" style="inset: -3.75% -1.97%"><img src="assets/images/icons/infinity.svg" alt=""></span></span>
+          </span>
+          <h3 class="feature__name">Patience over speed</h3>
+          <p class="feature__text">Pause, practise, watch again. Nobody gets a perfect shave on day one.</p>
+        </div>
+        <div class="feature__desc">
+          <p>Pause, practise, watch again. Nobody gets a perfect shave on day one.</p>
+        </div>
+      </article>
+
+      <article class="feature" tabindex="0">
+        <div class="feature__head">
+          <span class="icon" aria-hidden="true">
+            <span class="icon__part" style="inset: 66.67% 18.75% 10.42% 18.75%"><span class="icon__fill" style="inset: 0 -2.5% -7.52% -2.5%"><img src="assets/images/icons/box-body.svg" alt=""></span></span>
+            <span class="icon__part" style="inset: 22.92% 6.25% 47.92% 6.25%"><span class="icon__fill" style="inset: -6.57% -2.89%"><img src="assets/images/icons/box-rear-flaps.svg" alt=""></span></span>
+            <span class="icon__part" style="inset: 52.08% 6.25% 22.92% 6.25%"><span class="icon__fill" style="inset: -7.34% -3.3%"><img src="assets/images/icons/box-front-flaps.svg" alt=""></span></span>
+          </span>
+          <h3 class="feature__name">Tools for life</h3>
+          <p class="feature__text">Carbon steel, leather and stone. Look after them and they last for decades.</p>
+        </div>
+        <div class="feature__desc">
+          <p>Carbon steel, leather and stone. Look after them and they last for decades.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- MENTORS: dùng lại section của trang khoá học, bản nền sáng -->
+    <section class="mentors mentors--light" id="mentors" aria-labelledby="mentors-title">
+      <div class="mentors__head">
+        <p class="section-label">[your mentors]</p>
+        <h2 class="mentors__title" id="mentors-title">The Barbers Behind Orrin</h2>
+        <p class="mentors__text">All three still work behind the chair. They film the lessons and watch your shaves.</p>
+      </div>
+
+      <div class="mentors__grid">
+        <!-- Hàng 1: ảnh lớn (2 cột) + chú thích ở đáy -->
+        <div class="mentors__cell mentors__cell--wide">
+          <img class="mentor__img mentor__img--wide" src="assets/images/course/elias.jpg" alt="Elias Varga sitting in a barber chair in his shop" loading="lazy">
+        </div>
+        <div class="mentors__cell mentors__cell--caption">
+          <div class="mentor__caption">
+            <div class="mentor__title-row">
+              <p class="mentor__title"><span class="mentor__role">Head barber</span><span class="mentor__name">Elias Varga</span></p>
+              <p class="mentor__years">15 yrs</p>
+            </div>
+            <p class="mentor__bio">Opened two barbershops and helped run our first workshop in 2015. Teaches shaving and honing.</p>
+          </div>
+        </div>
+
+        <!-- Hàng 2: ô trống + 2 mentor -->
+        <div class="mentors__cell mentors__cell--empty" aria-hidden="true"></div>
+        <div class="mentors__cell">
+          <img class="mentor__img" src="assets/images/course/marco-portrait.jpg" alt="Portrait of Marco Bellini in a denim shirt and apron" loading="lazy">
+          <div class="mentor__caption">
+            <div class="mentor__title-row">
+              <p class="mentor__title"><span class="mentor__role">Master barber</span><span class="mentor__name">Marco Bellini</span></p>
+              <p class="mentor__years">11 yrs</p>
+            </div>
+            <p class="mentor__bio">Watches student videos every week. Can spot a wrong angle in the first stroke.</p>
+          </div>
+        </div>
+        <div class="mentors__cell">
+          <img class="mentor__img mentor__img--top" src="assets/images/course/nadia-portrait.jpg" alt="Portrait of Nadia Okafor in a brown apron" loading="lazy">
+          <div class="mentor__caption">
+            <div class="mentor__title-row">
+              <p class="mentor__title"><span class="mentor__role">Skincare specialist</span><span class="mentor__name">Nadia Okafor</span></p>
+              <p class="mentor__years">8 yrs</p>
+            </div>
+            <p class="mentor__bio">Looks after your skin before and after the blade. Never rushes the hot towel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA: dùng lại của trang khoá học -->
+    <section class="cta" aria-labelledby="cta-title">
+      <img class="cta__bg" src="assets/images/stats/stats.jpg" alt="">
+      <div class="cta__content">
+        <div class="cta__titles">
+          <h2 class="cta__title" id="cta-title">Start with a Free Lesson Today</h2>
+          <p class="cta__text">20 minutes, no card needed. See if the straight razor is for you.</p>
+        </div>
+        <div class="cta__actions">
+          <a href="free-lesson.html" class="btn-lime cta__btn"><span class="btn-lime__label">Watch a free lesson</span></a>
+          <a href="course.html#pricing" class="btn-outline cta__btn cta__btn--outline">Compare kits</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <!-- Hàng trên: logo + 3 cột link, ngăn nhau bởi đường kẻ dọc -->
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#" aria-label="Orrin – back to top">
+          <img src="assets/images/footer/logo-mark.svg" alt="" width="48" height="48">
+        </a>
+      </div>
+
+      <nav class="footer__col" aria-label="Shop">
+        <h2 class="footer__heading">Shop</h2>
+        <ul class="footer__links">
+          <li><a href="shaving-kits.html" class="footer__link">Shaving Kits</a></li>
+          <li><a href="shaving-kits.html#tools" class="footer__link">Individual Tools</a></li>
+          <li><a href="kit-detail.html" class="footer__link">Expert Set</a></li>
+          <li><a href="course.html" class="footer__link">Course</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Company">
+        <h2 class="footer__heading">Company</h2>
+        <ul class="footer__links">
+          <li><a href="index.html" class="footer__link">Home</a></li>
+          <li><a href="about.html" class="footer__link">About Us</a></li>
+          <li><a href="free-lesson.html" class="footer__link">Free Lesson</a></li>
+          <li><a href="#" class="footer__link">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col footer__col--social">
+        <h2 class="footer__heading">Follow us</h2>
+        <ul class="footer__links">
+          <li>
+            <a href="#" class="footer__link footer__social">
+              <img src="assets/images/icons/instagram.svg" alt="" width="16" height="16"> Instagram
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer__link footer__social">
+              <img src="assets/images/icons/youtube.svg" alt="" width="16" height="16"> Youtube
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer__link footer__social">
+              <img src="assets/images/icons/facebook.svg" alt="" width="16" height="16"> Facebook
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Hàng dưới: bản quyền trái, link pháp lý phải (điện thoại: chữ ngắn "Privacy", "Terms") -->
+    <div class="footer__bottom">
+      <p>&copy; 2025 Orrin</p>
+      <div class="footer__legal">
+        <a href="#">Privacy<span class="footer__more"> Policy</span></a>
+        <a href="#">Terms<span class="footer__more"> of Service</span></a>
+      </div>
+    </div>
+
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

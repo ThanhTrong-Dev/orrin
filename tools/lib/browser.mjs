@@ -7,7 +7,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 
 export const PAGES = [
-  "index.html", "course.html", "free-lesson.html", "shaving-kits.html",
+  "index.html", "course.html", "free-lesson.html", "about.html", "shaving-kits.html",
   "kit-detail.html?item=expert-set", "kit-detail.html?item=razor-oil", "checkout.html",
 ];
 

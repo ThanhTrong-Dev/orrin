@@ -1,0 +1,233 @@
+/* components/feature.css: Lưới card "feature": icon + tên, rê chuột thì nền tối lại
+   và câu mô tả trôi lên (trang chủ "Everything you need", trang About "Values") */
+
+.features {
+  padding: var(--pad-y) var(--pad-x);
+  background: var(--cream);
+  color: var(--dark);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-head); /* tiêu đề → item đầu tiên */
+}
+
+.features__title {
+  max-width: 10.62em; /* = 722px ở cỡ chữ desktop → chữ nhỏ lại thì khung hẹp theo, xuống hàng y như desktop */
+  font-weight: 400;
+  font-size: clamp(36px, 4.72vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+/* Lưới 3 cột, mỗi card cao 286px */
+.features__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 20px; /* khoảng cách giữa hàng trên và hàng dưới */
+}
+
+@media (max-width: 1024px) {
+  /* Features: 3 cột → 2 cột */
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Điện thoại: 1 cột, đường kẻ ngang thay cho đường kẻ dọc */
+  .features__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature {
+  position: relative;
+  height: 286px;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+
+  background-color: transparent;
+  /* Lúc rời chuột: chữ trượt xuống trước, nền đổi về kem sau 0.15s */
+  transition: background-color 0.4s ease-in-out 0.15s;
+}
+
+/* Đường kẻ dọc bên trái card ở cột 2 và 3, cao bằng card */
+.feature:not(:nth-child(3n + 1))::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  transition: opacity 0.4s ease-in-out;
+}
+
+/* Card đang hover có nền tối → ẩn đường kẻ đè lên mép trái */
+.feature:hover::before,
+.feature:focus-visible::before {
+  opacity: 0;
+}
+
+/* Icon + tên */
+.feature__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  /* Lúc rời chuột: icon + tên hiện lại sau khi chữ mô tả đã đi xuống */
+  transition: opacity 0.4s ease-in-out 0.15s;
+}
+
+.feature__name {
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Mô tả: "cửa sổ" 386×198, chữ nằm giấu bên dưới */
+.feature__desc {
+  position: absolute;
+  top: 42px;
+  left: 31px;
+  right: 31px;
+  height: 198px;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+}
+
+.feature__desc p {
+  width: 379px;
+  max-width: 100%;
+  margin: 0 auto;
+  color: var(--gray-200);
+  font-size: 18px;
+  line-height: 1.3;
+  text-align: center;
+
+  transform: translateY(209px);
+  /* Lúc rời chuột: chữ trượt xuống ngay */
+  transition: transform 0.4s ease-in-out;
+}
+
+/* HOVER (và khi dùng phím Tab chọn card)
+   Tất cả đều 0.4s ease-in-out (khởi đầu chậm → nhanh → kết thúc chậm)
+   Thứ tự: ① nền tối lại + icon mờ đi (bắt đầu ngay)
+   ② chữ mô tả trôi lên (chờ 0.15s cho nền đổi trước) */
+.feature:hover,
+.feature:focus-visible {
+  background-color: var(--dark);
+  transition: background-color 0.4s ease-in-out;
+}
+
+.feature:hover .feature__head,
+.feature:focus-visible .feature__head {
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.feature:hover .feature__desc p,
+.feature:focus-visible .feature__desc p {
+  transform: translateY(0);
+  transition: transform 0.4s ease-in-out 0.15s;
+}
+
+@media (max-width: 1024px) {
+  /* đường kẻ dọc: bỏ kiểu "cột 2 & 3", thay bằng "cột phải" */
+  .feature:not(:nth-child(3n + 1))::before {
+    display: none;
+  }
+
+  .feature:nth-child(2n)::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+    transition: opacity 0.4s ease-in-out;
+  }
+
+  .feature:nth-child(2n):hover::before,
+  .feature:nth-child(2n):focus-visible::before {
+    opacity: 0;
+  }
+}
+
+/* Câu ngắn dưới tên: chỉ dùng trên điện thoại (desktop đọc câu dài khi hover) */
+.feature__text {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .features__title {
+    font-size: 34px;
+    line-height: 1.1;
+    text-transform: capitalize;
+  }
+
+  .feature:not(:nth-child(3n + 1))::before,
+  .feature:nth-child(2n)::before {
+    display: none;
+  }
+
+  .feature + .feature {
+    border-top: 1px solid var(--line);
+  }
+
+  /* Điện thoại không có hover: icon + tên + câu ngắn hiện sẵn, cao theo nội dung */
+  .feature {
+    height: auto;
+    padding: 22px 0;
+  }
+
+  .feature:hover,
+  .feature:focus-visible {
+    background-color: transparent;
+  }
+
+  .feature:hover .feature__head,
+  .feature:focus-visible .feature__head {
+    opacity: 1;
+  }
+
+  .feature__desc {
+    display: none;
+  }
+
+  .feature__head {
+    gap: 16px;
+  }
+
+  .feature .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .feature__name {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .feature__text {
+    display: block;
+    max-width: 300px;
+    margin-top: -10px; /* tên → câu ngắn 6px (gap 16 − 10) */
+    color: var(--gray-700);
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
+  }
+}

@@ -1,0 +1,458 @@
+/* pages/about.css: Riêng trang About (Figma "About – UI", "About – Mobile") */
+
+/* Điện thoại: lề 20px, section 64px như Home / Course */
+@media (max-width: 767px) {
+  .page-about {
+    --pad-x: 20px;
+    --pad-y: 64px;
+    --gap-head: 32px;
+  }
+
+  .page-about .section-label {
+    font-size: 14px;
+  }
+}
+
+/* ==========================================================
+   HERO: ảnh nền phủ kín, tối dần xuống đáy, tiêu đề lớn ở đáy.
+   Header nền tối nằm bên trong (giống trang chủ)
+   ========================================================== */
+.about-hero {
+  position: relative;
+  min-height: 860px;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(75px + 48px) var(--pad-x) 56px; /* 75px = chiều cao header */
+  overflow: hidden;
+  background: var(--dark);
+  color: var(--cream);
+}
+
+.about-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--overlay-15) 19.82%, var(--dark) 95.35%);
+  pointer-events: none;
+}
+
+.about-hero__title {
+  position: relative;
+  z-index: 1;
+  max-width: 10.13em; /* = 891px ở cỡ 88px → chữ nhỏ lại thì xuống hàng y như desktop */
+  font-weight: 400;
+  font-size: clamp(48px, 6.11vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 1024px) {
+  .about-hero {
+    min-height: 720px;
+    padding-top: calc(60px + 48px);
+  }
+}
+
+@media (max-width: 767px) {
+  .about-hero {
+    min-height: 640px;
+    padding-bottom: 32px;
+  }
+
+  .about-hero::after {
+    background: linear-gradient(180deg, var(--overlay-20), var(--dark));
+  }
+
+  .about-hero__title {
+    max-width: none;
+    font-size: 40px;
+  }
+}
+
+/* ==========================================================
+   OUR STORY: câu mở đầu 2 màu (thụt đầu dòng) + ảnh + 3 đoạn
+   ========================================================== */
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  padding: var(--pad-y) var(--pad-x) 160px;
+  background: var(--dark);
+  color: var(--cream);
+}
+
+/* Chữ chạy hết bề ngang rồi xuống hàng tự nhiên (giống khối About trang chủ) */
+.story__lead {
+  font-size: clamp(40px, 4.44vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-indent: 2.17em; /* Figma: dòng đầu thụt vào ~139px */
+  text-transform: capitalize;
+}
+
+/* Chưa có JS: nửa sau màu xám như Figma.
+   Có JS: tách thành từng chữ mờ 30%, cuộn tới đâu chữ sáng tới đó */
+.story__lead-muted {
+  color: var(--gray-700);
+}
+
+.story__lead-muted.is-split {
+  color: var(--cream);
+}
+
+.story__lead-muted .word {
+  opacity: 0.3;
+  transition: opacity 0.4s ease;
+}
+
+.story__lead-muted .word.is-lit {
+  opacity: 1;
+}
+
+/* Ảnh + chữ nằm giữa section (Figma: cách 2 bên gần bằng nhau) */
+.story__body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 184px;
+}
+
+.story__img {
+  flex-shrink: 0;
+  width: 384px;
+  aspect-ratio: 384 / 464;
+  object-fit: cover;
+}
+
+.story__text {
+  width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--gray-400);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.story__link {
+  align-self: flex-start;
+  margin-top: 16px;
+  color: var(--cream);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.story__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+  .story {
+    gap: 64px;
+    padding-bottom: 112px;
+  }
+
+  .story__body {
+    gap: 64px;
+  }
+
+  .story__img {
+    width: 40%;
+  }
+
+  .story__text {
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* Điện thoại: câu mở đầu → ảnh → 3 đoạn → link, cách nhau 32px */
+@media (max-width: 767px) {
+  .story {
+    gap: 32px;
+    padding: var(--pad-y) var(--pad-x);
+  }
+
+  .story__lead {
+    font-size: 28px;
+    line-height: 1.2;
+    text-indent: 0;
+  }
+
+  .story__lead-muted {
+    display: block;
+  }
+
+  .story__body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .story__img {
+    width: 100%;
+    aspect-ratio: 335 / 400;
+  }
+
+  .story__text {
+    gap: 16px;
+  }
+
+  .story__link {
+    font-size: 14px;
+  }
+}
+
+/* ==========================================================
+   STATS: tiêu đề giữa, 3 con số có kẻ dọc, ảnh lớn
+   ========================================================== */
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+  padding: 0 var(--pad-x) var(--pad-y);
+  background: var(--dark);
+  color: var(--cream);
+}
+
+.about-stats__title {
+  max-width: 9.51em; /* = 647px ở cỡ 68px */
+  font-weight: 400;
+  font-size: clamp(40px, 4.72vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.about-stats__list {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: -32px; /* số → ảnh 48px (gap 80 − 32) */
+}
+
+/* Trong HTML nhãn đứng trước số (dt → dd); hiển thị số ở trên */
+.about-stats__item {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.about-stats__item + .about-stats__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 1px;
+  height: 131px;
+  background: var(--gray-900);
+}
+
+.about-stats__value {
+  margin: 0;
+  font-size: clamp(56px, 6.94vw, 100px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.about-stats__label {
+  color: var(--gray-400);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.about-stats__img {
+  width: 100%;
+  aspect-ratio: 1344 / 754;
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+  .about-stats {
+    gap: 64px;
+  }
+
+  .about-stats__item + .about-stats__item::before {
+    top: 8px;
+    height: calc(100% - 16px);
+  }
+
+  .about-stats__label {
+    font-size: 18px;
+  }
+}
+
+/* Điện thoại: mỗi con số 1 hàng (số trái, nhãn phải), kẻ ngang giữa các hàng */
+@media (max-width: 767px) {
+  .about-stats {
+    gap: 40px;
+    padding-top: var(--pad-y);
+  }
+
+  .about-stats__title {
+    max-width: none;
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  .about-stats__list {
+    grid-template-columns: 1fr;
+    margin-bottom: 0;
+  }
+
+  .about-stats__item {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    padding: 20px 0;
+    text-align: left;
+  }
+
+  .about-stats__item + .about-stats__item {
+    border-top: 1px solid var(--gray-900);
+  }
+
+  .about-stats__item + .about-stats__item::before {
+    display: none;
+  }
+
+  .about-stats__value {
+    font-size: 48px;
+  }
+
+  .about-stats__label {
+    font-size: 16px;
+  }
+
+  .about-stats__img {
+    aspect-ratio: 335 / 240;
+  }
+}
+
+/* ==========================================================
+   VALUES: dùng lại card .feature (components/feature.css).
+   Khác trang chủ: tiêu đề + tên card đậm vừa, câu mô tả 22px
+   ========================================================== */
+.values__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.values__title {
+  font-weight: 500;
+}
+
+.values__intro {
+  color: var(--gray-700);
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.values .feature__name {
+  font-weight: 500;
+}
+
+.values .feature__desc p {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .values__intro {
+    font-size: 18px;
+  }
+
+  /* Tablet: 3 card vẫn 1 hàng (trang chủ có 6 card nên chia 2 cột) */
+  .values .features__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .values .feature:not(:nth-child(3n + 1))::before {
+    display: block;
+  }
+
+  .values .feature:nth-child(2n)::before {
+    display: none;
+  }
+
+  .values .feature:nth-child(2)::before {
+    display: block;
+  }
+
+  .values .feature__name {
+    font-size: 24px;
+  }
+
+  .values .feature__desc p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .values {
+    gap: 16px;
+  }
+
+  .values__head {
+    gap: 16px;
+  }
+
+  .values__title {
+    font-size: 36px;
+    font-weight: 400;
+  }
+
+  .values__title br {
+    display: none;
+  }
+
+  .values__intro {
+    color: var(--gray-900);
+    font-size: 16px;
+  }
+
+  .values .features__grid {
+    grid-template-columns: 1fr;
+    row-gap: 0; /* card nối liền nhau, chỉ cách bằng đường kẻ */
+  }
+
+  .values .feature:not(:nth-child(3n + 1))::before,
+  .values .feature:nth-child(2)::before {
+    display: none;
+  }
+
+  .values .feature {
+    padding: 28px 0;
+  }
+
+  .values .feature__name {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+}
+
+/* CTA điện thoại: nút cao 56px (giống trang khoá học) */
+@media (max-width: 767px) {
+  .page-about .cta__btn,
+  .page-about .cta__btn--outline {
+    --btn-h: 56px;
+    height: 56px;
+    font-size: 16px;
+  }
+}

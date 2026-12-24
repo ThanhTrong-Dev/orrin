@@ -1,6 +1,6 @@
 # REFACTOR.md: Kế hoạch tái cấu trúc và xây back-end cho Orrin
 
-> Trạng thái: **đang Giai đoạn 3.5: xong Home, Course, Free lesson (2026-12-24, đã commit)**.
+> Trạng thái: **đang Giai đoạn 3.5: xong Home, Course, Free lesson (đã commit), About (2026-12-24, chờ duyệt)**.
 > Ngày audit: 2026-12-18. Cập nhật: 2026-12-23 (xem mục 0, các quyết định mới ở đó thay cho phần cũ nếu khác nhau).
 > Cách đọc: mục 1 là hiện trạng, mục 2–5 là đề xuất, mục 6 là lộ trình làm, mục 9 là những câu bạn cần trả lời trước.
 
@@ -721,6 +721,13 @@ Vai trò từng phần:
     - What you'll learn: chữ giới thiệu rộng 455px; điện thoại 1 cột, không kẻ ngang giữa các chương.
     - Testimonial: bỏ 5 ngôi sao; vòng tròn LT ở trên, tên ở dưới, canh giữa; điện thoại không có vòng tròn.
     - Điện thoại dùng lề 20px / section 64px như Home, Course (`body.page-free`).
+  - **2026-12-24, trang About mới `about.html` (chưa commit, chờ duyệt).** Theo Figma node 4170-1481 (desktop), 4296-2649 (mobile).
+    - 6 section: Hero (ảnh nền, header tối nằm trong như Home), Our Story, Stats, Values, Mentors, CTA. CSS riêng: `pages/about.css`.
+    - Values dùng lại card `.feature` của Home (rê chuột: nền tối, câu mô tả trôi lên). CSS card dời từ `pages/home.css` sang `components/feature.css` (2 trang dùng chung); Home kiểm bằng style-snapshot trước/sau.
+    - Mentors dùng lại component của Course, thêm biến thể nền sáng `.mentors--light` trong `components/mentors.css`. CTA dùng lại của Course, nút "Compare kits" trỏ `course.html#pricing`.
+    - Ảnh mới: `about/team-hero.jpg`, `about/story-razors.jpg`, `about/razor-in-hand.jpg`. Ảnh CTA trùng `stats/stats.jpg` nên dùng lại.
+    - `tools/lib/browser.mjs`: thêm `about.html` vào danh sách trang kiểm tra.
+    - Theo ý ông: câu mở đầu Our Story chạy hết bề ngang rồi xuống hàng (không giới hạn 1207px như Figma); nửa sau sáng dần từng chữ khi cuộn (`data-reveal`, giống Home); khối ảnh + chữ canh giữa section.
   - **Ảnh không còn dùng ở đâu (ông duyệt, đã xoá 2026-12-24):** `course/marco.jpg`, `testimonials/testimonial-2.jpg`, `guarantee/train.jpg`, `curriculum/step-1.jpg`, `step-2.jpg`, `step-6.jpg`. (Đã sửa: `shop/razor-large.png`, `shop/brushes.jpg`, `course/nadia.jpg` vẫn đang dùng ở Shaving Kits, Kit detail, Free lesson nên **giữ lại**.)
 
 ### ☐ Giai đoạn 4: HTML, SEO, nav/footer

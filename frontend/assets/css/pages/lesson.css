@@ -434,10 +434,17 @@
 }
 
 /* ---------- TAB ---------- */
+/* Khung hẹp (tablet) không chứa đủ 5 tab: cho cuộn ngang, ẩn thanh cuộn */
 .lp-tabs {
   display: flex;
   gap: 32px;
   border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lp-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .lp-tab {
@@ -901,12 +908,6 @@
     order: 5;
     gap: 24px;
     padding: 0 20px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .lp-tabs::-webkit-scrollbar {
-    display: none;
   }
 
   .lp-tab {

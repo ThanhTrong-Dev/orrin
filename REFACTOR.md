@@ -35,7 +35,7 @@ Figma đã vẽ lại theo luồng mới: nav mới (Course, Shaving Kits, About
 - **Bán khoá học:** chỉ bán theo bộ, bộ nào cũng kèm khoá 10 bài; dụng cụ lẻ không kèm khoá. Khách không cần đăng nhập vẫn đặt hàng được.
 - **GitHub:** public. Trước khi đẩy lên phải dọn code cho gọn đẹp.
 - **Thư mục:** đã dời ra khỏi OneDrive sang `C:\Dev\orrin`.
-- **Chữ trên web:** tạm làm đúng theo Figma. 2 câu cũ nói "mua khoá học riêng" (Home phần "The Kit", testimonial Leo T. ở Course; khung Figma node 4234:1890) **giữ nguyên**, chờ bạn bàn lại rồi mới sửa cả Figma lẫn code.
+- **Chữ trên web:** làm đúng theo Figma. 2 câu cũ nói "mua khoá học riêng" (Home "The Kit", testimonial Leo T. ở Course) đã đổi theo Figma (ông duyệt 2026-12-24).
 - **Thứ tự làm (chốt 2026-12-23):** Giai đoạn 1–3 dọn cấu trúc, giao diện giữ nguyên 100% → **Giai đoạn 3.5** dựng giao diện theo Figma mới → Giai đoạn 4 (HTML, SEO, đồng bộ nav/footer) → back-end. Đẩy lên GitHub để sau cùng.
 - **Chế độ xem thử admin (chốt 2026-12-23):** người xem bấm "View as store owner" thì dùng được trang admin như thật: mở form, gõ, bấm Save/Delete. Khi bấm thì hiện "Preview mode, changes are not saved". Server luôn chặn việc ghi vào database ở chế độ này, chỉ tài khoản chủ shop mới sửa thật. Mục đích: cho nhà tuyển dụng thấy logic bên trong, không chỉ giao diện.
   - **Đã chốt:** ở chế độ xem thử, server vẫn chạy kiểm tra dữ liệu và luật nghiệp vụ như thật (sai thì báo lỗi từng ô) rồi mới từ chối lưu. Chi tiết ở mục 3.6.1.
@@ -713,7 +713,7 @@ Vai trò từng phần:
     - Lessons mobile: video lên trên danh sách, dòng chú thích "Now playing" ẩn trên điện thoại.
     - FAQ: bố cục 2 cột (tiêu đề + nút Contact us bên trái, câu hỏi bên phải), bỏ 2 ảnh cũ. Nút Contact us tạm trỏ `#`.
     - Stats mobile: lưới 2×2. Nav: trang đang xem có gạch chân sẵn (ảnh hưởng cả Shaving Kits).
-    - Chữ khác Figma, chờ ông quyết: câu của Leo T. vẫn giữ "I already had a razor, so I only bought the course...", Figma ghi "I started with the Foundation Set...".
+    - Câu của Leo T. đổi theo Figma: "I started with the Foundation Set..." (ông duyệt 2026-12-24).
     - Lệch nhỏ có từ trước: Lessons desktop thấp hơn Figma ~60px, Testimonial desktop ~20px.
   - **Ảnh không còn dùng ở đâu (ông duyệt, đã xoá 2026-12-24):** `course/marco.jpg`, `testimonials/testimonial-2.jpg`, `guarantee/train.jpg`, `curriculum/step-1.jpg`, `step-2.jpg`, `step-6.jpg`. (Đã sửa: `shop/razor-large.png`, `shop/brushes.jpg`, `course/nadia.jpg` vẫn đang dùng ở Shaving Kits, Kit detail, Free lesson nên **giữ lại**.)
 

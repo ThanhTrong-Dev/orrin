@@ -1,6 +1,6 @@
 # REFACTOR.md: Kế hoạch tái cấu trúc và xây back-end cho Orrin
 
-> Trạng thái: **đang Giai đoạn 3.5: xong trang Home và Course (2026-12-24), chờ duyệt**.
+> Trạng thái: **đang Giai đoạn 3.5: xong Home, Course (đã commit), Free lesson (2026-12-24, chờ duyệt)**.
 > Ngày audit: 2026-12-18. Cập nhật: 2026-12-23 (xem mục 0, các quyết định mới ở đó thay cho phần cũ nếu khác nhau).
 > Cách đọc: mục 1 là hiện trạng, mục 2–5 là đề xuất, mục 6 là lộ trình làm, mục 9 là những câu bạn cần trả lời trước.
 
@@ -715,6 +715,12 @@ Vai trò từng phần:
     - Stats mobile: lưới 2×2. Nav: trang đang xem có gạch chân sẵn (ảnh hưởng cả Shaving Kits).
     - Câu của Leo T. đổi theo Figma: "I started with the Foundation Set..." (ông duyệt 2026-12-24).
     - Lệch nhỏ có từ trước: Lessons desktop thấp hơn Figma ~60px, Testimonial desktop ~20px.
+  - **2026-12-24, trang Free lesson (chưa commit, chờ duyệt).** Theo Figma node 4123-1059 (desktop), 4296-2476 (mobile).
+    - Hero: bỏ nhãn `[Free lesson]`; ảnh video dùng `<picture>`: máy tính/tablet là ảnh mới `free-lesson/razor-hand.jpg` có lớp tối dần xuống đáy, điện thoại giữ `hero/hero-bg.jpg` (đúng Figma từng màn hình). Nút gửi cao 71px.
+    - Điện thoại: thứ tự tiêu đề → video → danh sách tick → form; video không có nhãn "Sample lesson"; form nhỏ lại theo Figma (ô 52px, nút 56px).
+    - What you'll learn: chữ giới thiệu rộng 455px; điện thoại 1 cột, không kẻ ngang giữa các chương.
+    - Testimonial: bỏ 5 ngôi sao; vòng tròn LT ở trên, tên ở dưới, canh giữa; điện thoại không có vòng tròn.
+    - Điện thoại dùng lề 20px / section 64px như Home, Course (`body.page-free`).
   - **Ảnh không còn dùng ở đâu (ông duyệt, đã xoá 2026-12-24):** `course/marco.jpg`, `testimonials/testimonial-2.jpg`, `guarantee/train.jpg`, `curriculum/step-1.jpg`, `step-2.jpg`, `step-6.jpg`. (Đã sửa: `shop/razor-large.png`, `shop/brushes.jpg`, `course/nadia.jpg` vẫn đang dùng ở Shaving Kits, Kit detail, Free lesson nên **giữ lại**.)
 
 ### ☐ Giai đoạn 4: HTML, SEO, nav/footer

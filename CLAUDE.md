@@ -44,4 +44,5 @@ Daily log for the user (Vietnamese): [NHAT-KY.md](NHAT-KY.md), newest day on top
 - Mobile copy: where Figma mobile has shorter text, HTML holds both (`__long` / `__short`, `.feature__text`) and CSS shows one per screen.
 - 2026-12-24: Phase 3.5, Home page done (not committed, waiting for review). New nav + footer on all 6 pages; links to `about.html` / `login.html` stay dead until those pages arrive. Home mobile uses `--pad-x: 20px` (other pages keep 12px). Unused old Home images listed in REFACTOR.md Phase 3.5, waiting for delete approval.
 - 2026-12-24: Phase 3.5, Course page done (not committed, waiting for review). Outcomes is now scroll-pinned (≥768px, `timeline.js`), no auto-play/drag. Course mobile uses the same 20px / 64px spacing as Home. Testimonial + pricing overrides moved from home.css into their shared component files.
+- 2026-12-24: Home + Course committed. Free lesson page done (not committed, waiting for review); desktop and mobile hero use different images via `<picture>` (Figma per screen).
 - Before going public: `fonts/` holds licensed Sequel Sans; decide whether to keep it out of the repo.

@@ -1,11 +1,15 @@
 /* pages/free-lesson.css: Riêng trang Free Lesson */
 
-.free-hero__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--overlay-20);
-  pointer-events: none;
+/* Điện thoại: lề 20px, section 64px như Home / Course (Figma mobile) */
+@media (max-width: 767px) {
+  .page-free {
+    --pad-x: 20px;
+    --pad-y: 64px;
+  }
+
+  .page-free .section-label {
+    font-size: 14px;
+  }
 }
 
 /* TRANG FREE LESSON (free-lesson.html) */
@@ -14,7 +18,7 @@
   grid-template-columns: minmax(0, 664fr) minmax(0, 600fr);
   gap: 80px;
   margin-top: 75px; /* chừa chỗ cho header */
-  padding: 96px var(--pad-x) var(--pad-y);
+  padding: 96px var(--pad-x) var(--pad-y); /* Figma: trên 96, dưới 112 */
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -59,8 +63,13 @@
   object-fit: cover;
 }
 
+/* Lớp phủ: máy tính tối dần xuống đáy (Figma), điện thoại phủ đều 15% */
 .free-hero__media::after {
-  background: var(--overlay-15);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--overlay-15) 50%, var(--dark) 95.35%);
+  pointer-events: none;
 }
 
 .free-hero__caption {
@@ -100,15 +109,58 @@
   }
 }
 
+/* Điện thoại: tiêu đề → video → danh sách tick → form (Figma mobile).
+   Cột trái "mở hộp" (display: contents) để 4 khối xếp chung 1 cột */
 @media (max-width: 767px) {
   .free-hero {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 60px; /* header điện thoại cao 60px */
+    padding-top: 48px;
+  }
+
+  .free-hero__left:not([hidden]) {
+    display: contents;
+  }
+
+  .free-hero__titles {
+    gap: 16px;
+  }
+
+  .free-hero__title {
+    font-size: 40px;
+  }
+
+  .free-hero__text {
+    font-size: 16px;
+  }
+
+  .free-hero__media {
+    order: 1;
+    min-height: 0;
+    aspect-ratio: 335 / 300;
+  }
+
+  .free-hero__media::after {
+    background: var(--overlay-15);
   }
 
   .free-hero__caption {
-    left: 12px;
-    bottom: 12px;
+    display: none;
+  }
+
+  .free-hero .check-list {
+    order: 2;
+  }
+
+  .free-hero .check-list li {
+    gap: 10px;
+    color: var(--gray-900);
+  }
+
+  .free-form {
+    order: 3;
   }
 }
 
@@ -126,10 +178,41 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
+  gap: 64px;
   max-width: 960px;
   margin: 0 auto;
   text-align: center;
+}
+
+/* Người nhận xét: vòng tròn ở trên, tên + vai trò ở dưới, canh giữa (Figma) */
+.solo-quote .person {
+  flex-direction: column;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .solo-quote {
+    padding: var(--pad-y) var(--pad-x);
+  }
+
+  .solo-quote figure {
+    gap: 28px;
+  }
+
+  .solo-quote blockquote {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  /* Điện thoại: không có vòng tròn chữ cái */
+  .solo-quote .person__avatar {
+    display: none;
+  }
+
+  .solo-quote .person__name {
+    font-size: 16px;
+    font-weight: 500;
+  }
 }
 
 /* Form */
@@ -148,6 +231,7 @@
 }
 
 .free-form__btn {
+  --btn-h: 71px; /* Figma: nút cao 71px */
   width: 100%;
 }
 
@@ -158,8 +242,39 @@
 }
 
 @media (max-width: 767px) {
+  .free-form {
+    gap: 16px;
+    padding-top: 28px;
+  }
+
+  .free-form .field__input {
+    height: 52px;
+    padding: 0 16px;
+    font-size: 16px;
+  }
+
+  .free-form .field__input::placeholder {
+    color: var(--gray-700);
+  }
+
+  .free-form__agree {
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .free-form__agree .filters__box {
+    width: 20px;
+    height: 20px;
+    border-color: var(--gray-800);
+  }
+
   .free-form__btn {
-    --btn-h: 59px;
+    --btn-h: 56px;
+    font-size: 16px;
+  }
+
+  .free-form__note {
+    font-size: 14px;
   }
 }
 
@@ -238,22 +353,8 @@
   }
 }
 
-/* What you'll learn: 3 cột, ảnh thẳng lề với tiêu đề */
-.learn-section .store-head__text {
-  width: 417px;
-}
-
-@media (max-width: 1024px) {
-  .learn-section .store-head__text {
-    width: 360px;
-  }
-}
-
-@media (max-width: 767px) {
-  .learn-section .store-head__text {
-    width: auto;
-  }
-}
+/* What you'll learn: 3 cột, ảnh thẳng lề với tiêu đề
+   (chữ giới thiệu rộng 455px như store-head chung, Figma) */
 
 .learn-grid {
   list-style: none;
@@ -270,8 +371,58 @@
   }
 }
 
+/* Điện thoại: 1 cột, không kẻ ngang giữa các chương, cách nhau 32px (Figma) */
 @media (max-width: 767px) {
+  .learn-section {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: var(--pad-y) var(--pad-x);
+  }
+
+  .learn-section .store-head {
+    gap: 16px;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .learn-section .store-head__title br {
+    display: none;
+  }
+
+  .learn-section .store-head__text {
+    font-size: 16px;
+  }
+
   .learn-grid {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    border-bottom: 0;
+  }
+
+  .learn-section .learn {
+    padding: 0;
+    border: 0;
+  }
+
+  .learn-section .learn__img {
+    aspect-ratio: 335 / 220;
+    margin-bottom: 16px;
+  }
+
+  .learn-section .learn__num,
+  .learn-section .learn__name {
+    margin-bottom: 6px;
+  }
+
+  .learn-section .learn__name {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .learn-section .learn__text {
+    color: var(--gray-900);
   }
 }

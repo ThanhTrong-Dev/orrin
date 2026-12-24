@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="assets/css/components/totals.css">
   <link rel="stylesheet" href="assets/css/pages/free-lesson.css">
 </head>
-<body class="page-light">
+<body class="page-light page-free">
 
   <!-- HEADER: giống trang chủ nhưng bản nền sáng (class nav--light) -->
   <header class="nav nav--light">
@@ -81,7 +81,6 @@
     <section class="free-hero" aria-labelledby="free-title">
       <div class="free-hero__left" data-free-form>
         <div class="free-hero__titles">
-          <p class="section-label">[Free lesson]</p>
           <h1 class="free-hero__title" id="free-title">Your First Straight<br>Razor Shave — Free</h1>
           <p class="free-hero__text">Get a free 20-minute sample lesson in your inbox. No card, no catch.</p>
         </div>
@@ -123,7 +122,11 @@
       </div>
 
       <div class="free-hero__media">
-        <img class="free-hero__img" src="assets/images/hero/hero-bg.jpg" alt="Barber shaving a client's beard with a straight razor">
+        <!-- Figma: máy tính là ảnh tay cầm dao cạo, điện thoại là ảnh thợ cạo râu -->
+        <picture>
+          <source media="(min-width: 768px)" srcset="assets/images/free-lesson/razor-hand.jpg">
+          <img class="free-hero__img" src="assets/images/hero/hero-bg.jpg" alt="Hand holding an open straight razor">
+        </picture>
         <button class="play-btn play-btn--lg" type="button" aria-label="Play the sample lesson"><img src="assets/images/icons/play.svg" alt="" width="24" height="24"></button>
         <p class="free-hero__caption">Sample lesson <span>20 min</span></p>
       </div>
@@ -134,7 +137,7 @@
       <div class="store-head store-head--tall store-head--page">
         <div class="store-head__titles">
           <p class="section-label">[Inside the lesson]</p>
-          <h2 class="store-head__title" id="learn-title">What You’ll Learn<br>In 20 Minutes</h2>
+          <h2 class="store-head__title" id="learn-title">What You’ll Learn<br> In 20 Minutes</h2>
         </div>
         <p class="store-head__text">Three short chapters that take you from unboxing to your first calm, careful passes.</p>
       </div>
@@ -169,7 +172,6 @@
     <!-- TESTIMONIAL: 1 lời nhận xét ở giữa -->
     <section class="solo-quote" aria-label="Student review">
       <figure>
-        <span class="stars" role="img" aria-label="5 out of 5 stars"><img src="assets/images/icons/star-lg.svg" alt="" width="20" height="20"><img src="assets/images/icons/star-lg.svg" alt="" width="20" height="20"><img src="assets/images/icons/star-lg.svg" alt="" width="20" height="20"><img src="assets/images/icons/star-lg.svg" alt="" width="20" height="20"><img src="assets/images/icons/star-lg.svg" alt="" width="20" height="20"></span>
         <blockquote>“Zero barber experience and honestly a bit scared. The lessons are clear and calm — now it’s the most relaxing ten minutes of my morning.”</blockquote>
         <figcaption class="person">
           <span class="person__avatar person__avatar--lg" aria-hidden="true">LT</span>

@@ -27,8 +27,14 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 - Xoá 6 ảnh cũ không còn dùng (ông đã duyệt).
 - Câu testimonial của Leo T. đổi theo Figma (ông đã duyệt).
 
+**Giai đoạn 3.5: trang Free lesson theo Figma mới (chưa commit, chờ ông duyệt)**
+- Ảnh video ở máy tính đổi sang ảnh tay cầm dao cạo; điện thoại giữ ảnh thợ cạo râu, đúng như Figma từng màn hình.
+- Điện thoại: video lên ngay dưới tiêu đề, form nhỏ gọn lại.
+- Lời nhận xét của Leo T.: bỏ 5 ngôi sao, vòng tròn chữ cái nằm trên tên.
+- Kiểm tra: smoke và e2e đều qua (50 đạt, 0 lỗi).
+
 ### Việc của ông
-- Xem trang Home và Course ở máy tính và điện thoại, báo chỗ nào chưa giống.
+- Xem trang Home, Course và Free lesson ở máy tính và điện thoại, báo chỗ nào chưa giống.
 - Gửi thiết kế trang About, Log in và giỏ hàng để làm tiếp.
 
 ---

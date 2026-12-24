@@ -34,26 +34,43 @@
       <span class="nav__wordmark">Orrin</span>
     </a>
 
+    <!-- 2. Menu: desktop nằm giữa; tablet / điện thoại thành màn hình phủ kín (nút 2 gạch) -->
     <nav class="nav__links" id="nav-menu" aria-label="Main">
-      <a href="index.html" class="nav__link">Home</a>
-      <a href="course.html" class="nav__link">Course</a>
-      <a href="shaving-kits.html" class="nav__link" aria-current="page">Shaving Kits</a>
-      <a href="kit-detail.html" class="nav__link">Expert Set</a>
-      <a href="free-lesson.html" class="nav__link">Free Lesson</a>
+      <a href="course.html" class="nav__link">Course
+        <svg class="nav__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>
+      </a>
+      <a href="shaving-kits.html" class="nav__link" aria-current="page">Shaving Kits
+        <svg class="nav__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>
+      </a>
+      <a href="about.html" class="nav__link">About us
+        <svg class="nav__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>
+      </a>
+
+      <!-- 2 nút cuối menu: chỉ hiện trong menu phủ kín -->
+      <div class="nav__menu-actions">
+        <a href="free-lesson.html" class="btn-lime nav__menu-btn"><span class="btn-lime__label">Free lesson</span></a>
+        <a href="login.html" class="btn-outline nav__menu-btn">Log in</a>
+      </div>
     </nav>
 
-    <!-- Giỏ hàng + Enroll now (số món do modules/cart.js đếm) -->
+    <!-- 3. Bên phải: Log in + giỏ hàng (số món do modules/cart.js đếm) + nút Free lesson -->
     <div class="nav__actions">
-      <button class="nav__cart" type="button" aria-label="Cart, 0 items">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-          <path d="M3.5 6.5h13l-.9 11H4.4z"/>
-          <path d="M7 9V5.25a3 3 0 0 1 6 0V9"/>
-        </svg>
-        <span class="nav__cart-count" aria-hidden="true">0</span>
-      </button>
-      <a href="course.html#pricing" class="btn-outline">Enroll now</a>
+      <div class="nav__extras">
+        <a href="login.html" class="nav__link nav__login">Log in</a>
+        <button class="nav__cart" type="button" aria-label="Cart, 0 items">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.33333" aria-hidden="true">
+            <path d="M1.70833 1.70833L2.62417 1.685C2.82203 1.68001 3.0152 1.74561 3.16911 1.87005C3.32302 1.99449 3.42761 2.16965 3.46417 2.36417L5.70583 14.32C5.74161 14.5111 5.84307 14.6837 5.99267 14.8079C6.14227 14.932 6.33058 15 6.525 15H15"/>
+            <path d="M3.8025 4.16667H17.4983C17.6223 4.16642 17.7448 4.19384 17.8569 4.24694C17.9689 4.30004 18.0677 4.37748 18.1461 4.47362C18.2244 4.56975 18.2803 4.68215 18.3096 4.80262C18.339 4.9231 18.3411 5.04861 18.3158 5.17L17.4608 10.3583C17.3781 10.7346 17.1676 11.0705 16.8651 11.309C16.5626 11.5475 16.1868 11.6739 15.8017 11.6667H5.20833"/>
+            <path d="M16.6667 16.6667C16.6667 17.5871 15.9205 18.3333 15 18.3333C14.0795 18.3333 13.3333 17.5871 13.3333 16.6667C13.3333 15.7462 14.0795 15 15 15C15.9205 15 16.6667 15.7462 16.6667 16.6667Z"/>
+            <path d="M8.33333 16.6667C8.33333 17.5871 7.58714 18.3333 6.66667 18.3333C5.74619 18.3333 5 17.5871 5 16.6667C5 15.7462 5.74619 15 6.66667 15C7.58714 15 8.33333 15.7462 8.33333 16.6667Z"/>
+          </svg>
+          <span class="nav__cart-count" aria-hidden="true" hidden>0</span>
+        </button>
+      </div>
+      <a href="free-lesson.html" class="btn-outline nav__cta">Free lesson</a>
     </div>
 
+    <!-- 4. Nút menu 2 gạch: chỉ hiện trên tablet / điện thoại -->
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
       <span class="nav__toggle-bar"></span>
       <span class="nav__toggle-bar"></span>
@@ -433,10 +450,10 @@
       <nav class="footer__col" aria-label="Shop">
         <h2 class="footer__heading">Shop</h2>
         <ul class="footer__links">
-          <li><a href="shaving-kits.html#tools" class="footer__link">Razors</a></li>
-          <li><a href="shaving-kits.html" class="footer__link">Shaving Supplies</a></li>
-          <li><a href="shaving-kits.html#tools" class="footer__link">Grooming</a></li>
-          <li><a href="course.html" class="footer__link">Courses</a></li>
+          <li><a href="shaving-kits.html" class="footer__link">Shaving Kits</a></li>
+          <li><a href="shaving-kits.html#tools" class="footer__link">Individual Tools</a></li>
+          <li><a href="kit-detail.html" class="footer__link">Expert Set</a></li>
+          <li><a href="course.html" class="footer__link">Course</a></li>
         </ul>
       </nav>
 
@@ -444,13 +461,13 @@
         <h2 class="footer__heading">Company</h2>
         <ul class="footer__links">
           <li><a href="index.html" class="footer__link">Home</a></li>
-          <li><a href="index.html#about" class="footer__link">About Us</a></li>
-          <li><a href="#" class="footer__link">Blog</a></li>
+          <li><a href="about.html" class="footer__link">About Us</a></li>
+          <li><a href="free-lesson.html" class="footer__link">Free Lesson</a></li>
           <li><a href="#" class="footer__link">Contact Us</a></li>
         </ul>
       </nav>
 
-      <div class="footer__col">
+      <div class="footer__col footer__col--social">
         <h2 class="footer__heading">Follow us</h2>
         <ul class="footer__links">
           <li>
@@ -472,12 +489,12 @@
       </div>
     </div>
 
-    <!-- Hàng dưới: bản quyền trái, link pháp lý phải -->
+    <!-- Hàng dưới: bản quyền trái, link pháp lý phải (điện thoại: chữ ngắn "Privacy", "Terms") -->
     <div class="footer__bottom">
       <p>&copy; 2025 Orrin</p>
       <div class="footer__legal">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
+        <a href="#">Privacy<span class="footer__more"> Policy</span></a>
+        <a href="#">Terms<span class="footer__more"> of Service</span></a>
       </div>
     </div>
 

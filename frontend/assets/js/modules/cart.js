@@ -51,6 +51,7 @@ export function initCart(pageProduct) {
     const { subtotal, shipping } = getTotals(cart);
 
     cartCount.textContent = count > 99 ? "99+" : count;
+    cartCount.hidden = count === 0; // giỏ trống: chỉ hiện icon như Figma
     cartBtn.setAttribute("aria-label", `Cart, ${count} ${count === 1 ? "item" : "items"}`);
 
     title.textContent = `Cart (${count})`;

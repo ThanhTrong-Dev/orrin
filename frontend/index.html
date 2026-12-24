@@ -20,9 +20,12 @@
   <link rel="stylesheet" href="assets/css/components/step.css">
   <link rel="stylesheet" href="assets/css/components/pricing.css">
   <link rel="stylesheet" href="assets/css/components/shop-grid.css">
+  <link rel="stylesheet" href="assets/css/components/stepper.css">
+  <link rel="stylesheet" href="assets/css/components/cart-drawer.css">
+  <link rel="stylesheet" href="assets/css/components/totals.css">
   <link rel="stylesheet" href="assets/css/pages/home.css">
 </head>
-<body>
+<body class="page-home">
 
   <!-- HERO: khung bao toàn bộ section, header nằm bên trong -->
   <section class="hero">
@@ -41,17 +44,41 @@
         <span class="nav__wordmark">Orrin</span>
       </a>
 
-      <!-- 2. Menu ở giữa -->
+      <!-- 2. Menu: desktop nằm giữa; tablet / điện thoại thành màn hình phủ kín (nút 2 gạch) -->
       <nav class="nav__links" id="nav-menu" aria-label="Main">
-        <a href="index.html" class="nav__link" aria-current="page">Home</a>
-        <a href="course.html" class="nav__link">Course</a>
-        <a href="shaving-kits.html" class="nav__link">Shaving Kits</a>
-        <a href="kit-detail.html" class="nav__link">Expert Set</a>
-        <a href="free-lesson.html" class="nav__link">Free Lesson</a>
+        <a href="course.html" class="nav__link">Course
+          <svg class="nav__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>
+        </a>
+        <a href="shaving-kits.html" class="nav__link">Shaving Kits
+          <svg class="nav__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>
+        </a>
+        <a href="about.html" class="nav__link">About us
+          <svg class="nav__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>
+        </a>
+
+        <!-- 2 nút cuối menu: chỉ hiện trong menu phủ kín -->
+        <div class="nav__menu-actions">
+          <a href="free-lesson.html" class="btn-lime nav__menu-btn"><span class="btn-lime__label">Free lesson</span></a>
+          <a href="login.html" class="btn-outline nav__menu-btn">Log in</a>
+        </div>
       </nav>
 
-      <!-- 3. Nút bên phải -->
-      <a href="course.html#pricing" class="btn-outline">Enroll now</a>
+      <!-- 3. Bên phải: Log in + giỏ hàng (số món do modules/cart.js đếm) + nút Free lesson -->
+      <div class="nav__actions">
+        <div class="nav__extras">
+          <a href="login.html" class="nav__link nav__login">Log in</a>
+          <button class="nav__cart" type="button" aria-label="Cart, 0 items">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.33333" aria-hidden="true">
+              <path d="M1.70833 1.70833L2.62417 1.685C2.82203 1.68001 3.0152 1.74561 3.16911 1.87005C3.32302 1.99449 3.42761 2.16965 3.46417 2.36417L5.70583 14.32C5.74161 14.5111 5.84307 14.6837 5.99267 14.8079C6.14227 14.932 6.33058 15 6.525 15H15"/>
+              <path d="M3.8025 4.16667H17.4983C17.6223 4.16642 17.7448 4.19384 17.8569 4.24694C17.9689 4.30004 18.0677 4.37748 18.1461 4.47362C18.2244 4.56975 18.2803 4.68215 18.3096 4.80262C18.339 4.9231 18.3411 5.04861 18.3158 5.17L17.4608 10.3583C17.3781 10.7346 17.1676 11.0705 16.8651 11.309C16.5626 11.5475 16.1868 11.6739 15.8017 11.6667H5.20833"/>
+              <path d="M16.6667 16.6667C16.6667 17.5871 15.9205 18.3333 15 18.3333C14.0795 18.3333 13.3333 17.5871 13.3333 16.6667C13.3333 15.7462 14.0795 15 15 15C15.9205 15 16.6667 15.7462 16.6667 16.6667Z"/>
+              <path d="M8.33333 16.6667C8.33333 17.5871 7.58714 18.3333 6.66667 18.3333C5.74619 18.3333 5 17.5871 5 16.6667C5 15.7462 5.74619 15 6.66667 15C7.58714 15 8.33333 15.7462 8.33333 16.6667Z"/>
+            </svg>
+            <span class="nav__cart-count" aria-hidden="true" hidden>0</span>
+          </button>
+        </div>
+        <a href="free-lesson.html" class="btn-outline nav__cta">Free lesson</a>
+      </div>
 
       <!-- 4. Nút menu 2 gạch: chỉ hiện trên tablet / điện thoại -->
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
@@ -94,17 +121,19 @@
   <!-- FEATURES / OVERVIEW -->
   <section class="features" id="features">
 
-    <h2 class="features__title">Everything you need for a sharper routine.</h2>
+    <h2 class="features__title">Everything you need for a sharper routine</h2>
 
     <div class="features__grid">
 
-      <!-- Mỗi card: icon + tên (hiện sẵn), mô tả (ẩn, hover thì trượt lên) -->
+      <!-- Mỗi card: icon + tên (hiện sẵn), mô tả (ẩn, hover thì trượt lên).
+           Điện thoại: không có hover, hiện sẵn câu ngắn .feature__text (Figma mobile) -->
       <article class="feature" tabindex="0">
         <div class="feature__head">
           <span class="icon" aria-hidden="true">
             <span class="icon__part" style="inset: 17.76% 9.7%"><span class="icon__fill" style="inset: -2.55% -3.06%"><img src="assets/images/icons/laptop.svg" alt=""></span></span>
           </span>
           <h3 class="feature__name">The Course</h3>
+          <p class="feature__text">Ten video lessons taught by master barbers Elias Varga, Marco Bellini and Nadia Okafor.</p>
         </div>
         <div class="feature__desc">
           <p>Ten video lessons taught by master barbers Elias Varga, Marco Bellini and Nadia Okafor — every essential step of the straight-razor shave.</p>
@@ -117,6 +146,7 @@
             <span class="icon__part" style="inset: 7.69%"><span class="icon__fill" style="inset: -1.94%"><img src="assets/images/icons/user.svg" alt=""></span></span>
           </span>
           <h3 class="feature__name">Who's It For</h3>
+          <p class="feature__text">For complete beginners and for anyone switching from cartridges. The first lesson starts from zero.</p>
         </div>
         <div class="feature__desc">
           <p>For complete beginners and for anyone switching from cartridges. No barber experience needed — the first lesson starts from zero.</p>
@@ -129,6 +159,7 @@
             <span class="icon__part" style="inset: 9.7% 5.68% 6.59% 9.7%"><span class="icon__fill" style="inset: -2.46% -1.94% -2.41% -1.94%"><img src="assets/images/icons/map-location.svg" alt=""></span></span>
           </span>
           <h3 class="feature__name">Where You Learn</h3>
+          <p class="feature__text">At home, at your own pace. Pause or rewatch any step while you practise.</p>
         </div>
         <div class="feature__desc">
           <p>At home, at your own pace. Watch on your phone, tablet or laptop, and pause or rewatch any step while you practise.</p>
@@ -143,9 +174,10 @@
             <span class="icon__part" style="inset: 52.08% 6.25% 22.92% 6.25%"><span class="icon__fill" style="inset: -7.34% -3.3%"><img src="assets/images/icons/box-front-flaps.svg" alt=""></span></span>
           </span>
           <h3 class="feature__name">The Kit</h3>
+          <p class="feature__text">Three sets matched to the lessons. Every set includes the full course.</p>
         </div>
         <div class="feature__desc">
-          <p>Three sets matched to the lessons, from a razor and whetstone to the full barber’s kit. Already own your tools? Take the course on its own.</p>
+          <p>Three sets matched to the lessons, from a razor and whetstone to the full barber’s kit. Every set includes the full course.</p>
         </div>
       </article>
 
@@ -156,6 +188,7 @@
             <span class="icon__part" style="inset: 14.58% 35.42% 31.25% 14.58%"><span class="icon__fill" style="inset: -2.88% -3.13% -6.96% -3.13%"><img src="assets/images/icons/speech-front.svg" alt=""></span></span>
           </span>
           <h3 class="feature__name">Mentor Feedback</h3>
+          <p class="feature__text">Upload a video of your shave and a mentor sends personal notes within 48 hours.</p>
         </div>
         <div class="feature__desc">
           <p>Upload a video of your shave and a mentor sends personal notes within 48 hours, so small mistakes never become habits.</p>
@@ -168,6 +201,7 @@
             <span class="icon__part" style="inset: 29.17% 10.42%"><span class="icon__fill" style="inset: -3.75% -1.97%"><img src="assets/images/icons/infinity.svg" alt=""></span></span>
           </span>
           <h3 class="feature__name">Lifetime Access</h3>
+          <p class="feature__text">Pay once and keep all ten lessons and every future update for good.</p>
         </div>
         <div class="feature__desc">
           <p>Pay once and keep all ten lessons, every future update and the student community for good.</p>
@@ -177,7 +211,8 @@
     </div>
   </section>
 
-  <!-- TESTIMONIAL (slideshow vòng lặp) -->
+  <!-- TESTIMONIAL (slideshow vòng lặp).
+       Ảnh card: vị trí cắt lấy từ Figma, desktop (--l --t --w --h) và điện thoại (--ml --mt --mw --mh) -->
   <section class="testimonial" id="testimonial">
 
     <div class="testimonial__header">
@@ -207,7 +242,9 @@
       <div class="carousel__track" data-carousel-track>
 
         <article class="t-card">
-          <img class="t-card__img" src="assets/images/testimonials/testimonial-1.jpg" alt="" style="left: -14.58%; top: -4.46%; width: 130.39%; height: 106.16%">
+          <div class="t-card__media">
+            <img class="t-card__img" src="assets/images/testimonials/testimonial-daniel.jpg" alt="" style="--l: -2.7%; --t: -14.66%; --w: 145.27%; --h: 140.07%; --ml: -70.15%; --mt: -22.5%; --mw: 207.92%; --mh: 150%">
+          </div>
           <div class="t-card__quote">
             <p class="t-card__text">"I got the Expert Set and finished the course in three weekends. The stropping lesson alone was worth it, and the feedback on my first shaves helped me fix mistakes before they turned into habits."</p>
             <p class="t-card__author">
@@ -218,7 +255,9 @@
         </article>
 
         <article class="t-card">
-          <img class="t-card__img" src="assets/images/testimonials/testimonial-2.jpg" alt="" style="left: -22.69%; top: -20.39%; width: 130.19%; height: 125.39%">
+          <div class="t-card__media">
+            <img class="t-card__img" src="assets/images/testimonials/testimonial-1.jpg" alt="" style="--l: -45.16%; --t: -10.9%; --w: 161.29%; --h: 131.32%; --ml: -115.53%; --mt: -8%; --mw: 229.81%; --mh: 140%">
+          </div>
           <div class="t-card__quote">
             <p class="t-card__text">"I'd owned a straight razor for years but never dared to use it. Orrin's step-by-step lessons changed that — every chapter felt manageable, and with the tools from the kit I could follow along from the very first video."</p>
             <p class="t-card__author">
@@ -229,7 +268,9 @@
         </article>
 
         <article class="t-card">
-          <img class="t-card__img" src="assets/images/testimonials/testimonial-3.jpg" alt="" style="left: -9.7%; top: -19.89%; width: 113.37%; height: 122.97%">
+          <div class="t-card__media">
+            <img class="t-card__img" src="assets/images/testimonials/testimonial-3.jpg" alt="" style="--l: -9.7%; --t: -19.89%; --w: 113.37%; --h: 122.97%; --ml: -47.85%; --mt: -10%; --mw: 147.85%; --mh: 120%">
+          </div>
           <div class="t-card__quote">
             <p class="t-card__text">"I had zero barber experience and was honestly a bit scared. The lessons are clear and calm, and I can rewatch any step before I shave. Now it's the most relaxing ten minutes of my morning."</p>
             <p class="t-card__author">
@@ -243,7 +284,8 @@
     </div>
   </section>
 
-  <!-- PROCESS (hover: hiện video, chữ đổi màu, mô tả trượt lên) -->
+  <!-- PROCESS (desktop: hover hiện video, chữ đổi màu, mô tả trượt lên;
+       điện thoại: accordion, bấm để mở, dòng đầu mở sẵn) -->
   <section class="process" id="process">
 
     <div class="process__header">
@@ -259,7 +301,11 @@
         </div>
         <div class="process-item__window">
           <h3 class="process-item__title"><span class="process-item__num">[01]</span> Proven Process</h3>
-          <p class="process-item__desc">Follow practical step-by-step instructions that are proven to work. Our process has been used to teach 75 professional barbers and more than 2,400 students how to shave with straight razors.</p>
+          <svg class="process-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 10H16"/><path class="process-item__icon-v" d="M10 4V16"/></svg>
+          <p class="process-item__desc">
+            <span class="process-item__long">Follow practical step-by-step instructions that are proven to work. Our process has been used to teach 75 professional barbers and more than 2,400 students how to shave with straight razors.</span>
+            <span class="process-item__short">Practical step-by-step instructions that are proven to work. Used to teach 75 professional barbers and more than 2,400 students.</span>
+          </p>
         </div>
       </article>
 
@@ -269,6 +315,7 @@
         </div>
         <div class="process-item__window">
           <h3 class="process-item__title"><span class="process-item__num">[02]</span> Expert Mentorship</h3>
+          <svg class="process-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 10H16"/><path class="process-item__icon-v" d="M10 4V16"/></svg>
           <p class="process-item__desc">No matter how good the training is, you’ll always have questions. Message our mentors and we usually reply within a day — or upload your shave and get personal notes within 48 hours.</p>
         </div>
       </article>
@@ -279,6 +326,7 @@
         </div>
         <div class="process-item__window">
           <h3 class="process-item__title"><span class="process-item__num">[03]</span> Shaving Community</h3>
+          <svg class="process-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 10H16"/><path class="process-item__icon-v" d="M10 4V16"/></svg>
           <p class="process-item__desc">Share your passion with like-minded people in our course community. Join other straight-razor enthusiasts, swap tips and have fun.</p>
         </div>
       </article>
@@ -289,6 +337,7 @@
         </div>
         <div class="process-item__window">
           <h3 class="process-item__title"><span class="process-item__num">[04]</span> Habit Development</h3>
+          <svg class="process-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 10H16"/><path class="process-item__icon-v" d="M10 4V16"/></svg>
           <p class="process-item__desc">Take a step back and slow down your daily life. Develop a healthy, conscious grooming routine to boost self-esteem, build consistency, and promote long-term wellbeing.</p>
         </div>
       </article>
@@ -298,7 +347,7 @@
 
   <!-- STATS -->
   <section class="stats" id="stats">
-    <h2 class="stats__title">Shaving mastery measured in real numbers.</h2>
+    <h2 class="stats__title">Shaving mastery measured in real numbers</h2>
 
     <div class="stats__body">
       <dl class="stats__row">
@@ -322,11 +371,12 @@
     </div>
   </section>
 
-  <!-- CURRICULUM -->
+  <!-- CURRICULUM.
+       Ảnh cắt khác mặc định: vị trí lấy từ Figma (--l --t --w --h), chỉ áp dụng trên desktop/tablet -->
   <section class="curriculum" id="curriculum">
     <div class="curriculum__header">
       <h2 class="curriculum__title">A Step-By-Step Guide<br> To Confidence &amp; Mastery</h2>
-      <p class="curriculum__label">[6 of our 10 lessons]</p>
+      <p class="curriculum__label">[Our Curriculum]</p>
     </div>
 
     <ol class="curriculum__steps">
@@ -339,7 +389,7 @@
           </div>
         </div>
         <div class="step__img">
-          <img src="assets/images/curriculum/step-1.jpg" alt="" loading="lazy">
+          <img src="assets/images/curriculum/step-razor.jpg" alt="" loading="lazy">
         </div>
       </li>
 
@@ -352,7 +402,7 @@
           </div>
         </div>
         <div class="step__img">
-          <img src="assets/images/curriculum/step-2.jpg" alt="" loading="lazy" style="left: -6.67%; top: -5.3%; width: 106.67%; height: 110.88%">
+          <img src="assets/images/curriculum/step-honing.jpg" alt="" loading="lazy" style="--l: -6.67%; --t: -5.3%; --w: 106.67%; --h: 110.88%">
         </div>
       </li>
 
@@ -365,7 +415,7 @@
           </div>
         </div>
         <div class="step__img">
-          <img src="assets/images/curriculum/step-3.jpg" alt="" loading="lazy" style="left: -1.36%; top: -14.06%; width: 102.73%; height: 179.84%">
+          <img src="assets/images/curriculum/step-3.jpg" alt="" loading="lazy" style="--l: -1.36%; --t: -14.06%; --w: 102.73%; --h: 179.84%">
         </div>
       </li>
 
@@ -404,17 +454,17 @@
           </div>
         </div>
         <div class="step__img">
-          <img src="assets/images/curriculum/step-6.jpg" alt="" loading="lazy" style="width: 114.24%">
+          <img src="assets/images/curriculum/step-care.jpg" alt="" loading="lazy" style="--l: 0; --t: -137.93%; --w: 114.24%; --h: 259.92%">
         </div>
       </li>
     </ol>
   </section>
 
   <!-- GUARANTEE: 2 ảnh lớn, chữ trắng ở đáy.
-     2 ảnh gốc có chữ dính sẵn ở đáy → phóng 119% để phần đó nằm ngoài khung -->
+     Ảnh phải có chữ dính sẵn ở đáy → phóng 119% để phần đó nằm ngoài khung -->
   <section class="guarantee" aria-label="Why Orrin">
     <div class="promo">
-      <img class="promo__img" src="assets/images/guarantee/train.jpg" alt="A mentor watching a student shave a client" loading="lazy" style="left: -4%; width: 119.05%; height: 119.05%">
+      <img class="promo__img" src="assets/images/guarantee/train-masters.jpg" alt="A mentor teaching a student in the barbershop" loading="lazy">
       <h2 class="promo__title">Train the Way Masters Do</h2>
     </div>
     <div class="promo">
@@ -423,7 +473,7 @@
     </div>
   </section>
 
-  <!-- COMPARE -->
+  <!-- COMPARE (desktop: "(From $199)" trên tên; điện thoại: tên trên, giá dưới, bỏ ngoặc, "Others") -->
   <section class="compare" id="compare">
     <h2 class="compare__title">Master the art without the $1,000+ price tag</h2>
 
@@ -438,12 +488,16 @@
           <tr>
             <th scope="col" class="compare__feature-head">Feature</th>
             <th scope="col">
-              <span class="compare__price">(From $199)</span>
-              <span class="compare__name">Orrin</span>
+              <span class="compare__plan">
+                <span class="compare__price"><span class="compare__paren">(</span>From $199<span class="compare__paren">)</span></span>
+                <span class="compare__name">Orrin</span>
+              </span>
             </th>
             <th scope="col">
-              <span class="compare__price">(Avg $600)</span>
-              <span class="compare__name">Industry Course</span>
+              <span class="compare__plan">
+                <span class="compare__price"><span class="compare__paren">(</span>Avg $600<span class="compare__paren">)</span></span>
+                <span class="compare__name"><span class="compare__long">Industry Course</span><span class="compare__short">Others</span></span>
+              </span>
             </th>
           </tr>
         </thead>
@@ -456,32 +510,32 @@
           <tr>
             <th scope="row">Learn at Your Own Pace</th>
             <td><img src="assets/images/icons/check-circle-cream.svg" alt="Included" width="22" height="22"></td>
-            <td><img src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
+            <td><img class="compare__no" src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
           </tr>
           <tr>
             <th scope="row">Lifetime Access &amp; Updates</th>
             <td><img src="assets/images/icons/check-circle-cream.svg" alt="Included" width="22" height="22"></td>
-            <td><img src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
+            <td><img class="compare__no" src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
           </tr>
           <tr>
             <th scope="row">Personal Feedback From Mentors</th>
             <td><img src="assets/images/icons/check-circle-cream.svg" alt="Included" width="22" height="22"></td>
-            <td><img src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
+            <td><img class="compare__no" src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
           </tr>
           <tr>
             <th scope="row">Matching Tool Kits Available</th>
             <td><img src="assets/images/icons/check-circle-cream.svg" alt="Included" width="22" height="22"></td>
-            <td><img src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
+            <td><img class="compare__no" src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
           </tr>
           <tr>
             <th scope="row">Skincare Guidance From A Specialist</th>
             <td><img src="assets/images/icons/check-circle-cream.svg" alt="Included" width="22" height="22"></td>
-            <td><img src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
+            <td><img class="compare__no" src="assets/images/icons/x-circle-cream.svg" alt="Not included" width="22" height="22"></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <!-- Thanh cuộn ngang tự làm (chỉ hiện trên mobile) -->
+    <!-- Thanh cuộn ngang tự làm (chỉ hiện khi bảng rộng hơn màn hình) -->
     <div class="compare__bar" aria-hidden="true"><span class="compare__thumb"></span></div>
   </section>
 
@@ -508,9 +562,12 @@
       </article>
 
       <article class="plan plan--featured">
-        <span class="plan__badge">Most Popular</span>
         <div class="plan__head">
-          <h3 class="plan__name">Expert Set</h3>
+          <!-- Điện thoại: nhãn "Most Popular" nằm cùng hàng với tên (desktop: góc trên phải card) -->
+          <div class="plan__title-row">
+            <h3 class="plan__name">Expert Set</h3>
+            <span class="plan__badge">Most Popular</span>
+          </div>
           <p class="plan__tagline">The complete toolkit for daily shaving</p>
         </div>
         <p class="plan__price"><span class="plan__amount">$289</span> <span class="plan__note">(One-time)</span></p>
@@ -538,7 +595,8 @@
     </div>
   </section>
 
-  <!-- SHOP (lưới 4 cột, ngăn bởi đường kẻ 1px) -->
+  <!-- SHOP (desktop: lưới 4 cột, ngăn bởi đường kẻ 1px;
+       điện thoại: 1 cột, mỗi bộ sưu tập = ảnh → tên → nút, bỏ các ô ảnh phụ) -->
   <section class="shop" id="shop">
     <div class="shop__grid">
 
@@ -553,13 +611,13 @@
 
       <div class="shop__cell shop__cell--img shop__hero-img">
         <div class="shop__img shop__img--hero">
-          <img src="assets/images/shop/razor-large.png" alt="Straight razor with a dark wooden handle" loading="lazy" style="left: 0; top: 0; width: 100%; height: 108.74%">
+          <img src="assets/images/shop/razor-wood.jpg" alt="Straight razor with a dark wooden handle" loading="lazy">
         </div>
       </div>
 
-      <div class="shop__cell shop__cell--img">
+      <div class="shop__cell shop__cell--img shop__cell--extra">
         <div class="shop__img">
-          <img src="assets/images/shop/razor-small.jpg" alt="" loading="lazy" style="left: 5.38%; top: 11.86%; width: 89.91%; height: 81.08%">
+          <img src="assets/images/shop/razor-tortoise.jpg" alt="" loading="lazy">
         </div>
       </div>
 
@@ -569,9 +627,9 @@
       </div>
 
       <!-- Hàng 3 -->
-      <div class="shop__cell shop__cell--img shop__span-2">
+      <div class="shop__cell shop__cell--img shop__span-2 shop__brushes-img">
         <div class="shop__img">
-          <img src="assets/images/shop/brushes.jpg" alt="Four shaving brushes with olive wood handles" loading="lazy" style="left: 15.53%; top: -16.11%; width: 68.6%; height: 133.24%">
+          <img src="assets/images/shop/brushes-olive.jpg" alt="Four shaving brushes with olive wood handles" loading="lazy">
         </div>
       </div>
 
@@ -580,7 +638,7 @@
         <a href="shaving-kits.html#tools" class="btn-line">Shop now</a>
       </div>
 
-      <div class="shop__cell shop__cell--img">
+      <div class="shop__cell shop__cell--img shop__cell--extra">
         <div class="shop__img">
           <img src="assets/images/shop/brush-detail.jpg" alt="" loading="lazy" style="left: -66.24%; top: -56.69%; width: 234.57%; height: 211.69%">
         </div>
@@ -589,12 +647,12 @@
       <!-- Hàng 4 -->
       <div class="shop__cell shop__cell--empty"></div>
 
-      <div class="shop__cell shop__collection">
+      <div class="shop__cell shop__collection shop__strops">
         <p class="shop__collection-name"><span class="shop__label">Collection</span> Strops</p>
         <a href="shaving-kits.html#tools" class="btn-line">Shop now</a>
       </div>
 
-      <div class="shop__cell shop__cell--img">
+      <div class="shop__cell shop__cell--img shop__strop-img">
         <div class="shop__img">
           <img src="assets/images/products/tension-strop.jpg" alt="Brown paddle strop with a wooden handle" loading="lazy" style="left: 0; top: 0; width: 100%; height: 100%; object-fit: contain">
         </div>
@@ -605,15 +663,15 @@
       <!-- Hàng 5–6 -->
       <div class="shop__cell shop__cell--img shop__master-img">
         <div class="shop__img shop__img--master">
-          <img src="assets/images/shop/master-set-large.png" alt="Complete master shaving set laid out" loading="lazy" style="left: -4.08%; top: 1.76%; width: 107.94%; height: 98.24%">
+          <img src="assets/images/shop/master-set-flatlay.jpg" alt="Complete master shaving set laid out" loading="lazy">
         </div>
       </div>
 
       <div class="shop__cell shop__cell--empty"></div>
 
-      <div class="shop__cell shop__cell--img">
+      <div class="shop__cell shop__cell--img shop__cell--extra">
         <div class="shop__img">
-          <img src="assets/images/shop/master-set-small.jpg" alt="" loading="lazy" style="left: 4.21%; top: 10.92%; width: 91.11%; height: 82.23%">
+          <img src="assets/images/shop/razor-oil.jpg" alt="" loading="lazy">
         </div>
       </div>
 
@@ -639,10 +697,10 @@
       <nav class="footer__col" aria-label="Shop">
         <h2 class="footer__heading">Shop</h2>
         <ul class="footer__links">
-          <li><a href="shaving-kits.html#tools" class="footer__link">Razors</a></li>
-          <li><a href="shaving-kits.html" class="footer__link">Shaving Supplies</a></li>
-          <li><a href="shaving-kits.html#tools" class="footer__link">Grooming</a></li>
-          <li><a href="course.html" class="footer__link">Courses</a></li>
+          <li><a href="shaving-kits.html" class="footer__link">Shaving Kits</a></li>
+          <li><a href="shaving-kits.html#tools" class="footer__link">Individual Tools</a></li>
+          <li><a href="kit-detail.html" class="footer__link">Expert Set</a></li>
+          <li><a href="course.html" class="footer__link">Course</a></li>
         </ul>
       </nav>
 
@@ -650,13 +708,13 @@
         <h2 class="footer__heading">Company</h2>
         <ul class="footer__links">
           <li><a href="index.html" class="footer__link">Home</a></li>
-          <li><a href="index.html#about" class="footer__link">About Us</a></li>
-          <li><a href="#" class="footer__link">Blog</a></li>
+          <li><a href="about.html" class="footer__link">About Us</a></li>
+          <li><a href="free-lesson.html" class="footer__link">Free Lesson</a></li>
           <li><a href="#" class="footer__link">Contact Us</a></li>
         </ul>
       </nav>
 
-      <div class="footer__col">
+      <div class="footer__col footer__col--social">
         <h2 class="footer__heading">Follow us</h2>
         <ul class="footer__links">
           <li>
@@ -678,12 +736,12 @@
       </div>
     </div>
 
-    <!-- Hàng dưới: bản quyền trái, link pháp lý phải -->
+    <!-- Hàng dưới: bản quyền trái, link pháp lý phải (điện thoại: chữ ngắn "Privacy", "Terms") -->
     <div class="footer__bottom">
       <p>&copy; 2025 Orrin</p>
       <div class="footer__legal">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
+        <a href="#">Privacy<span class="footer__more"> Policy</span></a>
+        <a href="#">Terms<span class="footer__more"> of Service</span></a>
       </div>
     </div>
 

@@ -38,11 +38,14 @@ function setupCarousel(carousel) {
   let currentX = 0; // vị trí hiện tại của băng chuyền (px), dùng cho kéo thả
 
   // 3. Trượt băng chuyền sao cho card thứ "i" nằm giữa màn hình
+  //    (CSS gán --carousel-start thì card canh trái, cách mép đúng chừng đó)
   function moveTo(i, animate) {
     const card = track.children[0];
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     const step = card.offsetWidth + gap; // 1 bước = 1 card + khoảng cách
-    const offset = (carousel.clientWidth - card.offsetWidth) / 2 - i * step;
+    const start = parseFloat(getComputedStyle(carousel).getPropertyValue("--carousel-start"));
+    const left = Number.isNaN(start) ? (carousel.clientWidth - card.offsetWidth) / 2 : start;
+    const offset = left - i * step;
 
     track.classList.toggle("is-animating", animate);
     track.style.transform = `translateX(${offset}px)`;

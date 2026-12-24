@@ -48,18 +48,6 @@
   white-space: nowrap;
 }
 
-@media (max-width: 767px) {
-  .testimonial__header {
-    flex-direction: column;
-  }
-
-  .testimonial__meta {
-    flex-direction: row-reverse;
-    align-items: center;
-    padding-top: 0;
-  }
-}
-
 /* Card */
 .t-card {
   position: relative;
@@ -132,25 +120,111 @@
   }
 }
 
+/* Ảnh card nằm trong khung .t-card__media phủ kín card (Home, Course).
+   Vị trí cắt lấy từ Figma: desktop --l --t --w --h, điện thoại --ml --mt --mw --mh (gán trên thẻ <img>).
+   Thêm .testimonial phía trước: carousel.css / button.css nạp sau file này */
+.testimonial .t-card__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.testimonial .t-card__img {
+  left: var(--l, 0);
+  top: var(--t, 0);
+  width: var(--w, 100%);
+  height: var(--h, 100%);
+}
+
 @media (max-width: 767px) {
-  /* Card gần full màn hình, khung chữ nằm dưới ảnh */
-  .t-card {
-    width: calc(100vw - 2 * var(--pad-x));
-    height: 560px;
+  /* Thứ tự Figma: nhãn → tiêu đề → card → 2 nút mũi tên (canh trái) */
+  .testimonial {
+    gap: 32px;
   }
 
-  .t-card__quote {
-    top: auto;
-    right: 12px;
-    bottom: 12px;
+  .testimonial .testimonial__header,
+  .testimonial .testimonial__meta {
+    display: contents;
+  }
+
+  .testimonial .testimonial__label {
+    order: 1;
+    padding: 0 var(--pad-x);
+    margin-bottom: -16px; /* nhãn → tiêu đề 16px (gap section 32 − 16) */
+    font-size: 14px;
+  }
+
+  .testimonial .testimonial__title {
+    order: 2;
+    padding: 0 var(--pad-x);
+    max-width: none;
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  /* Khung nhìn bắt đầu từ lề trái 20px (card trước bị che), bên phải tràn ra mép màn hình.
+     modules/carousel.js đọc --carousel-start: card canh trái khung, không canh giữa */
+  .testimonial .carousel {
+    order: 3;
+    width: auto;
+    margin-left: var(--pad-x);
+    clip-path: inset(0 -100vw 0 0);
+    --carousel-start: 0px;
+  }
+
+  .testimonial .carousel-arrows {
+    order: 4;
+    padding: 0 var(--pad-x);
+    gap: 8px;
+  }
+
+  .testimonial .arrow-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .testimonial .carousel__track {
+    gap: 12px;
+  }
+
+  /* Card: ảnh cao 280px ở trên, chữ ở dưới, viền mảnh */
+  .testimonial .t-card {
+    width: 303px;
+    height: auto;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .testimonial .t-card__media {
+    position: relative;
+    inset: auto;
+    height: 280px;
+    flex-shrink: 0;
+  }
+
+  .testimonial .t-card__img {
+    left: var(--ml, 0);
+    top: var(--mt, 0);
+    width: var(--mw, 100%);
+    height: var(--mh, 100%);
+  }
+
+  .testimonial .t-card__quote {
+    position: static;
+    flex: 1;
     width: auto;
     height: auto;
-    padding: 12px; /* card mobile: đệm 12px */
+    padding: 20px 20px 24px;
     gap: 24px;
   }
 
-  .t-card__text,
-  .t-card__author {
-    font-size: 17px;
+  .testimonial .t-card__text {
+    color: var(--gray-900);
+    font-size: 16px;
+  }
+
+  .testimonial .t-card__author {
+    font-size: 16px;
   }
 }

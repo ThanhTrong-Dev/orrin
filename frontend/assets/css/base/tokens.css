@@ -26,9 +26,11 @@
   --overlay-0: rgba(28, 19, 12, 0);
   --overlay-15: rgba(28, 19, 12, 0.15);
   --overlay-20: rgba(28, 19, 12, 0.2);
+  --overlay-25: rgba(28, 19, 12, 0.25);
   --overlay-30: rgba(28, 19, 12, 0.3);
   --overlay-60: rgba(28, 19, 12, 0.6);
   --overlay-85: rgba(28, 19, 12, 0.85);
+  --overlay-95: rgba(28, 19, 12, 0.95);
   --backdrop: rgba(28, 19, 13, 0.55);     /* nền mờ phía sau bảng giỏ hàng */
   --video-shade: rgba(0, 0, 0, 0.25);     /* lớp đen 25% trên video Process */
   --hover-tint: rgba(82, 78, 76, 0.08);   /* nền nhạt khi rê chuột */

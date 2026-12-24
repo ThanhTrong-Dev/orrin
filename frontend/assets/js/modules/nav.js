@@ -32,7 +32,8 @@ export function initNavMenu() {
     setMenu(!nav.classList.contains("is-open"));
   });
 
-  nav.querySelectorAll(".nav__link").forEach((link) => {
+  // Mọi link trong menu (kể cả 2 nút Free lesson / Log in ở đáy) → đóng menu
+  nav.querySelectorAll(".nav__links a").forEach((link) => {
     link.addEventListener("click", () => setMenu(false));
   });
 

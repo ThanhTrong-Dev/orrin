@@ -1,5 +1,15 @@
 /* pages/home.css: Riêng trang chủ */
 
+/* Điện thoại: Figma mobile của trang chủ dùng lề 20px, trên/dưới section 64px,
+   tiêu đề → nội dung 32px (section nào khác thì gán riêng bên dưới) */
+@media (max-width: 767px) {
+  .page-home {
+    --pad-x: 20px;
+    --pad-y: 64px;
+    --gap-head: 32px;
+  }
+}
+
 /* HERO */
 .hero {
   position: relative;
@@ -64,23 +74,46 @@
 }
 
 @media (max-width: 767px) {
+  /* Figma mobile: ảnh không lật, phủ kín khung, lớp tối dần xuống đáy */
+  .hero__bg {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero__bg img {
+    object-position: 60% center;
+  }
+
+  .hero__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--overlay-25), var(--overlay-95));
+  }
+
   .hero__title {
-    font-size: clamp(38px, 11vw, 48px);
+    font-size: clamp(36px, 10.67vw, 48px); /* 40px ở màn 375 */
+    line-height: 1.05;
   }
 
   .hero__content {
     flex-direction: column;
     align-items: stretch; /* nút vàng kéo dài hết bề ngang */
+    gap: 28px;
     padding-bottom: 32px;
   }
 
-  /* Nút vàng: rộng hết khung, đệm trên/dưới 16px, trái/phải 18px.
-       Chữ cao 27px (18px × 1.5) → nút cao 16 + 27 + 16 = 59px.
+  /* Nút vàng: rộng hết khung, cao 56px, chữ 16px.
        --btn-h phải bằng chiều cao nút để hiệu ứng cuộn chữ vẫn khớp */
   .hero .btn-lime {
-    --btn-h: 59px;
+    --btn-h: 56px;
     width: 100%;
     padding: 0 18px;
+    font-size: 16px;
   }
 }
 
@@ -250,7 +283,18 @@
   }
 }
 
+/* Câu ngắn dưới tên: chỉ dùng trên điện thoại (desktop đọc câu dài khi hover) */
+.feature__text {
+  display: none;
+}
+
 @media (max-width: 767px) {
+  .features__title {
+    font-size: 34px;
+    line-height: 1.1;
+    text-transform: capitalize;
+  }
+
   .feature:not(:nth-child(3n + 1))::before,
   .feature:nth-child(2n)::before {
     display: none;
@@ -258,6 +302,50 @@
 
   .feature + .feature {
     border-top: 1px solid var(--line);
+  }
+
+  /* Điện thoại không có hover: icon + tên + câu ngắn hiện sẵn, cao theo nội dung */
+  .feature {
+    height: auto;
+    padding: 22px 0;
+  }
+
+  .feature:hover,
+  .feature:focus-visible {
+    background-color: transparent;
+  }
+
+  .feature:hover .feature__head,
+  .feature:focus-visible .feature__head {
+    opacity: 1;
+  }
+
+  .feature__desc {
+    display: none;
+  }
+
+  .feature__head {
+    gap: 16px;
+  }
+
+  .feature .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .feature__name {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .feature__text {
+    display: block;
+    max-width: 300px;
+    margin-top: -10px; /* tên → câu ngắn 6px (gap 16 − 10) */
+    color: var(--gray-700);
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
   }
 }
 
@@ -491,7 +579,33 @@
   }
 }
 
+/* Icon +/− và câu ngắn: chỉ dùng trên điện thoại */
+.process-item__icon,
+.process-item__short {
+  display: none;
+}
+
 @media (max-width: 767px) {
+  /* Figma mobile: nhãn trên tiêu đề, accordion bấm để mở (modules/process.js),
+     dòng mở có nền ảnh video + lớp tối 60%, chữ kem */
+  .process__header {
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+
+  .process__label {
+    font-size: 14px;
+  }
+
+  .process__title {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  .process__list {
+    gap: 0;
+  }
+
   .process-item,
   :root:not(.is-touch) .process-item:hover,
   .process-item:focus-visible,
@@ -500,7 +614,47 @@
   }
 
   .process-item {
-    padding: 12px; /* card mobile: đệm 12px */
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: padding 0.3s ease-in-out;
+  }
+
+  .process-item.is-open {
+    padding: 24px 20px;
+    border-bottom-color: transparent;
+  }
+
+  /* Không có hover trên điện thoại: chỉ dòng đang mở mới đổi màu */
+  :root:not(.is-touch) .process-item:not(.is-open):hover .process-item__media,
+  .process-item:not(.is-open):focus-visible .process-item__media {
+    opacity: 0;
+  }
+
+  :root:not(.is-touch) .process-item:not(.is-open):hover .process-item__title,
+  .process-item:not(.is-open):focus-visible .process-item__title {
+    color: var(--gray-900);
+  }
+
+  .process-item:focus-visible {
+    outline: 2px solid var(--gray-800);
+    outline-offset: -2px;
+  }
+
+  /* Lớp video: phủ kín dòng (poster của video làm ảnh nền) */
+  .process-item__media,
+  :root:not(.is-touch) .process-item:hover .process-item__media,
+  .process-item:focus-visible .process-item__media,
+  .process-item.is-open .process-item__media {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .process-item__media::after {
+    background: var(--overlay-60);
   }
 
   .process-item__window {
@@ -511,28 +665,58 @@
     height: auto;
     transform: none;
     overflow: visible;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 16px;
   }
 
   .process-item__title {
     position: static;
-    gap: 12px;
-    font-size: 26px;
+    font-size: 24px;
     white-space: normal;
   }
 
+  .process-item__num,
+  .process-item__long {
+    display: none;
+  }
+
+  .process-item__icon,
+  .process-item__short {
+    display: block;
+  }
+
+  .process-item__icon {
+    color: var(--gray-900);
+    transition: color 0.4s ease-in-out;
+  }
+
+  .process-item__icon-v {
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .process-item.is-open .process-item__icon {
+    color: var(--cream);
+  }
+
+  .process-item.is-open .process-item__icon-v {
+    opacity: 0; /* + thành − */
+  }
+
   .process-item__desc {
+    grid-column: 1 / -1;
     position: static;
     width: auto;
-    margin-top: 12px;
-    font-size: 17px;
+    font-size: 16px;
     transform: none;
     display: none;
   }
 
-  :root:not(.is-touch) .process-item:hover .process-item__desc,
-  .process-item:focus-visible .process-item__desc,
   .process-item.is-open .process-item__desc {
     display: block;
+    margin-top: 16px;
     transform: none;
   }
 }
@@ -632,13 +816,7 @@
   line-height: 1.5;
 }
 
-/* Cắt phần trống thừa trên/dưới chữ (đỉnh chữ hoa → chân chữ), để khoảng cách
-   nhìn thấy giữa số và nhãn đúng bằng gap: desktop 24 · tablet 18 · mobile 12.
-   Chrome/Edge/Safari mới hỗ trợ; Firefox bỏ qua dòng này (khoảng cách rộng hơn chút). */
-.stat__value,
-.stat__label {
-  text-box: trim-both cap alphabetic;
-}
+/* Figma mới: khoảng 24px tính giữa 2 khung dòng chữ (không cắt phần trống trên/dưới chữ) */
 
 @media (max-width: 1024px) {
   /* Stats: số cỡ 64px, khoảng cách số ↔ nhãn 18px */
@@ -652,13 +830,50 @@
 }
 
 @media (max-width: 767px) {
-  /* Stats: khoảng cách số ↔ nhãn 12px; cỡ số giữ như cũ (56px) */
+  /* Stats (Figma mobile): mỗi số 1 hàng, số trái, nhãn phải, kẻ ngang giữa các hàng */
+  .stats {
+    padding-bottom: var(--pad-y);
+    gap: 60px;
+  }
+
+  .stats__title {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  .stats__body {
+    gap: 40px;
+  }
+
+  .stats__row {
+    gap: 0;
+  }
+
+  .stats__img {
+    aspect-ratio: 335 / 240;
+  }
+
   .stat {
-    gap: 12px;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    text-align: left;
+  }
+
+  .stat:first-child {
+    padding-top: 0;
   }
 
   .stat__value {
-    font-size: 56px;
+    font-size: 48px;
+    line-height: 1.1;
+  }
+
+  .stat__label {
+    font-size: 16px;
+    text-align: right;
   }
 
   .stat + .stat::before {
@@ -666,7 +881,6 @@
   }
 
   .stat + .stat {
-    padding-top: 40px;
     border-top: 1px solid var(--line);
   }
 }
@@ -712,10 +926,28 @@
 }
 
 @media (max-width: 767px) {
-  /* Curriculum: chữ trên, ảnh dưới */
+  /* Curriculum (Figma mobile): nhãn trên tiêu đề */
+  .curriculum {
+    gap: 32px;
+  }
+
   .curriculum__header {
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: 16px;
+  }
+
+  .curriculum__label {
+    font-size: 14px;
+  }
+
+  .curriculum__title {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  /* Tiêu đề có <br> cho desktop; điện thoại để chữ tự xuống dòng */
+  .curriculum__title br {
+    display: none;
   }
 }
 
@@ -738,10 +970,22 @@
 }
 
 @media (max-width: 767px) {
-  /* Guarantee: 2 ảnh xếp dọc */
+  /* Guarantee: 2 ảnh xếp dọc, khoảng trống dưới 64px trước Compare */
   .guarantee {
     grid-template-columns: 1fr;
-    padding: 0 var(--pad-x);
+    gap: 16px;
+    padding: 0 var(--pad-x) var(--pad-y);
+  }
+
+  /* thêm .guarantee phía trước: luật .promo gốc nằm bên dưới trong file */
+  .guarantee .promo {
+    aspect-ratio: 335 / 360;
+    padding: 24px;
+  }
+
+  .guarantee .promo__title {
+    font-size: 24px;
+    line-height: 1.2;
   }
 }
 
@@ -847,6 +1091,12 @@
   line-height: 1.5;
 }
 
+/* Giá + tên: desktop giá trên, điện thoại tên trên (column-reverse) */
+.compare__plan {
+  display: flex;
+  flex-direction: column;
+}
+
 .compare__price {
   display: block;
   margin-bottom: 6px;
@@ -900,82 +1150,111 @@
   }
 }
 
+/* Chữ "Others" và icon x xám: chỉ dùng trên điện thoại */
+.compare__short {
+  display: none;
+}
+
 @media (max-width: 767px) {
-  /* Compare: bảng rộng hơn màn hình → vuốt ngang để xem
-       (giống Overflow: Scroll bên Framer). Bảng giữ bề ngang cố định 600px */
+  /* Compare (Figma mobile): bảng vừa khít màn hình, không cuộn ngang.
+     Cột 183 / 76 / 76 trên khung 335, tên trên giá dưới, bỏ ngoặc */
+  .compare {
+    gap: 32px;
+  }
+
+  .compare__title {
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
   .compare__wrap {
-    width: calc(100% + 24px);
-    margin: 0 -12px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;    /* vuốt ngang không kéo theo cả trang */
-    scrollbar-width: none;             /* ẩn thanh cuộn mặc định (Firefox, Chrome mới) */
+    width: 100%;
+    margin: 0;
+    overflow: visible;
   }
 
-  .compare__wrap::-webkit-scrollbar {
-    display: none;                     /* ẩn thanh cuộn mặc định (Safari) */
-  }
-
-  /* Thanh cuộn tự làm: luôn hiện, bo tròn, thẳng lề 12px với khung bảng.
-       margin-top âm để bù khoảng cách 48px giữa các phần tử của section → còn 12px */
   .compare__bar {
-    display: block;
-    align-self: stretch;
-    position: relative;
-    height: 4px;
-    margin-top: calc(12px - var(--gap-head));
-    border-radius: 999px;
-    background: var(--brown-600);               /* rãnh: nâu tối, cùng màu đường kẻ bảng */
-    touch-action: none;
-  }
-
-  .compare__thumb {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    border-radius: 999px;
-    background: var(--cream);          /* tay nắm: màu sáng */
-    cursor: grab;
+    display: none;
   }
 
   .compare__table {
-    width: 600px;
-    min-width: 600px;
-    border-spacing: 12px 0;
+    width: 100%;
+    min-width: 0;
+    border-spacing: 0;
+    border-collapse: collapse;
   }
 
   .compare__col-feature {
-    width: 230px;
+    width: 54.63%; /* 183 / 335 */
   }
 
   .compare__table th,
   .compare__table td {
-    padding: 16px 8px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gray-900);
   }
 
   .compare__table thead th {
     height: auto;
+    padding: 12px 0;
+    border-top: 1px solid var(--gray-900);
+    text-align: center;
+  }
+
+  .compare__table thead .compare__feature-head {
+    text-align: left;
   }
 
   .compare__feature-head {
-    font-size: 15px;
+    font-size: 16px;
   }
 
-  .compare__price {
-    font-size: 11px;
+  /* Tên trên, giá dưới */
+  .compare__plan {
+    flex-direction: column-reverse;
+    align-items: center;
   }
 
   .compare__name {
-    font-size: 18px;
-    line-height: 1.15;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .compare__price {
+    margin: 0;
+    color: var(--gray-500);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .compare__paren,
+  .compare__long {
+    display: none;
+  }
+
+  .compare__short {
+    display: inline;
   }
 
   .compare__table tbody th {
-    font-size: 15px;
-    line-height: 1.4;
+    padding-right: 16px;
+    font-size: 16px;
+    line-height: 1.5;
   }
 
   .compare__table td {
-    height: 72px;
+    height: auto;
+    padding: 16px 0;
+  }
+
+  .compare__table td img {
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
+  }
+
+  .compare__table td img.compare__no {
+    opacity: 0.4;
   }
 }

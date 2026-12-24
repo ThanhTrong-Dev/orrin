@@ -78,8 +78,13 @@
   background: var(--white);
 }
 
+/* Mặc định ảnh phủ kín khung; ảnh nào cắt khác thì có style riêng trong HTML */
 .shop__img img {
   position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: cover; /* lưới an toàn: khung có đổi tỉ lệ thì ảnh cắt bớt chứ không méo */
 }
@@ -196,11 +201,21 @@
 }
 
 @media (max-width: 767px) {
-  /* Shop: 1 cột, bỏ ô trống */
+  /* Shop (Figma mobile): 1 cột, không kẻ lưới.
+     Mỗi bộ sưu tập = ảnh → tên → nút; bỏ ô trống và ô ảnh phụ.
+     order: đưa ảnh Strops lên trước tên (HTML desktop để tên trước) */
+  .shop {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 0;
+  }
+
   .shop__grid {
     grid-template-columns: 1fr;
     grid-template-rows: none;
     grid-auto-rows: auto;
+    gap: 0;
+    background: none;
+    border-bottom: 0;
   }
 
   .shop__intro,
@@ -211,29 +226,81 @@
     grid-row: auto;
   }
 
-  .shop__cell--empty {
+  .shop__cell--empty,
+  .shop__cell--extra {
     display: none;
   }
 
+  /* Các ô từ Strops trở đi xếp nhóm sau (order 1), riêng ảnh Strops ở nhóm trước
+     → ảnh Strops đứng ngay trên tên Strops */
+  .shop__strops,
+  .shop__master-img,
+  .shop__collection--master {
+    order: 1;
+  }
+
   .shop__intro {
-    padding: 32px var(--pad-x);
-    gap: 24px;
+    padding: 0 0 32px;
+    gap: 16px;
+  }
+
+  .shop__label {
+    font-size: 14px;
+  }
+
+  .shop__title {
+    margin-top: 16px;
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  .shop__text {
+    color: var(--gray-900);
+    font-size: 16px;
   }
 
   .shop__cell--img,
   .shop__master-img {
-    padding: 12px; /* card mobile: đệm 12px */
+    padding: 0;
   }
 
   .shop__hero-img::before {
     display: none;
   }
 
+  .shop__img,
+  .shop__hero-img .shop__img,
+  .shop__master-img .shop__img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .shop__span-2 .shop__img {
+    aspect-ratio: auto;
+    height: 220px;
+  }
+
   .shop__collection {
-    min-height: 200px;
+    min-height: 0;
+    padding: 16px 0 40px;
+    gap: 16px;
+  }
+
+  .shop__collection--master {
+    padding-bottom: 0;
+  }
+
+  /* Chữ "Collection" chỉ dùng trên desktop */
+  .shop__collection-name .shop__label {
+    display: none;
   }
 
   .shop__collection-name {
-    font-size: 26px;
+    color: var(--gray-900);
+    font-size: 24px;
+  }
+
+  .shop__collection .btn-line {
+    height: 56px;
+    font-size: 16px;
   }
 }

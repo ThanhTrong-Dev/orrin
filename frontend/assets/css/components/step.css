@@ -53,13 +53,14 @@
   background: var(--white);
 }
 
-/* Mặc định ảnh phủ kín khung; ảnh nào cắt khác thì có style riêng trong HTML */
+/* Mặc định ảnh phủ kín khung; ảnh nào cắt khác thì gán biến --l --t --w --h trong HTML
+   (vị trí cắt lấy từ Figma, chỉ áp dụng desktop/tablet) */
 .step__img img {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
+  left: var(--l, 0);
+  top: var(--t, 0);
+  width: var(--w, 100%);
+  height: var(--h, 100%);
   max-width: none;
   object-fit: cover;
 }
@@ -81,16 +82,49 @@
 }
 
 @media (max-width: 767px) {
+  /* Curriculum (Figma mobile): ảnh trên (cao 200px, phủ kín, bỏ vị trí cắt desktop), chữ dưới */
   .step {
     grid-template-columns: 1fr;
-    padding: 40px 0;
+    gap: 24px;
+    padding: 24px 0 40px;
+    border-top-color: var(--gray-900);
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .step__img {
+    order: -1;
+    aspect-ratio: auto;
+    height: 200px;
+  }
+
+  .step__img img {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .step__content {
-    gap: 24px;
+    gap: 12px;
+  }
+
+  .step__num {
+    font-size: 14px;
   }
 
   .step__text {
-    gap: 16px;
+    gap: 8px;
+  }
+
+  .step__title {
+    font-size: 24px;
+  }
+
+  .step__desc {
+    font-size: 16px;
   }
 }

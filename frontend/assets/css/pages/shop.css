@@ -255,10 +255,11 @@ a.set-card__img {
 
 .sort__menu {
   position: absolute;
-  top: calc(100% + 4px);
+  top: calc(100% + 8px);
   right: 0;
   z-index: 5;
   min-width: 100%;
+  padding: 8px 0;
   list-style: none;
   border: 1px solid var(--gray-400);
   background: var(--cream);
@@ -271,10 +272,10 @@ a.set-card__img {
 .sort__menu button {
   display: block;
   width: 100%;
-  padding: 10px 16px;
+  padding: 8px 16px;
   border: 0;
   background: none;
-  color: var(--gray-800);
+  color: var(--gray-900);
   font: inherit;
   font-size: 16px;
   line-height: 1.5;
@@ -291,4 +292,386 @@ a.set-card__img {
 .sort__menu button[aria-pressed="true"] {
   color: var(--dark);
   font-weight: 500;
+}
+
+/* Nút "Filters" + mũi tên chevron của Sort: chỉ dùng trên điện thoại */
+.filters-toggle,
+.sort-btn__chevron {
+  display: none;
+}
+
+/* ĐIỆN THOẠI (Figma 4297:2013): lề 20px, section cách 64px,
+   set xếp dọc không kẻ viền, sản phẩm lưới 2 cột, bộ lọc gập sau nút "Filters" */
+@media (max-width: 767px) {
+  .page-kits {
+    --pad-x: 20px;
+    --pad-y: 64px;
+  }
+
+  .page-kits .section-label {
+    font-size: 14px;
+  }
+
+  /* Đầu trang: header 60px + 48px trống */
+  .page-kits .shop-hero {
+    padding: calc(60px + 48px) var(--pad-x) 48px;
+  }
+
+  .page-kits .course-hero__head,
+  .page-kits .course-hero__titles {
+    gap: 16px;
+  }
+
+  .page-kits .course-hero__label {
+    font-size: 14px;
+  }
+
+  .page-kits .course-hero__title {
+    font-size: 40px;
+    line-height: 1.15;
+  }
+
+  .shop-hero__br {
+    display: none; /* Figma điện thoại xuống hàng sau "&" */
+  }
+
+  .page-kits .shop-hero__text {
+    font-size: 16px;
+  }
+
+  /* SETS */
+  .page-kits .sets .store-head {
+    padding: 48px var(--pad-x) 40px;
+    border-bottom: 0;
+  }
+
+  .page-kits .sets .store-head__link {
+    display: none;
+  }
+
+  .page-kits .sets__grid {
+    gap: 40px;
+    padding: 0 var(--pad-x) 64px;
+  }
+
+  .page-kits .set-card {
+    gap: 16px;
+    padding: 0;
+  }
+
+  .page-kits .set-card + .set-card {
+    border-top: 0;
+  }
+
+  .page-kits .set-card__info {
+    gap: 6px;
+    margin-bottom: 0;
+  }
+
+  .page-kits .set-card__row {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .page-kits .set-card__price {
+    font-weight: 400;
+  }
+
+  .page-kits .set-card__tagline,
+  .page-kits .set-card__text {
+    font-size: 16px;
+  }
+
+  .page-kits .set-card__text {
+    color: var(--gray-900);
+  }
+
+  .page-kits .set-card__btn {
+    --btn-h: 56px;
+    height: 56px;
+    font-size: 16px;
+  }
+
+  .page-kits .pill {
+    top: 12px;
+    left: 12px;
+    padding: 4px 8px;
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .page-kits .product .pill {
+    top: 8px;
+    left: 8px;
+  }
+
+  /* INDIVIDUAL TOOLS: tiêu đề → [Filters][Sort] → số sản phẩm, cách nhau 24px */
+  .page-kits .tools .store-head {
+    padding: var(--pad-y) var(--pad-x) 24px;
+    border-bottom: 0;
+  }
+
+  .page-kits .store-head__sort {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .page-kits .store-head__count {
+    grid-column: 1 / -1;
+    order: 3;
+    font-size: 14px;
+  }
+
+  .page-kits .filters-toggle,
+  .page-kits .sort-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--gray-400);
+    background: none;
+    color: var(--dark);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .page-kits .filters-toggle[aria-expanded="true"] {
+    border-color: var(--dark);
+  }
+
+  .page-kits .sort-btn__prefix,
+  .page-kits .sort-btn__arrow {
+    display: none;
+  }
+
+  .page-kits .sort-btn__chevron {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .page-kits .sort-btn[aria-expanded="true"] .sort-btn__chevron {
+    transform: rotate(180deg);
+  }
+
+  .page-kits .sort__menu button {
+    font-size: 14px;
+  }
+
+  /* KHUNG LỌC (Figma 4297:2234): phủ kín màn hình, bấm "Filters" mới mở
+     (class .is-open do filter-sort.js gắn). Trên: tiêu đề + X; giữa: 3 nhóm luôn mở; đáy: 2 nút */
+  .page-kits .filters {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200; /* trên cả header (100) */
+    flex-direction: column;
+    padding: 0;
+    border: 0;
+    background: var(--cream);
+  }
+
+  .page-kits .filters.is-open {
+    display: flex;
+  }
+
+  .page-kits .filters__head {
+    flex-shrink: 0;
+    height: 60px;
+    padding: 0 var(--pad-x);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .page-kits .filters__title {
+    font-weight: 500;
+  }
+
+  .page-kits .filters__head .filters__clear {
+    display: none; /* Clear all dời xuống đáy */
+  }
+
+  /* Vùng bấm 44px, icon 22px */
+  .page-kits .filters__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -11px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dark);
+    cursor: pointer;
+  }
+
+  .page-kits .filters__groups {
+    flex: 1;
+    overflow-y: auto;
+    border-bottom: 0;
+  }
+
+  .page-kits .filters__group,
+  .page-kits .filters__group--open {
+    padding: 20px var(--pad-x);
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Nhóm luôn mở: tên nhóm chỉ là nhãn, không có dấu + / – */
+  .page-kits .filters__name {
+    pointer-events: none;
+  }
+
+  .page-kits .filters__sign {
+    display: none;
+  }
+
+  .page-kits .filters__options,
+  .page-kits .filters__options[hidden] {
+    display: grid;
+    margin-top: 12px;
+  }
+
+  .page-kits .filters .filters__option {
+    height: 48px;
+    line-height: 1.5;
+  }
+
+  .page-kits .filters .filters__option:has(:checked) .filters__count {
+    color: var(--gray-400);
+    opacity: 1;
+  }
+
+  .page-kits .filters__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 16px var(--pad-x) 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .page-kits .filters__actions > * {
+    --btn-h: 56px;
+    flex: 1;
+    width: auto;
+    height: 56px;
+    font-size: 16px;
+  }
+
+  /* Nút Clear all ở đáy là nút viền (bỏ kiểu chữ gạch chân của Clear all trên đầu) */
+  .page-kits .filters__actions .filters__clear {
+    border: 1px solid var(--gray-800);
+    color: var(--dark);
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .page-kits .filters__actions .filters__clear:hover {
+    border-color: var(--brown);
+    color: var(--cream);
+  }
+
+  .page-kits .tools__body {
+    border-bottom: 0;
+  }
+
+  .page-kits .products {
+    padding: 0 var(--pad-x) 32px;
+  }
+
+  /* 27 sản phẩm = 3 trang → điện thoại vẫn cần phân trang (Figma mobile chỉ vẽ trang 1) */
+  .page-kits .pagination {
+    border-top: 1px solid var(--line);
+  }
+
+  .page-kits .products__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 13px;
+    margin: 0;
+  }
+
+  .page-kits .product {
+    gap: 12px;
+    padding: 0;
+    border: 0;
+  }
+
+  /* Tên → ghi chú → giá, xếp dọc */
+  .page-kits .product__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 0;
+  }
+
+  .page-kits .product__name,
+  .page-kits .product__price {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .page-kits .product__name {
+    font-weight: 500;
+  }
+
+  .page-kits .product__note {
+    order: 2;
+    font-size: 14px;
+  }
+
+  .page-kits .product__price {
+    order: 3;
+  }
+
+  .page-kits .product__btn {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  /* BENEFITS: danh sách, icon 32px bên trái, chữ bên phải */
+  .page-kits .benefits {
+    padding: 24px var(--pad-x); /* đường kẻ trên = viền dưới của phân trang */
+  }
+
+  .page-kits .benefit {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 24px 0;
+  }
+
+  .page-kits .benefit .icon {
+    grid-row: 1 / span 2;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 0;
+  }
+
+  .page-kits .benefit__name {
+    margin-bottom: 6px;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .page-kits .benefit__text {
+    color: var(--gray-700);
+    font-size: 16px;
+  }
+
+  /* CTA: nút cao 56px như các trang khác */
+  .page-kits .cta__btn,
+  .page-kits .cta__btn--outline {
+    --btn-h: 56px;
+    height: 56px;
+    font-size: 16px;
+  }
 }

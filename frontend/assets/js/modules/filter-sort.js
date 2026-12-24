@@ -24,6 +24,7 @@ export function initFilterSort() {
   const emptyText = tools.querySelector(".products__empty");
   const pagination = tools.querySelector(".pagination");
   const pageLinks = [...pagination.querySelectorAll("[data-page]")];
+  const showBtn = filters.querySelector(".filters__show .btn-lime__label"); // nút "Show N tools" (điện thoại)
   let page = 1;
   let pages = 1;
 
@@ -57,6 +58,7 @@ export function initFilterSort() {
     products.forEach((product) => { product.hidden = !visible.includes(product); });
 
     countText.textContent = found.length + (found.length === 1 ? " product" : " products");
+    if (showBtn) showBtn.textContent = `Show ${found.length} ${found.length === 1 ? "tool" : "tools"}`;
     emptyText.hidden = visible.length > 0;
     emptyText.textContent = filtering ? "No products match these filters." : "More tools coming soon.";
 
@@ -76,10 +78,11 @@ export function initFilterSort() {
     });
   }
 
-  // Số trong ngoặc sau mỗi ô = số sản phẩm thật
+  // Số sau mỗi ô = số sản phẩm thật (chỉ nhóm Category có ô số, theo Figma)
   boxes.forEach((box) => {
     const total = products.filter((product) => matches(product, box)).length;
-    box.closest(".filters__option").querySelector(".filters__count").textContent = `(${total})`;
+    const count = box.closest(".filters__option").querySelector(".filters__count");
+    if (count) count.textContent = String(total);
 
     box.addEventListener("change", () => {
       if (box === allBox) categoryBoxes.forEach((other) => { other.checked = false; });
@@ -89,10 +92,13 @@ export function initFilterSort() {
     });
   });
 
-  filters.querySelector(".filters__clear").addEventListener("click", () => {
-    boxes.forEach((box) => { box.checked = box === allBox; });
-    page = 1;
-    render();
+  // 2 nút Clear all: đầu khung (máy tính) và đáy khung (điện thoại)
+  filters.querySelectorAll(".filters__clear").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      boxes.forEach((box) => { box.checked = box === allBox; });
+      page = 1;
+      render();
+    });
   });
 
   // Mở / đóng từng nhóm lọc
@@ -105,6 +111,38 @@ export function initFilterSort() {
       btn.nextElementSibling.hidden = !open;
     });
   });
+
+  // Điện thoại: nút "Filters" mở khung lọc phủ kín màn hình (CSS ẩn khung khi chưa có .is-open).
+  // Đóng bằng nút X, nút "Show N tools" hoặc phím Esc; lúc mở thì khoá cuộn trang.
+  const toggle = tools.querySelector(".filters-toggle");
+  const isSheetOpen = () => filters.classList.contains("is-open");
+
+  function setSheet(open) {
+    if (!toggle) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    filters.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+    if (open) filters.querySelector(".filters__close").focus();
+  }
+
+  function closeSheet(scrollToGrid) {
+    setSheet(false);
+    toggle.focus({ preventScroll: true });
+    if (scrollToGrid) tools.querySelector(".products").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", () => setSheet(true));
+    filters.querySelector(".filters__close").addEventListener("click", () => closeSheet(false));
+    filters.querySelector(".filters__show").addEventListener("click", () => closeSheet(true));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isSheetOpen()) closeSheet(false);
+    });
+    // Xoay / phóng to lên màn lớn lúc đang mở → đóng để không kẹt khoá cuộn
+    window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+      if (e.matches && isSheetOpen()) setSheet(false);
+    });
+  }
 
   pageLinks.forEach((link) => {
     link.addEventListener("click", (e) => {

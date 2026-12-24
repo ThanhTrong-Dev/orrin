@@ -71,12 +71,12 @@ await scenario("Free lesson: gửi form → thẻ cảm ơn", { url: "free-lesso
 ]);
 
 await scenario("Shaving Kits: lọc, sắp xếp, phân trang, giỏ hàng", { url: "shaving-kits.html" }, [
-  ["số đếm bộ lọc đã điền", `return /^\\(\\d+\\)$/.test(document.querySelector(".filters__count").textContent)`],
+  ["số đếm bộ lọc đã điền", `return /^\\d+$/.test(document.querySelector(".filters__count").textContent)`],
   ["giỏ ban đầu 0", `return ${count} === 0`],
   ["lọc Razors", `const b = document.querySelector(".filters__box[value='razors']"); b.click(); const vis = [...document.querySelectorAll("#tools .product")].filter(p => !p.hidden); return vis.length > 0 && vis.every(p => p.dataset.category === "razors") && !document.querySelector(".filters__box[value='all']").checked`],
   ["Clear → về tất cả", `${click(".filters__clear")} return document.querySelector(".filters__box[value='all']").checked`],
   ["sắp xếp giá thấp → cao", `${click(".sort-btn")} document.querySelector("[data-sort='low']").click(); const p = [...document.querySelectorAll("#tools .product")].filter(x => !x.hidden).map(x => Number(x.dataset.price)); return p.every((v, i) => i === 0 || p[i - 1] <= v) && ${$(".sort__menu")}.hidden`],
-  ["trang 2 (trống, coming soon)", `document.querySelector("[data-page='2']").click(); return document.querySelector("[data-page='2']").classList.contains("is-current") && !${$(".products__empty")}.hidden`, 800],
+  ["trang 2 có 9 sản phẩm khác trang 1", `const vis = () => [...document.querySelectorAll("#tools .product")].filter(x => !x.hidden); const first = vis()[0]; document.querySelector("[data-page='2']").click(); return document.querySelector("[data-page='2']").classList.contains("is-current") && vis().length === 9 && !vis().includes(first) && ${$(".products__empty")}.hidden`, 800],
   ["về trang 1", `document.querySelector("[data-page='1']").click(); return document.querySelector("[data-page='1']").classList.contains("is-current")`, 800],
   ["Add to cart → giỏ 1, nút báo Added", `const b = document.querySelector("#tools .product:not([hidden]) .product__btn"); b.click(); return ${count} === 1 && b.textContent.startsWith("Added")`],
   ["mở giỏ hàng", `${click(".nav__cart")} return ${$("dialog.cart")}.open && document.querySelectorAll(".cart__list .cart-line").length === 1`],

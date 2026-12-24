@@ -3,7 +3,7 @@
    Địa chỉ trang: kit-detail.html?item=<tên bên trái>, vd ?item=razor-oil
    (không có ?item thì hiện Expert Set).
 
-   Giai đoạn 6 sẽ chuyển 12 sản phẩm này vào database.
+   Giai đoạn 6 sẽ chuyển 30 sản phẩm này vào database.
    Đổi tên / giá ở đây thì nhớ đổi cả thẻ bên shaving-kits.html.
 
    img, alt   : ảnh chính + mô tả ảnh
@@ -130,5 +130,115 @@ export const PRODUCTS = {
     img: "assets/images/products/razor-oil.jpg", alt: "Amber dropper bottle of razor oil",
     text: "A drop on a dry blade helps protect carbon steel from rust between shaves.",
     materials: "30 ml bottle with a dropper.",
+  },
+
+  /* --- Món lẻ trang 2 + 3 (Figma 4340-2227, 4340-2491) --- */
+  "square-point-razor": {
+    name: "Square Point Razor", price: 149, note: "Olive wood", category: "razors",
+    img: "assets/images/products/square-point-razor.jpg", alt: "Straight razor with a square point and an olive wood handle",
+    text: "A square point gives you a precise corner for edging sideburns and the line under the nose.",
+    materials: "Carbon steel blade with an olive wood handle. Wipe it dry after every shave.",
+  },
+  "safety-razor": {
+    name: "Safety Razor", price: 69, note: "Brushed brass", category: "razors",
+    img: "assets/images/products/safety-razor.jpg", alt: "Brass safety razor with a knurled handle",
+    text: "A double-edge safety razor for the days you want a quick, close shave without stropping.",
+    materials: "Brushed brass with a knurled grip. Takes any standard double-edge blade.",
+  },
+  "ebony-brush": {
+    name: "Ebony Brush", price: 65, note: "Silvertip badger", category: "brushes",
+    img: "assets/images/products/ebony-brush.jpg", alt: "Silvertip badger brush with a black handle",
+    text: "Silvertip badger is the softest grade of hair. It holds lots of water and feels gentle on the face.",
+    materials: "Silvertip badger hair with a black resin handle. Rinse it and let it air-dry after use.",
+  },
+  "chrome-brush": {
+    name: "Chrome Brush", price: 49, note: "Synthetic fibre", category: "brushes",
+    img: "assets/images/products/chrome-brush.jpg", alt: "Shaving brush with white synthetic fibres and a chrome handle",
+    text: "Synthetic fibres dry fast and build lather quickly, a good choice if you shave every day or travel.",
+    materials: "Synthetic fibre with a chrome-plated handle. Rinse and let it air-dry.",
+  },
+  "wide-strop": {
+    name: "Wide Strop", price: 75, note: "Black", category: "strops",
+    img: "assets/images/products/wide-strop.jpg", alt: "Wide black leather strop with metal rings",
+    text: "A wider strop gives the whole blade room to move, so each lap is steady and even.",
+    materials: "Black full-grain leather, 3\" wide, with metal rings for hanging.",
+  },
+  "canvas-strop": {
+    name: "Canvas Strop", price: 39, note: "Natural cotton", category: "strops",
+    img: "assets/images/products/canvas-strop.jpg", alt: "Natural cotton canvas strop with leather ends and a brass clip",
+    text: "Use the canvas before the leather. It cleans the edge and gets it ready for a final polish.",
+    materials: "Natural cotton canvas with leather ends and a brass clip.",
+  },
+  "combination-stone": {
+    name: "Combination Stone", price: 59, note: "3000 / 8000 grit", category: "stones",
+    img: "assets/images/products/combination-stone.jpg", alt: "Two-sided whetstone with a smaller stone on top",
+    text: "Two grits in one stone. The 3000 side sets the edge and the 8000 side refines it.",
+    materials: "3000 / 8000 grit combination stone. Soak it in water before use.",
+  },
+  "alum-block": {
+    name: "Alum Block", price: 14, note: "100 g", category: "stones",
+    img: "assets/images/products/alum-block.jpg", alt: "White alum block",
+    text: "Glide the wet block over the skin after shaving. It soothes the skin and helps small nicks close.",
+    materials: "Natural alum, 100 g. Rinse and let it dry after use.",
+  },
+  "leather-balm": {
+    name: "Leather Balm", price: 16, note: "50 ml", category: "care",
+    img: "assets/images/products/leather-balm.jpg", alt: "White jar of leather balm",
+    text: "A thin coat now and then keeps your strop soft and stops the leather from cracking.",
+    materials: "50 ml jar. Rub a small amount into the leather and let it soak in overnight.",
+  },
+  "horn-razor": {
+    name: "7/8\" Horn Razor", price: 199, note: "Carbon steel", category: "razors",
+    img: "assets/images/products/horn-razor.jpg", alt: "Straight razor with a wide blade and a horn handle",
+    text: "A wide 7/8\" blade with real weight to it, for experienced shavers who like a heavy razor.",
+    materials: "Carbon steel, 7/8\" wide, with a horn handle. Wipe it dry after every shave.",
+  },
+  "shavette-razor": {
+    name: "Shavette Razor", price: 35, note: "Matte black", category: "razors",
+    img: "assets/images/products/shavette-razor.jpg", alt: "Matte black shavette razor",
+    text: "Feels like a straight razor but uses replaceable blades, so you never need to hone it.",
+    materials: "Matte black handle. Takes half double-edge blades.",
+  },
+  "travel-brush": {
+    name: "Travel Brush", price: 45, note: "With steel tube", category: "brushes",
+    img: "assets/images/products/travel-brush.jpg", alt: "Shaving brush next to its steel travel tube",
+    text: "A compact brush that screws into its own steel tube, so it travels dry and in shape.",
+    materials: "Synthetic fibre with a steel handle and travel tube.",
+  },
+  "beard-brush-comb": {
+    name: "Beard Brush & Comb", price: 29, note: "Two in one", category: "brushes",
+    img: "assets/images/products/beard-brush-comb.jpg", alt: "Beard brush with a comb on the other side",
+    text: "Brush on one side, comb on the other. Keeps your beard tidy between shaves.",
+    materials: "Boar bristle and a fine-tooth comb in one handle.",
+  },
+  "bench-strop": {
+    name: "Bench Strop", price: 55, note: "Walnut · Brown", category: "strops",
+    img: "assets/images/products/bench-strop.jpg", alt: "Brown leather bench strop on a walnut base",
+    text: "A strop on a solid base that sits on the table, so you can polish the edge without a hook.",
+    materials: "Brown leather on a walnut base.",
+  },
+  "black-finishing-stone": {
+    name: "Black Finishing Stone", price: 95, note: "12000 grit", category: "stones",
+    img: "assets/images/products/black-finishing-stone.jpg", alt: "Black finishing stone in a wooden base",
+    text: "A very fine stone for the last step of honing. It leaves the edge smooth and keen.",
+    materials: "12000 grit stone in a wooden base.",
+  },
+  "slurry-stones": {
+    name: "Slurry Stones", price: 25, note: "Set of 2", category: "stones",
+    img: "assets/images/products/slurry-stones.jpg", alt: "Two small slurry stones",
+    text: "Rub one on your whetstone to make a fine paste that speeds up honing.",
+    materials: "Set of 2 slurry stones. Rinse after use.",
+  },
+  "lather-bowl": {
+    name: "Lather Bowl", price: 42, note: "White ceramic", category: "care",
+    img: "assets/images/products/lather-bowl.jpg", alt: "White ceramic lather bowl with a handle",
+    text: "A ridged bowl that helps you whip soap into a thick, warm lather.",
+    materials: "White ceramic with a handle. Warm it with hot water before use.",
+  },
+  "shaving-cream": {
+    name: "Shaving Cream", price: 20, note: "100 ml", category: "care",
+    img: "assets/images/products/shaving-cream.jpg", alt: "Silver tube of shaving cream",
+    text: "A rich cream that lathers quickly with a brush. Good for travel or busy mornings.",
+    materials: "100 ml tube. Use a small amount with a damp brush.",
   },
 };

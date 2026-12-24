@@ -90,6 +90,68 @@
   color: var(--gray-700);
 }
 
+/* Trong khung lọc: mỗi lựa chọn là 1 ô chip, 2 cột, cách nhau 8px (Figma).
+   Ô tick thật vẫn còn (phủ trong suốt lên chip) để bàn phím và trình đọc màn hình dùng được */
+.filters .filters__options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.filters .filters__option {
+  position: relative;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--gray-400);
+  font-size: 14px;
+  line-height: normal;
+  white-space: nowrap;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.filters .filters__box {
+  position: absolute;
+  inset: -1px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  opacity: 0;
+}
+
+.filters .filters__option:hover {
+  border-color: var(--dark);
+}
+
+/* Chip đang chọn: nền nâu đậm, chữ kem, tên đậm hơn, số mờ 70% */
+.filters .filters__option:has(:checked) {
+  border-color: var(--dark);
+  background: var(--dark);
+  color: var(--cream);
+}
+
+.filters .filters__option:has(:checked) .filters__box + span {
+  font-weight: 500;
+}
+
+.filters .filters__option:has(:checked) .filters__count {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.filters .filters__option:has(:focus-visible) {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+
+/* Nút X + 2 nút ở đáy: chỉ có ở khung lọc điện thoại (pages/shop.css) */
+.filters__close,
+.filters__actions {
+  display: none;
+}
+
 /* Bộ lọc, hình bấm được, trang trống (điều khiển bởi modules/filter-sort.js) */
 .filters__options[hidden] {
   display: none; /* các khối này có display riêng nên phải nói rõ mới ẩn được */
@@ -105,6 +167,13 @@ button.filters__name {
   cursor: pointer;
 }
 
+/* Cột lọc hẹp lại (280px / 240px) → chip xếp 1 cột cho đủ chỗ chữ "Soaps & care" */
+@media (max-width: 1280px) {
+  .filters .filters__options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1024px) {
   .filters {
     padding-top: 24px;
@@ -113,7 +182,7 @@ button.filters__name {
 }
 
 @media (max-width: 767px) {
-  /* Bộ lọc nằm trên lưới sản phẩm, lựa chọn chia 2 cột cho ngắn */
+  /* Bộ lọc nằm trên lưới sản phẩm */
   .filters {
     padding: 24px var(--pad-x);
     border-right: 0;
@@ -124,7 +193,8 @@ button.filters__name {
     padding-bottom: 20px;
   }
 
-  .filters__options {
-    grid-template-columns: 1fr 1fr;
+  /* Khung lọc rộng hết màn hình → lại chia 2 cột */
+  .filters .filters__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

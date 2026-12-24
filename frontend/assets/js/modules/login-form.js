@@ -1,7 +1,6 @@
 /* ==========================================================
    FORM LOG IN (login.html): bản demo chưa có tài khoản thật.
    Kiểm tra email + mật khẩu, rồi báo lời nhắn chỉ sang bản demo.
-   Nút "View as store owner" báo trang quản lý chưa mở (làm cùng back-end).
    ========================================================== */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,10 +39,5 @@ export function initLoginForm() {
       return;
     }
     say("Accounts aren't live in this demo store. Use \"View as student\" below to open the course.");
-  });
-
-  const owner = document.querySelector("[data-login-owner]");
-  owner?.addEventListener("click", () => {
-    say("The store owner preview is coming soon. For now, try \"View as student\".");
   });
 }

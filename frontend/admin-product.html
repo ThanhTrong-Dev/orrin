@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New product – Orrin Admin</title>
+  <meta name="description" content="Orrin store admin: add or edit a product.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
+  <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
+  <link rel="stylesheet" href="assets/css/base/fonts.css">
+  <link rel="stylesheet" href="assets/css/base/tokens.css">
+  <link rel="stylesheet" href="assets/css/base/reset.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/form.css">
+  <link rel="stylesheet" href="assets/css/components/topbar.css">
+  <link rel="stylesheet" href="assets/css/components/admin.css">
+  <link rel="stylesheet" href="assets/css/pages/admin-product.css">
+</head>
+<body class="page-light page-admin">
+  <div class="admin">
+  <!-- MENU TRÁI: dùng chung 4 trang admin. Customers / Free lesson emails chưa có trang (báo "sắp có") -->
+  <aside class="admin-side">
+    <div class="admin-side__top">
+      <div class="admin-side__brand">
+        <a href="admin.html" class="topbar__logo" aria-label="Orrin admin home">
+          <img src="assets/images/logo/logo-dark.svg" alt="" width="24" height="24">
+          <span class="topbar__wordmark">Orrin</span>
+        </a>
+        <span class="admin-side__tag">Admin</span>
+      </div>
+      <nav class="admin-nav" aria-label="Admin">
+        <a class="admin-nav__item" href="admin.html"><span class="admin-nav__icon admin-nav__icon--overview" aria-hidden="true"></span><span class="admin-nav__label">Overview</span></a>
+        <a class="admin-nav__item" href="admin-products.html" aria-current="page"><span class="admin-nav__icon admin-nav__icon--products" aria-hidden="true"></span><span class="admin-nav__label">Products</span></a>
+        <a class="admin-nav__item" href="admin-orders.html"><span class="admin-nav__icon admin-nav__icon--orders" aria-hidden="true"></span><span class="admin-nav__label">Orders</span><span class="admin-nav__badge" data-admin-new aria-label="new orders">2</span></a>
+        <button class="admin-nav__item" type="button" data-admin-soon><span class="admin-nav__icon admin-nav__icon--customers" aria-hidden="true"></span><span class="admin-nav__label">Customers</span></button>
+        <button class="admin-nav__item" type="button" data-admin-soon><span class="admin-nav__icon admin-nav__icon--emails" aria-hidden="true"></span><span class="admin-nav__label">Free lesson emails</span></button>
+      </nav>
+    </div>
+    <div class="admin-side__bottom">
+      <a class="admin-nav__item" href="index.html"><span class="admin-nav__icon admin-nav__icon--viewstore" aria-hidden="true"></span><span class="admin-nav__label">View store</span></a>
+      <a class="admin-nav__item" href="login.html"><span class="admin-nav__icon admin-nav__icon--logout" aria-hidden="true"></span><span class="admin-nav__label">Log out</span></a>
+    </div>
+  </aside>
+
+    <main class="admin-main">
+    <header class="admin-top">
+      <p class="admin-top__title"><a href="admin-products.html" class="admin-top__crumb">Products</a>  /  <span data-form-crumb>Add product</span></p>
+      <div class="admin-top__user">
+        <span>Store owner</span>
+        <span class="topbar__avatar" aria-hidden="true">SO</span>
+      </div>
+    </header>
+
+      <form class="admin-form" id="product-form" novalidate>
+        <div class="admin-head admin-head--form">
+          <div class="admin-head__text">
+            <a href="admin-products.html" class="admin-back">← All products</a>
+            <h1 class="admin-head__title" data-form-title>New product</h1>
+          </div>
+          <div class="admin-head__actions">
+            <a href="admin-products.html" class="btn-line admin-btn admin-btn--line">Cancel</a>
+            <button type="submit" class="btn-lime admin-btn"><span class="btn-lime__label" data-form-submit>Save product</span></button>
+          </div>
+        </div>
+
+        <div class="admin-form__body">
+          <!-- CỘT TRÁI: thông tin + giá, kho -->
+          <div class="admin-form__details">
+            <h2 class="admin-section-title">Details</h2>
+            <div class="field">
+              <label class="field__label" for="pf-name">Product name</label>
+              <input class="field__input" id="pf-name" name="name" type="text" required maxlength="60">
+            </div>
+            <div class="admin-form__row">
+              <div class="field">
+                <label class="field__label" for="pf-note">Short note</label>
+                <input class="field__input" id="pf-note" name="note" type="text" maxlength="40">
+              </div>
+              <div class="field">
+                <label class="field__label" for="pf-category">Category</label>
+                <select class="field__input field__input--select" id="pf-category" name="category" required>
+                  <option value="">Choose a category</option>
+                  <option value="sets">Sets</option>
+                  <option value="razors">Razors</option>
+                  <option value="brushes">Brushes</option>
+                  <option value="strops">Strops</option>
+                  <option value="stones">Stones</option>
+                  <option value="care">Soaps &amp; care</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="pf-text">Description</label>
+              <textarea class="field__input admin-form__textarea" id="pf-text" name="text" rows="4" maxlength="400"></textarea>
+            </div>
+
+            <h2 class="admin-section-title admin-form__subtitle">Price and stock</h2>
+            <div class="admin-form__row">
+              <div class="field">
+                <label class="field__label" for="pf-price">Price (USD)</label>
+                <input class="field__input" id="pf-price" name="price" type="text" inputmode="decimal" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="pf-stock">Quantity in stock</label>
+                <input class="field__input" id="pf-stock" name="stock" type="text" inputmode="numeric" required>
+              </div>
+            </div>
+            <fieldset class="field admin-form__availability">
+              <legend class="field__label">Availability</legend>
+              <div class="admin-form__row">
+                <label class="admin-radio"><span>In stock</span><input type="radio" name="availability" value="in" checked></label>
+                <label class="admin-radio"><span>Sold out</span><input type="radio" name="availability" value="out"></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- CỘT PHẢI: ảnh, nhãn Best seller, xoá -->
+          <div class="admin-form__media">
+            <h2 class="admin-section-title">Image</h2>
+            <div class="admin-form__image">
+              <img src="" alt="" data-form-image hidden>
+              <span class="admin-form__noimage" data-form-noimage>No image yet</span>
+            </div>
+            <label class="btn-line admin-btn admin-btn--line admin-form__upload">
+              <span data-form-upload-label>Upload image</span>
+              <input class="visually-hidden" type="file" name="image" accept="image/jpeg,image/png" data-form-file>
+            </label>
+            <p class="admin-form__hint">JPG or PNG, square, at least 800 × 800 px</p>
+            <label class="admin-toggle">
+              <span>Show “Best seller” label</span>
+              <input class="admin-toggle__input" type="checkbox" name="best" role="switch">
+              <span class="admin-toggle__track" aria-hidden="true"></span>
+            </label>
+            <button type="button" class="admin-link admin-form__delete" data-form-delete hidden>Delete product</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- Lời nhắn nổi (bản xem thử: lưu / xoá không được ghi lại) -->
+  <p class="admin-toast" role="status" aria-live="polite" data-admin-toast></p>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

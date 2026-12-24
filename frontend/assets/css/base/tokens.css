@@ -35,6 +35,7 @@
   --video-shade: rgba(0, 0, 0, 0.25);     /* lớp đen 25% trên video Process */
   --hover-tint: rgba(82, 78, 76, 0.08);   /* nền nhạt khi rê chuột */
   --white-30: rgba(255, 255, 255, 0.3);   /* thanh thời gian trên video (Lesson Player) */
+  --chart-fill: #6b4226;                  /* vùng tô biểu đồ doanh thu (admin), dùng với độ trong */
 
   /* Figma dùng Sequel Sans + Reckless (font trả phí).
      Chưa có file font thì trình duyệt dùng font dự phòng phía sau. */

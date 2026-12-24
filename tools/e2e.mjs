@@ -122,7 +122,7 @@ await scenario("Checkout điện thoại: chia 2 bước", { url: "checkout.html
 await scenario("Log in: báo lỗi, lời nhắn demo", { url: "login.html" }, [
   ["gửi form trống → viền lỗi ô email", `${$("#login-form")}.requestSubmit(); return ${$("#login-email")}.getAttribute("aria-invalid") === "true" && document.activeElement === ${$("#login-email")}`],
   ["điền đủ → lời nhắn bản demo", `const f = ${$("#login-form")}; f.elements.email.value = "an@mail.com"; f.elements.password.value = "x"; f.requestSubmit(); return f.querySelector(".login__message").textContent.includes("View as student") && !f.querySelector(".is-error")`],
-  ["View as student → lesson.html", `return ${$(".login__demo-btn")}.getAttribute("href") === "lesson.html"`],
+  ["View as student → lesson.html, store owner → admin.html", `const b = document.querySelectorAll(".login__demo-btn"); return b[0].getAttribute("href") === "lesson.html" && b[1].getAttribute("href") === "admin.html"`],
 ]);
 
 await scenario("Lesson Player: đổi bài, xong bài, tab", { url: "lesson.html" }, [
@@ -135,6 +135,44 @@ await scenario("Lesson Player: đổi bài, xong bài, tab", { url: "lesson.html
 
 await scenario("Lesson Player điện thoại: chỉ mở chương đang học", { url: "lesson.html?lesson=2", width: 375, height: 800 }, [
   ["chương 1 mở, chương 2–3 gập", `return [...document.querySelectorAll(".lp-module")].map((m) => m.classList.contains("is-open")).join() === "true,false,false"`],
+]);
+
+await scenario("Admin Overview: số liệu, biểu đồ, bán chạy", { url: "admin.html" }, [
+  ["4 ô số liệu khớp Figma", `return ["revenue", "orders", "average", "signups"].map((k) => document.querySelector(\`[data-stat="\${k}"]\`).textContent).join() === "$4,812,23,$209,148"`],
+  ["so với tháng 11", `return ${$('[data-stat-delta="revenue"]')}.textContent === "+13% vs November" && ${$('[data-stat-delta="average"]')}.textContent === "−$15 vs November"`],
+  ["best sellers đúng thứ tự", `return [...document.querySelectorAll(".admin-best__item")].map((li) => li.firstElementChild.nextElementSibling.firstChild.textContent).join() === 'Expert Set,5/8" Straight Razor,Badger Brush,Shaving Soap'`],
+  ["phím → hiện hộp số tháng 12", `const svg = ${$(".admin-chart__svg")}; svg.focus(); svg.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); const tip = ${$(".admin-chart__tip")}; return !tip.hidden && tip.textContent.includes("December 2026") && tip.textContent.includes("$4,812")`],
+  ["4 đơn mới nhất, menu có số 2", `return document.querySelectorAll("[data-latest] tr").length === 4 && ${$("[data-admin-new]")}.textContent === "2"`],
+  ["Customers báo sắp có", `${click("[data-admin-soon]")} return ${$("[data-admin-toast]")}.textContent.includes("Coming soon")`],
+]);
+
+await scenario("Admin Products: lọc, tìm, xoá thử", { url: "admin-products.html" }, [
+  ["đủ 30 sản phẩm, 4 sắp hết", `return document.querySelectorAll("[data-products-rows] tr").length === 30 && ${$("[data-products-sub]")}.textContent === "30 products, 4 running low"`],
+  ["chip Razors → 6 dòng", `document.querySelector('[data-category="razors"]').click(); return document.querySelectorAll("[data-products-rows] tr").length === 6`],
+  ["tìm 'horn' trong Razors → 1 dòng", `const s = ${$("[data-products-search]")}; s.value = "horn"; s.dispatchEvent(new Event("input")); return document.querySelectorAll("[data-products-rows] tr").length === 1`],
+  ["tìm chữ không có → báo trống", `const s = ${$("[data-products-search]")}; s.value = "zzz"; s.dispatchEvent(new Event("input")); return !${$("[data-products-empty]")}.hidden`],
+  ["Delete → Preview mode", `const s = ${$("[data-products-search]")}; s.value = ""; s.dispatchEvent(new Event("input")); document.querySelector("[data-products-rows] .admin-actions button").click(); return ${$("[data-admin-toast]")}.textContent.startsWith("Preview mode") && document.querySelectorAll("[data-products-rows] tr").length === 6`],
+]);
+
+await scenario("Admin sửa sản phẩm: điền sẵn, kiểm tra luật", { url: "admin-product.html?item=straight-razor" }, [
+  ["điền sẵn 5/8\" Straight Razor", `const f = ${$("#product-form")}.elements; return f.name.value === '5/8" Straight Razor' && f.price.value === "119" && f.stock.value === "24" && f.category.value === "razors" && f.best.checked`],
+  ["giá sai → báo lỗi dưới ô", `const f = ${$("#product-form")}; f.elements.price.value = "abc"; f.requestSubmit(); return f.elements.price.getAttribute("aria-invalid") === "true" && document.activeElement === f.elements.price`],
+  ["kho 0 mà vẫn In stock → báo lỗi", `const f = ${$("#product-form")}; f.elements.price.value = "119"; f.elements.stock.value = "0"; f.requestSubmit(); return f.querySelector("#pf-stock-error").textContent.includes("Sold out")`],
+  ["trùng tên sản phẩm khác → báo lỗi", `const f = ${$("#product-form")}; f.elements.stock.value = "24"; f.elements.name.value = "badger brush"; f.requestSubmit(); return f.querySelector("#pf-name-error") !== null`],
+  ["hợp lệ → Preview mode", `const f = ${$("#product-form")}; f.elements.name.value = '5/8" Straight Razor'; f.requestSubmit(); return !f.querySelector(".field__error") && ${$("[data-admin-toast]")}.textContent.startsWith("Preview mode")`],
+]);
+
+await scenario("Admin thêm sản phẩm: form trống", { url: "admin-product.html" }, [
+  ["tiêu đề New product, ẩn Delete", `return ${$("[data-form-title]")}.textContent === "New product" && ${$("[data-form-delete]")}.hidden`],
+  ["lưu form trống → báo lỗi tên + ảnh", `${$("#product-form")}.requestSubmit(); return ${$("#pf-name")}.getAttribute("aria-invalid") === "true" && ${$(".admin-form__hint")}.textContent === "Add a product image."`],
+]);
+
+await scenario("Admin Orders: lọc, chọn đơn", { url: "admin-orders.html?order=1047" }, [
+  ["mở đơn #1047 từ đường dẫn", `return ${$("[data-order-id]")}.textContent === "Order #1047" && ${$("[data-order-total]")}.textContent === "$178" && ${$("tr.is-selected")}.dataset.orderRow === "1047"`],
+  ["chip Shipping → 3 đơn", `document.querySelector('[data-status="shipping"]').click(); return document.querySelectorAll("[data-orders-rows] tr").length === 3`],
+  ["bấm đơn shipping → nút Mark as delivered", `document.querySelector("[data-orders-rows] .admin-order-open").click(); return ${$("[data-order-next] .btn-lime__label")}.textContent === "Mark as delivered" && location.search === "?order=1046"`],
+  ["đơn dưới $150 tính ship $9", `document.querySelector('[data-status="all"]').click(); [...document.querySelectorAll(".admin-order-open")].find((b) => b.textContent === "#1037").click(); return ${$("[data-order-shipping]")}.textContent === "$9" && ${$("[data-order-total]")}.textContent === "$63"`],
+  ["đơn đã giao: ẩn nút đổi trạng thái + huỷ", `return ${$("[data-order-next]")}.hidden && ${$("[data-order-cancel]")}.hidden`],
 ]);
 
 browser.close();

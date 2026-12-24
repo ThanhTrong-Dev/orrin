@@ -10,6 +10,7 @@ export const PAGES = [
   "index.html", "course.html", "free-lesson.html", "about.html", "shaving-kits.html",
   "kit-detail.html?item=expert-set", "kit-detail.html?item=razor-oil", "checkout.html",
   "login.html", "lesson.html",
+  "admin.html", "admin-products.html", "admin-product.html?item=straight-razor", "admin-product.html", "admin-orders.html",
 ];
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

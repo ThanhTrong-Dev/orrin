@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders – Orrin Admin</title>
+  <meta name="description" content="Orrin store admin: orders by status with the selected order in detail.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
+  <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
+  <link rel="stylesheet" href="assets/css/base/fonts.css">
+  <link rel="stylesheet" href="assets/css/base/tokens.css">
+  <link rel="stylesheet" href="assets/css/base/reset.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/form.css">
+  <link rel="stylesheet" href="assets/css/components/topbar.css">
+  <link rel="stylesheet" href="assets/css/components/admin.css">
+  <link rel="stylesheet" href="assets/css/pages/admin-orders.css">
+</head>
+<body class="page-light page-admin">
+  <div class="admin">
+  <!-- MENU TRÁI: dùng chung 4 trang admin. Customers / Free lesson emails chưa có trang (báo "sắp có") -->
+  <aside class="admin-side">
+    <div class="admin-side__top">
+      <div class="admin-side__brand">
+        <a href="admin.html" class="topbar__logo" aria-label="Orrin admin home">
+          <img src="assets/images/logo/logo-dark.svg" alt="" width="24" height="24">
+          <span class="topbar__wordmark">Orrin</span>
+        </a>
+        <span class="admin-side__tag">Admin</span>
+      </div>
+      <nav class="admin-nav" aria-label="Admin">
+        <a class="admin-nav__item" href="admin.html"><span class="admin-nav__icon admin-nav__icon--overview" aria-hidden="true"></span><span class="admin-nav__label">Overview</span></a>
+        <a class="admin-nav__item" href="admin-products.html"><span class="admin-nav__icon admin-nav__icon--products" aria-hidden="true"></span><span class="admin-nav__label">Products</span></a>
+        <a class="admin-nav__item" href="admin-orders.html" aria-current="page"><span class="admin-nav__icon admin-nav__icon--orders" aria-hidden="true"></span><span class="admin-nav__label">Orders</span><span class="admin-nav__badge" data-admin-new aria-label="new orders">2</span></a>
+        <button class="admin-nav__item" type="button" data-admin-soon><span class="admin-nav__icon admin-nav__icon--customers" aria-hidden="true"></span><span class="admin-nav__label">Customers</span></button>
+        <button class="admin-nav__item" type="button" data-admin-soon><span class="admin-nav__icon admin-nav__icon--emails" aria-hidden="true"></span><span class="admin-nav__label">Free lesson emails</span></button>
+      </nav>
+    </div>
+    <div class="admin-side__bottom">
+      <a class="admin-nav__item" href="index.html"><span class="admin-nav__icon admin-nav__icon--viewstore" aria-hidden="true"></span><span class="admin-nav__label">View store</span></a>
+      <a class="admin-nav__item" href="login.html"><span class="admin-nav__icon admin-nav__icon--logout" aria-hidden="true"></span><span class="admin-nav__label">Log out</span></a>
+    </div>
+  </aside>
+
+    <main class="admin-main">
+    <header class="admin-top">
+      <p class="admin-top__title">Orders</p>
+      <div class="admin-top__user">
+        <span>Store owner</span>
+        <span class="topbar__avatar" aria-hidden="true">SO</span>
+      </div>
+    </header>
+
+      <div class="admin-orders">
+        <!-- DANH SÁCH ĐƠN: lọc theo trạng thái, bấm 1 dòng để xem chi tiết bên phải -->
+        <div class="admin-orders__list">
+          <div class="admin-head admin-head--orders">
+            <div class="admin-head__text">
+              <h1 class="admin-head__title">Orders</h1>
+              <p class="admin-head__sub" data-orders-sub>23 orders in December, 2 waiting to be shipped</p>
+            </div>
+          </div>
+          <div class="admin-toolbar admin-toolbar--orders">
+            <div class="admin-chips" role="group" aria-label="Filter by status" data-orders-chips></div>
+          </div>
+          <table class="admin-table admin-table--orders">
+            <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+            <tbody data-orders-rows></tbody>
+          </table>
+          <p class="admin-empty" data-orders-empty hidden>No orders with this status.</p>
+        </div>
+
+        <!-- CHI TIẾT ĐƠN ĐANG CHỌN -->
+        <aside class="admin-order" aria-labelledby="order-title" data-order>
+          <div class="admin-order__title">
+            <div class="admin-order__row">
+              <h2 class="admin-section-title" id="order-title" data-order-id>Order</h2>
+              <span data-order-status></span>
+            </div>
+            <p class="admin-order__date" data-order-date></p>
+          </div>
+          <div class="admin-order__block">
+            <h3 class="admin-order__label">Customer</h3>
+            <p class="admin-order__customer" data-order-customer></p>
+          </div>
+          <div class="admin-order__block">
+            <h3 class="admin-order__label">Items</h3>
+            <ul class="admin-order__items" data-order-items></ul>
+          </div>
+          <dl class="admin-order__block admin-order__totals">
+            <div class="admin-order__line"><dt>Shipping</dt><dd data-order-shipping></dd></div>
+            <div class="admin-order__line admin-order__line--total"><dt>Total</dt><dd data-order-total></dd></div>
+          </dl>
+          <div class="admin-order__actions">
+            <button type="button" class="btn-lime admin-btn admin-order__next" data-order-next><span class="btn-lime__label">Mark as shipping</span></button>
+            <a class="btn-line admin-btn admin-btn--line" href="#" data-order-email>Email customer</a>
+            <button type="button" class="admin-link" data-order-cancel>Cancel order</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Lời nhắn nổi (bản xem thử: lưu / xoá không được ghi lại) -->
+  <p class="admin-toast" role="status" aria-live="polite" data-admin-toast></p>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* ==========================================================
+   ADMIN ORDERS (admin-orders.html)
+   - Chip lọc theo trạng thái (chỉ chọn 1), kèm số đơn
+   - Bấm 1 dòng: hiện chi tiết bên phải, đường dẫn thành ?order=<số>
+   - Nút theo trạng thái: New → "Mark as shipping", Shipping → "Mark as delivered".
+     Đổi trạng thái / huỷ đơn: bản xem thử nên chỉ báo "Preview mode"
+   ========================================================== */
+import { getOrders, getProducts } from "../services/api.js";
+import { el } from "../utils/dom.js";
+import { ORDER_STATUS, PREVIEW_NOTE, longDate, orderNames, orderTotals, shortDate, tag, toast, usd } from "../utils/admin.js";
+
+const NEXT_STEP = { new: "Mark as shipping", shipping: "Mark as delivered" };
+
+export async function initAdminOrders() {
+  const body = document.querySelector("[data-orders-rows]");
+  if (!body) return;
+
+  const [orders, products] = await Promise.all([getOrders(), getProducts()]);
+  const chips = document.querySelector("[data-orders-chips]");
+  const empty = document.querySelector("[data-orders-empty]");
+  const panel = document.querySelector("[data-order]");
+  const q = (sel) => panel.querySelector(sel);
+  let status = "all";
+
+  const fromUrl = Number(new URLSearchParams(location.search).get("order"));
+  let selected = orders.find((order) => order.id === fromUrl) ?? orders[0];
+
+  const fresh = orders.filter((order) => order.status === "new").length;
+  document.querySelector("[data-orders-sub]").textContent =
+    `${orders.length} orders in December, ${fresh} waiting to be shipped`;
+
+  // Chip: All + từng trạng thái, kèm số đơn
+  const count = (key) => orders.filter((order) => key === "all" || order.status === key).length;
+  const chipBtns = [["all", "All"], ...Object.entries(ORDER_STATUS)].map(([key, label]) =>
+    el("button", { class: "admin-chip", type: "button", "aria-pressed": String(key === status), "data-status": key },
+      `${label} (${count(key)})`));
+  chips.replaceChildren(...chipBtns);
+  chipBtns.forEach((btn) => btn.addEventListener("click", () => {
+    status = btn.dataset.status;
+    chipBtns.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
+    renderList();
+  }));
+
+  function renderList() {
+    const rows = orders
+      .filter((order) => status === "all" || order.status === status)
+      .map((order) => {
+        const open = el("button", { class: "admin-order-open", type: "button", "aria-label": `Order ${order.id}, ${order.name}` }, `#${order.id}`);
+        open.addEventListener("click", () => select(order, true));
+        return el("tr", { class: order === selected ? "is-selected" : false, "data-order-row": order.id },
+          el("td", {}, open),
+          el("td", {}, el("div", { class: "admin-info" },
+            el("span", {}, order.name),
+            el("span", { class: "admin-info__sub" }, orderNames(order, products)))),
+          el("td", { class: "is-muted" }, shortDate(order.date)),
+          el("td", {}, usd(orderTotals(order, products).total)),
+          el("td", {}, tag(order.status, ORDER_STATUS[order.status])));
+      });
+    body.replaceChildren(...rows);
+    empty.hidden = rows.length > 0;
+  }
+
+  function select(order, fromClick = false) {
+    selected = order;
+    body.querySelectorAll("tr").forEach((row) =>
+      row.classList.toggle("is-selected", Number(row.dataset.orderRow) === order.id));
+
+    const totals = orderTotals(order, products);
+    q("[data-order-id]").textContent = `Order #${order.id}`;
+    q("[data-order-status]").replaceChildren(tag(order.status, ORDER_STATUS[order.status]));
+    q("[data-order-date]").textContent = longDate(order.date);
+    q("[data-order-customer]").textContent = [order.name, order.email, order.address].join("\n");
+    q("[data-order-items]").replaceChildren(...totals.lines.map(({ product, qty, amount }) =>
+      el("li", { class: "admin-order__item" },
+        el("img", { class: "admin-thumb", src: product.img, alt: "", width: 56, height: 56 }),
+        el("div", { class: "admin-info" },
+          el("span", {}, product.name),
+          el("span", { class: "admin-info__sub" }, `Qty ${qty}`)),
+        el("span", {}, usd(amount)))));
+    q("[data-order-shipping]").textContent = totals.shipping ? usd(totals.shipping) : "Free";
+    q("[data-order-total]").textContent = usd(totals.total);
+
+    // Nút theo trạng thái: đơn đã giao / đã huỷ thì không còn bước tiếp, không huỷ được
+    const next = q("[data-order-next]");
+    next.hidden = !NEXT_STEP[order.status];
+    next.querySelector(".btn-lime__label").textContent = NEXT_STEP[order.status] ?? "";
+    q("[data-order-cancel]").hidden = !NEXT_STEP[order.status];
+    q("[data-order-email]").href =
+      `mailto:${order.email}?subject=${encodeURIComponent(`Your Orrin order #${order.id}`)}`;
+
+    if (fromClick) {
+      history.replaceState(null, "", `?order=${order.id}`);
+      // Màn hẹp: chi tiết nằm dưới danh sách, cuộn xuống cho thấy
+      if (matchMedia("(max-width: 1024px)").matches) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  q("[data-order-next]").addEventListener("click", () => {
+    toast(`${PREVIEW_NOTE} Order #${selected.id} is still “${ORDER_STATUS[selected.status]}”.`);
+  });
+  q("[data-order-cancel]").addEventListener("click", () => {
+    toast(`${PREVIEW_NOTE} Order #${selected.id} was not cancelled.`);
+  });
+
+  renderList();
+  select(selected);
+}

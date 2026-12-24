@@ -5,6 +5,7 @@
    ========================================================== */
 import { PRODUCTS } from "../data/products.js";
 import { COURSE } from "../data/lessons.js";
+import { ORDERS, HISTORY } from "../data/orders.js";
 
 // Toàn bộ sản phẩm, dạng { slug: sản phẩm }
 export async function getProducts() {
@@ -14,4 +15,14 @@ export async function getProducts() {
 // Khoá học (chương, bài, bài đã học), dùng cho trang lesson.html
 export async function getCourse() {
   return COURSE;
+}
+
+// Đơn hàng (trang admin), mới nhất trước
+export async function getOrders() {
+  return ORDERS;
+}
+
+// Số liệu các tháng trước: biểu đồ doanh thu + so sánh với tháng 11
+export async function getSalesHistory() {
+  return HISTORY;
 }

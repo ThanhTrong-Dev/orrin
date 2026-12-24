@@ -1,0 +1,107 @@
+/* pages/admin-products.css: Danh sách sản phẩm (Figma 4217:1908) */
+
+/* Ô tìm kiếm 260 × 40 có icon kính lúp */
+.admin-search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  width: 260px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--gray-400);
+  transition: border-color 0.2s ease;
+}
+
+.admin-search:hover,
+.admin-search:focus-within {
+  border-color: var(--dark);
+}
+
+.admin-search__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--dark);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  outline: 0;
+}
+
+.admin-search__input::placeholder {
+  color: var(--gray-700);
+  opacity: 1;
+}
+
+/* Bảng trải hết bề ngang, lề trái / phải 40px */
+.admin-table--products {
+  margin-bottom: 48px;
+}
+
+.admin-table--products th:first-child,
+.admin-table--products td:first-child {
+  padding-left: 40px;
+}
+
+.admin-table--products th:last-child,
+.admin-table--products td:last-child {
+  padding-right: 40px;
+}
+
+/* Cột: Product (còn lại) · Category 150 · Price 90 · Stock 100 · Status 110 · Actions 120 (+ cách 24) */
+.admin-table--products th:nth-child(2) { width: 174px; }
+.admin-table--products th:nth-child(3) { width: 114px; }
+.admin-table--products th:nth-child(4) { width: 124px; }
+.admin-table--products th:nth-child(5) { width: 134px; }
+.admin-table--products th:nth-child(6) { width: 160px; }
+
+.admin-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-product-cell a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Thẻ "In stock" rộng 105px như Figma */
+.admin-table--products .admin-tag {
+  min-width: 105px;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 16px;
+}
+
+@media (max-width: 1280px) {
+  .admin-table--products th:first-child,
+  .admin-table--products td:first-child {
+    padding-left: 24px;
+  }
+
+  .admin-table--products th:last-child,
+  .admin-table--products td:last-child {
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .admin-main:has(.admin-table--products) {
+    overflow-x: auto;
+  }
+
+  .admin-table--products {
+    min-width: 860px;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin-search {
+    width: 100%;
+  }
+}

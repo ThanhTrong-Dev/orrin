@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview – Orrin Admin</title>
+  <meta name="description" content="Orrin store admin: revenue, orders, best sellers and latest orders.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
+  <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
+  <link rel="stylesheet" href="assets/css/base/fonts.css">
+  <link rel="stylesheet" href="assets/css/base/tokens.css">
+  <link rel="stylesheet" href="assets/css/base/reset.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/form.css">
+  <link rel="stylesheet" href="assets/css/components/topbar.css">
+  <link rel="stylesheet" href="assets/css/components/admin.css">
+  <link rel="stylesheet" href="assets/css/pages/admin-overview.css">
+</head>
+<body class="page-light page-admin">
+  <div class="admin">
+  <!-- MENU TRÁI: dùng chung 4 trang admin. Customers / Free lesson emails chưa có trang (báo "sắp có") -->
+  <aside class="admin-side">
+    <div class="admin-side__top">
+      <div class="admin-side__brand">
+        <a href="admin.html" class="topbar__logo" aria-label="Orrin admin home">
+          <img src="assets/images/logo/logo-dark.svg" alt="" width="24" height="24">
+          <span class="topbar__wordmark">Orrin</span>
+        </a>
+        <span class="admin-side__tag">Admin</span>
+      </div>
+      <nav class="admin-nav" aria-label="Admin">
+        <a class="admin-nav__item" href="admin.html" aria-current="page"><span class="admin-nav__icon admin-nav__icon--overview" aria-hidden="true"></span><span class="admin-nav__label">Overview</span></a>
+        <a class="admin-nav__item" href="admin-products.html"><span class="admin-nav__icon admin-nav__icon--products" aria-hidden="true"></span><span class="admin-nav__label">Products</span></a>
+        <a class="admin-nav__item" href="admin-orders.html"><span class="admin-nav__icon admin-nav__icon--orders" aria-hidden="true"></span><span class="admin-nav__label">Orders</span><span class="admin-nav__badge" data-admin-new aria-label="new orders">2</span></a>
+        <button class="admin-nav__item" type="button" data-admin-soon><span class="admin-nav__icon admin-nav__icon--customers" aria-hidden="true"></span><span class="admin-nav__label">Customers</span></button>
+        <button class="admin-nav__item" type="button" data-admin-soon><span class="admin-nav__icon admin-nav__icon--emails" aria-hidden="true"></span><span class="admin-nav__label">Free lesson emails</span></button>
+      </nav>
+    </div>
+    <div class="admin-side__bottom">
+      <a class="admin-nav__item" href="index.html"><span class="admin-nav__icon admin-nav__icon--viewstore" aria-hidden="true"></span><span class="admin-nav__label">View store</span></a>
+      <a class="admin-nav__item" href="login.html"><span class="admin-nav__icon admin-nav__icon--logout" aria-hidden="true"></span><span class="admin-nav__label">Log out</span></a>
+    </div>
+  </aside>
+
+    <main class="admin-main">
+    <header class="admin-top">
+      <p class="admin-top__title">Overview</p>
+      <div class="admin-top__user">
+        <span>Store owner</span>
+        <span class="topbar__avatar" aria-hidden="true">SO</span>
+      </div>
+    </header>
+
+      <!-- TIÊU ĐỀ + nút sang trang đơn hàng -->
+      <div class="admin-head">
+        <div class="admin-head__text">
+          <h1 class="admin-head__title">Store Overview</h1>
+          <p class="admin-head__sub" data-overview-sub>2 new orders are waiting to be shipped.</p>
+        </div>
+        <a href="admin-orders.html" class="btn-lime admin-btn"><span class="btn-lime__label">View orders</span></a>
+      </div>
+
+      <!-- 4 Ô SỐ LIỆU tháng 12 (JS tính từ đơn hàng) -->
+      <dl class="admin-stats" data-overview-stats>
+        <div class="admin-stat"><dt class="admin-stat__label">Revenue</dt><dd class="admin-stat__value" data-stat="revenue">$4,812</dd><dd class="admin-stat__delta" data-stat-delta="revenue">+13% vs November</dd></div>
+        <div class="admin-stat"><dt class="admin-stat__label">Orders</dt><dd class="admin-stat__value" data-stat="orders">23</dd><dd class="admin-stat__delta" data-stat-delta="orders">+4 vs November</dd></div>
+        <div class="admin-stat"><dt class="admin-stat__label">Average order</dt><dd class="admin-stat__value" data-stat="average">$209</dd><dd class="admin-stat__delta" data-stat-delta="average">−$15 vs November</dd></div>
+        <div class="admin-stat"><dt class="admin-stat__label">Free lesson sign-ups</dt><dd class="admin-stat__value" data-stat="signups">148</dd><dd class="admin-stat__delta" data-stat-delta="signups">+31 vs November</dd></div>
+      </dl>
+
+      <div class="admin-mid">
+        <!-- BIỂU ĐỒ doanh thu 6 tháng (SVG do admin-overview.js vẽ) -->
+        <section class="admin-chart" aria-labelledby="chart-title">
+          <div class="admin-chart__head">
+            <h2 class="admin-section-title" id="chart-title">Revenue by month</h2>
+            <ul class="admin-chart__legend">
+              <li><span class="admin-chart__key"></span>Kits</li>
+              <li><span class="admin-chart__key admin-chart__key--tools"></span>Single tools</li>
+            </ul>
+          </div>
+          <div class="admin-chart__plot" data-chart></div>
+        </section>
+
+        <!-- BÁN CHẠY tháng 12 -->
+        <section class="admin-best" aria-labelledby="best-title">
+          <h2 class="admin-section-title admin-best__title" id="best-title">Best sellers</h2>
+          <ol class="admin-best__list" data-best></ol>
+        </section>
+      </div>
+
+      <!-- 4 ĐƠN MỚI NHẤT -->
+      <section class="admin-latest" aria-labelledby="latest-title">
+        <div class="admin-latest__head">
+          <h2 class="admin-section-title" id="latest-title">Latest orders</h2>
+          <a href="admin-orders.html" class="admin-link">View all</a>
+        </div>
+        <table class="admin-table admin-table--latest">
+          <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Products</th><th scope="col">Date</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+          <tbody data-latest></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lời nhắn nổi (bản xem thử: lưu / xoá không được ghi lại) -->
+  <p class="admin-toast" role="status" aria-live="polite" data-admin-toast></p>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

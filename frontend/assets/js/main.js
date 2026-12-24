@@ -24,6 +24,11 @@ import { initCheckout } from "./modules/checkout.js";
 import { initGallery } from "./modules/gallery.js";
 import { initLoginForm } from "./modules/login-form.js";
 import { initLessonPlayer } from "./modules/lesson-player.js";
+import { initAdminShell } from "./modules/admin-shell.js";
+import { initAdminOverview } from "./modules/admin-overview.js";
+import { initAdminProducts } from "./modules/admin-products.js";
+import { initProductForm } from "./modules/admin-product-form.js";
+import { initAdminOrders } from "./modules/admin-orders.js";
 
 initReveal();
 initTouchFlag();
@@ -44,3 +49,4 @@ initCheckout();
 initGallery();
 initLoginForm();
 await initLessonPlayer();
+await Promise.all([initAdminShell(), initAdminOverview(), initAdminProducts(), initProductForm(), initAdminOrders()]);

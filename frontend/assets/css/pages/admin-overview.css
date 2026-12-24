@@ -1,0 +1,367 @@
+/* pages/admin-overview.css: Trang Overview (Figma 4217:1688):
+   4 ô số liệu, biểu đồ doanh thu, bán chạy, 4 đơn mới nhất */
+
+/* ---------- Ô SỐ LIỆU ---------- */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.admin-stat:first-child {
+  padding-left: 40px;
+}
+
+.admin-stat:last-child {
+  border-right: 0;
+}
+
+.admin-stat__label {
+  margin-bottom: 28px;
+  color: var(--gray-800);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.admin-stat__value {
+  margin-bottom: 4px;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.admin-stat__delta {
+  color: var(--gray-700);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- BIỂU ĐỒ + BÁN CHẠY ---------- */
+.admin-mid {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-chart {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 32px 32px 32px 40px;
+  border-right: 1px solid var(--line);
+}
+
+.admin-chart__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.admin-chart__legend {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  color: var(--gray-700);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.admin-chart__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Gạch màu 14 × 3: bộ kit tối, món lẻ xám */
+.admin-chart__key {
+  width: 14px;
+  height: 3px;
+  background: var(--dark);
+}
+
+.admin-chart__key--tools {
+  background: var(--gray-700);
+}
+
+/* Khung vẽ: SVG 704 × 256 (đúng Figma ở màn 1440), co theo bề ngang */
+.admin-chart__plot {
+  position: relative;
+}
+
+.admin-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.admin-chart__svg:focus-visible {
+  outline: 2px solid var(--gray-800);
+  outline-offset: 4px;
+}
+
+.admin-chart__axis {
+  fill: var(--gray-700);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.admin-chart__axis.is-active {
+  fill: var(--dark);
+}
+
+.admin-chart__grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.admin-chart__line {
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 2.5;
+}
+
+.admin-chart__line--tools {
+  stroke: var(--gray-700);
+  stroke-width: 2;
+}
+
+.admin-chart__stop {
+  stop-color: var(--chart-fill);
+}
+
+.admin-chart__guide {
+  stroke: var(--gray-700);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+/* Chấm tròn 12px viền kem */
+.admin-chart__dot {
+  fill: var(--dark);
+  stroke: var(--cream);
+  stroke-width: 2;
+}
+
+.admin-chart__dot--tools {
+  fill: var(--gray-700);
+}
+
+.admin-chart__end {
+  fill: var(--dark);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Hộp số liệu khi rê chuột / dùng phím ← → */
+.admin-chart__tip {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 204px;
+  padding: 10px 14px;
+  border: 1px solid var(--gray-400);
+  background: var(--cream);
+  color: var(--dark);
+  font-size: 14px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.admin-chart__tip[hidden] {
+  display: none;
+}
+
+.admin-chart__tip-month,
+.admin-chart__tip-label {
+  color: var(--gray-700);
+}
+
+.admin-chart__tip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-chart__tip-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- BÁN CHẠY ---------- */
+.admin-best {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 400px;
+  padding: 32px 40px 24px 32px;
+}
+
+.admin-best__title {
+  padding-bottom: 16px;
+}
+
+.admin-best__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  list-style: none;
+}
+
+.admin-best__item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.admin-best__item .admin-thumb {
+  width: 44px;
+  height: 44px;
+}
+
+.admin-best__item .admin-info {
+  flex: 1;
+}
+
+/* ---------- ĐƠN MỚI NHẤT ---------- */
+.admin-latest {
+  padding: 32px 40px 48px;
+}
+
+.admin-latest__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+}
+
+/* Cột: Order 90 · Customer 190 · Products (còn lại) · Date 120 · Total 90 · Status 110 (+ cách 24) */
+.admin-table--latest th:nth-child(1) { width: 114px; }
+.admin-table--latest th:nth-child(2) { width: 214px; }
+.admin-table--latest th:nth-child(4) { width: 144px; }
+.admin-table--latest th:nth-child(5) { width: 114px; }
+.admin-table--latest th:nth-child(6) { width: 110px; }
+
+.admin-table--latest a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1280px) {
+  .admin-stat:first-child,
+  .admin-chart,
+  .admin-latest {
+    padding-left: 24px;
+  }
+
+  .admin-best {
+    width: 340px;
+    padding-right: 24px;
+  }
+
+  .admin-latest {
+    padding-right: 24px;
+  }
+
+  .admin-stat__value {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .admin-stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .admin-stat:nth-child(3) {
+    padding-left: 24px;
+  }
+
+  .admin-mid {
+    flex-direction: column;
+  }
+
+  .admin-chart {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .admin-best {
+    width: 100%;
+    padding-left: 24px;
+  }
+
+  /* Bảng rộng hơn màn hình thì cuộn ngang */
+  .admin-latest {
+    overflow-x: auto;
+  }
+
+  .admin-table--latest {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin-stat,
+  .admin-stat:first-child,
+  .admin-stat:nth-child(3) {
+    padding: 20px;
+  }
+
+  .admin-stat__label {
+    margin-bottom: 16px;
+  }
+
+  .admin-stat__value {
+    font-size: 28px;
+  }
+
+  .admin-chart,
+  .admin-best,
+  .admin-latest {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .admin-chart__tip {
+    display: none;
+  }
+
+  /* Biểu đồ giữ tối thiểu 520px để chữ còn đọc được, vuốt ngang để xem hết */
+  .admin-chart__plot {
+    overflow-x: auto;
+  }
+
+  .admin-chart__svg {
+    min-width: 520px;
+  }
+}

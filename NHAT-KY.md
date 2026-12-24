@@ -33,7 +33,7 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 - Lời nhận xét của Leo T.: bỏ 5 ngôi sao, vòng tròn chữ cái nằm trên tên.
 - Kiểm tra: smoke và e2e đều qua (50 đạt, 0 lỗi).
 
-**Giai đoạn 3.5: trang About mới (chưa commit, chờ ông duyệt)**
+**Giai đoạn 3.5: trang About mới (đã commit)**
 - Làm mới hoàn toàn `about.html` theo Figma: Hero, Our Story, con số, 3 giá trị, Mentors, CTA.
 - 3 ô giá trị rê chuột thì nền tối lại và câu mô tả trôi lên, giống ô ở trang chủ (dùng chung code).
 - Mentors dùng lại của trang khoá học nhưng bản nền sáng.

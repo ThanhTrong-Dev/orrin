@@ -40,5 +40,8 @@ Daily log for the user (Vietnamese): [NHAT-KY.md](NHAT-KY.md), newest day on top
 - 2026-12-23: indentation changed 4 → 2 spaces (Q10), whitespace-only commit.
 - Order agreed 2026-12-23: Phases 1–3 (structure only, no UI change) → Phase 3.5 (build the new Figma UI) → Phase 4 → back-end. Push to GitHub last.
 - Admin preview ("View as store owner"): fully clickable, Save/Delete show "Preview mode, changes are not saved"; server runs full validation and business rules first, then refuses to save (REFACTOR.md 3.6.1). Goal: show recruiters the logic, not just the UI.
-- Copy: follow Figma as-is. The 2 "course sold alone" sentences (Home "The Kit", Leo T. testimonial) stay unchanged until the user decides.
+- Copy: follow Figma as-is. Home "The Kit" now uses the Figma sentence (user approved 2026-12-24). The Leo T. testimonial sentence stays unchanged until the user decides.
+- Mobile copy: where Figma mobile has shorter text, HTML holds both (`__long` / `__short`, `.feature__text`) and CSS shows one per screen.
+- 2026-12-24: Phase 3.5, Home page done (not committed, waiting for review). New nav + footer on all 6 pages; links to `about.html` / `login.html` stay dead until those pages arrive. Home mobile uses `--pad-x: 20px` (other pages keep 12px). Unused old Home images listed in REFACTOR.md Phase 3.5, waiting for delete approval.
+- 2026-12-24: Phase 3.5, Course page done (not committed, waiting for review). Outcomes is now scroll-pinned (≥768px, `timeline.js`), no auto-play/drag. Course mobile uses the same 20px / 64px spacing as Home. Testimonial + pricing overrides moved from home.css into their shared component files.
 - Before going public: `fonts/` holds licensed Sequel Sans; decide whether to keep it out of the repo.

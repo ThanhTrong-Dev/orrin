@@ -53,7 +53,7 @@
   line-height: 1.5;
 }
 
-/* Ảnh video: tỉ lệ 1344 × 765, lớp tối 30%, nút play ở giữa */
+/* Ảnh video: tỉ lệ 1344 × 765, lớp tối ~30%, nút play ở giữa */
 .course-hero__media {
   position: relative;
   aspect-ratio: 1344 / 765;
@@ -64,12 +64,10 @@
 
 .course-hero__media > img {
   position: absolute;
-  left: 0;
-  top: 0;
+  inset: 0;
   width: 100%;
-  height: 104.44%; /* Figma: ảnh cao hơn khung một chút */
+  height: 100%;
   object-fit: cover;
-  transform: scaleX(-1); /* Figma lật ngang ảnh (giống hero trang chủ) */
 }
 
 .course-hero__media::after {

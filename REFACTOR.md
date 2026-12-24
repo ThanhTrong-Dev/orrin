@@ -1,6 +1,6 @@
 # REFACTOR.md: Kế hoạch tái cấu trúc và xây back-end cho Orrin
 
-> Trạng thái: **xong Giai đoạn 3 (2026-12-23), chờ duyệt trước Giai đoạn 3.5**.
+> Trạng thái: **đang Giai đoạn 3.5: xong trang Home và Course (2026-12-24), chờ duyệt**.
 > Ngày audit: 2026-12-18. Cập nhật: 2026-12-23 (xem mục 0, các quyết định mới ở đó thay cho phần cũ nếu khác nhau).
 > Cách đọc: mục 1 là hiện trạng, mục 2–5 là đề xuất, mục 6 là lộ trình làm, mục 9 là những câu bạn cần trả lời trước.
 
@@ -697,6 +697,25 @@ Vai trò từng phần:
 - **Chưa làm ở đây:** Admin 4 màn hình (Giai đoạn 9), Lesson Player (Giai đoạn 10).
 - **Rủi ro:** việc lớn, nên chia nhỏ mỗi trang một commit `feat(ui): ...`, xong trang nào dừng cho bạn duyệt trang đó.
 - **Định nghĩa hoàn thành:** từng trang so với ảnh chụp Figma ở desktop và mobile, console không lỗi, giỏ hàng và checkout vẫn chạy.
+- **Tiến độ:**
+  - **2026-12-24, trang Home (chưa commit, chờ duyệt).** Theo Figma node 2005-261 (desktop), 4296-1650 (mobile), 4296-2793 (menu mở).
+    - Nav + footer mới trên cả 6 trang: menu phủ kín có mũi tên, 2 nút Free lesson / Log in ở đáy menu; icon giỏ hàng chỉ hiện số khi giỏ có món. Link `about.html`, `login.html` tạm thời chưa có trang.
+    - Home desktop: ảnh mới (testimonial Daniel, Train the way masters do, 3 ảnh curriculum, 5 ảnh shop), sửa chữ nhỏ theo Figma, Stats bỏ `text-box: trim`.
+    - Home mobile làm lại toàn bộ: lề 20px / section 64px (chỉ trang Home); Process thành accordion (dòng đầu mở sẵn, nền là poster video); Compare vừa màn hình, không cuộn ngang; Testimonial card dọc, canh trái; Shop 1 cột.
+    - Chữ The Kit đổi theo Figma: "...Every set includes the full course." (ông duyệt 2026-12-24).
+    - JS: `carousel.js` đọc biến CSS `--carousel-start`; `process.js` thêm accordion ≤ 767px; `nav.js`, `cart.js` chỉnh nhỏ.
+    - Ảnh cũ Home không còn dùng: xem danh sách chung ở mục Course bên dưới.
+  - **2026-12-24, trang Course (chưa commit, chờ duyệt).** Theo Figma node 4036-2608 (desktop), 4296-2081 (mobile), 4036-2522 (Outcomes).
+    - Hero: ảnh video mới `course/hero-video.jpg`, bỏ nhãn `[the course]`, khoảng cách theo Figma.
+    - Outcomes (5 bước): **bỏ tự chạy + kéo chuột**, thay bằng ghim section và cuộn trang thì băng 5 bước trượt ngang (Figma ghi "pin the section and drive the steps with scroll"). Bấm 1 bước thì trang tự cuộn tới bước đó. Từ 768px trở lên mới ghim; điện thoại là danh sách dọc. `timeline.js` viết lại.
+    - Mentors: 3 ảnh mới (`elias.jpg`, `marco-portrait.jpg`, `nadia-portrait.jpg`), mobile 1 cột.
+    - Pricing, Testimonial: dùng chung cách làm với Home. Phần CSS riêng `.page-home` của 2 section này dời sang `components/pricing.css` và `components/testimonial.css` (2 trang dùng chung).
+    - Lessons mobile: video lên trên danh sách, dòng chú thích "Now playing" ẩn trên điện thoại.
+    - FAQ: bố cục 2 cột (tiêu đề + nút Contact us bên trái, câu hỏi bên phải), bỏ 2 ảnh cũ. Nút Contact us tạm trỏ `#`.
+    - Stats mobile: lưới 2×2. Nav: trang đang xem có gạch chân sẵn (ảnh hưởng cả Shaving Kits).
+    - Chữ khác Figma, chờ ông quyết: câu của Leo T. vẫn giữ "I already had a razor, so I only bought the course...", Figma ghi "I started with the Foundation Set...".
+    - Lệch nhỏ có từ trước: Lessons desktop thấp hơn Figma ~60px, Testimonial desktop ~20px.
+  - **Ảnh không còn dùng ở đâu (ông duyệt, đã xoá 2026-12-24):** `course/marco.jpg`, `testimonials/testimonial-2.jpg`, `guarantee/train.jpg`, `curriculum/step-1.jpg`, `step-2.jpg`, `step-6.jpg`. (Đã sửa: `shop/razor-large.png`, `shop/brushes.jpg`, `course/nadia.jpg` vẫn đang dùng ở Shaving Kits, Kit detail, Free lesson nên **giữ lại**.)
 
 ### ☐ Giai đoạn 4: HTML, SEO, nav/footer
 - **Mục tiêu:** HTML sạch, đồng bộ, đủ thẻ SEO.

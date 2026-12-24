@@ -5,6 +5,34 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ---
 
+## 2026-12-24
+
+### Hôm nay đã làm được gì
+
+**Giai đoạn 3.5: trang Home theo Figma mới (chưa commit, chờ ông duyệt)**
+- Nav và footer mới, đổi trên cả 6 trang. Menu điện thoại phủ kín màn hình, có mũi tên và 2 nút Free lesson / Log in ở đáy.
+- Icon giỏ hàng chỉ hiện số khi giỏ có món, giỏ trống thì chỉ có icon như Figma.
+- Home máy tính: thay ảnh mới (testimonial, Train the way masters do, curriculum, shop), sửa vài chữ nhỏ theo Figma.
+- Home điện thoại làm lại từng section cho khớp Figma. Process thành dạng bấm mở (accordion), dòng đầu mở sẵn. Bảng so sánh vừa màn hình, không phải vuốt ngang nữa.
+- Câu The Kit đổi theo Figma như ông chọn.
+- Kiểm tra: smoke và e2e đều qua (50 đạt, 0 lỗi), console không lỗi.
+
+- Menu điện thoại mở ra kiểu kéo tấm màn xuống, chạy mượt (ease-in-out 0.6s).
+
+**Giai đoạn 3.5: trang Course theo Figma mới (chưa commit, chờ ông duyệt)**
+- Section 5 bước (Outcomes): cuộn trang thì section đứng yên, 5 bước trượt ngang qua, cuộn hết thì đi tiếp. Bấm 1 bước thì trang tự cuộn tới bước đó. Điện thoại thì là danh sách dọc.
+- Thay ảnh hero và 3 ảnh mentor theo Figma. Testimonial và bảng giá giống Home.
+- FAQ thành 2 cột, có nút Contact us. Điện thoại làm lại từng section cho khớp Figma.
+- Kiểm tra: smoke và e2e đều qua (50 đạt, 0 lỗi), trang Home vẫn đúng.
+- Xoá 6 ảnh cũ không còn dùng (ông đã duyệt).
+
+### Việc của ông
+- Xem trang Home và Course ở máy tính và điện thoại, báo chỗ nào chưa giống.
+- Quyết câu testimonial của Leo T. (giữ câu cũ hay đổi theo Figma).
+- Gửi thiết kế trang About, Log in và giỏ hàng để làm tiếp.
+
+---
+
 ## 2026-12-23
 
 ### Hôm nay đã làm được gì

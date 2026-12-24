@@ -39,9 +39,26 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 - Mentors dùng lại của trang khoá học nhưng bản nền sáng.
 - Link "About us" trên menu và footer giờ đã mở được trang.
 
+**Giai đoạn 3.5: trang Shaving Kits theo Figma (đã commit)**
+- Đổi ảnh 3 bộ set và ảnh dao cạo 5/8" cho giống Figma.
+- Bộ lọc Category thành các ô chip bấm được, ô đang chọn nền nâu đậm.
+- Điện thoại: 2 nút "Filters" và "Most popular" dưới tiêu đề, bấm Filters mới hiện bộ lọc; sản phẩm 2 cột; phần cam kết thành danh sách có icon bên trái.
+- Kiểm tra: smoke và e2e đều qua (50 đạt, 0 lỗi).
+- Thêm 18 sản phẩm ở trang 2 và 3 theo Figma (tổng 27), bấm từng loại trong bộ lọc là ra đúng món. Mỗi món có trang chi tiết riêng.
+- Điện thoại: bấm Filters mở khung lọc phủ kín màn hình, có nút "Show N tools" để xem kết quả.
+
+**Giai đoạn 3.5: trang Log in + Lesson Player (đã commit)**
+- Trang Log in mới (`login.html`): form email + mật khẩu, 2 nút vào bản demo. Bản demo chưa có tài khoản thật, bấm Log in chỉ hiện lời nhắn. "View as student" mở trang bài học. "View as store owner" tạm báo "sắp có" (làm cùng back-end).
+- Trang Lesson Player mới (`lesson.html`): 10 bài trong 3 chương. Bấm bài nào thì ảnh video đổi sang ảnh của bài đó (10 ảnh ông để trong Figma), tiêu đề và nội dung cũng đổi theo.
+- Nút Next lesson, Mark as complete (thanh tiến độ tăng theo), 5 tab, gập / mở từng chương. Điện thoại: danh sách bài nằm cuối trang, chỉ mở chương đang học.
+- Chiều cao so Figma: Log in khớp (899 / 783), Lesson Player lệch 1px.
+- Kiểm tra: smoke và e2e đều qua (59 đạt, 0 lỗi).
+
 ### Việc của ông
-- Xem trang About ở máy tính và điện thoại, báo chỗ nào chưa giống.
-- Gửi thiết kế trang About, Log in và giỏ hàng để làm tiếp.
+- Xem trang Shaving Kits ở máy tính và điện thoại, báo chỗ nào chưa giống.
+- Đọc lại câu mô tả của 18 món mới ở trang chi tiết (chữ tạm, Figma không có).
+- Xem trang Log in và Lesson Player. Đọc lại chữ của 9 bài (trừ bài 05, Figma chỉ có chữ bài này).
+- Gửi thiết kế giỏ hàng để làm tiếp.
 
 ---
 

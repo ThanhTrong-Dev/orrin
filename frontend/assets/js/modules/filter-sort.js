@@ -1,6 +1,6 @@
 /* ==========================================================
    TRANG SHAVING KITS — BỘ LỌC + PHÂN TRANG
-   - Cùng 1 nhóm: tick nhiều ô = lấy tất cả các ô đó (Razors hoặc Brushes).
+   - Mỗi nhóm chỉ chọn được 1 ô; bấm lại ô đang chọn thì bỏ chọn (Category về All).
    - Khác nhóm: phải đúng cả hai (Razors và dưới $50).
    - "All" luôn được tick khi không chọn loại nào.
    ========================================================== */
@@ -85,7 +85,10 @@ export function initFilterSort() {
     if (count) count.textContent = String(total);
 
     box.addEventListener("change", () => {
-      if (box === allBox) categoryBoxes.forEach((other) => { other.checked = false; });
+      // Mỗi nhóm chỉ chọn 1 ô: chọn ô mới thì bỏ ô cũ cùng nhóm
+      if (box.checked) {
+        boxes.forEach((other) => { if (other !== box && other.name === box.name) other.checked = false; });
+      }
       allBox.checked = !categoryBoxes.some((other) => other.checked);
       page = 1;
       render();

@@ -9,6 +9,7 @@ import { spawn } from "node:child_process";
 export const PAGES = [
   "index.html", "course.html", "free-lesson.html", "about.html", "shaving-kits.html",
   "kit-detail.html?item=expert-set", "kit-detail.html?item=razor-oil", "checkout.html",
+  "login.html", "lesson.html",
 ];
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

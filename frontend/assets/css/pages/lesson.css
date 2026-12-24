@@ -1,0 +1,1006 @@
+/* pages/lesson.css: Lesson Player (Figma 4127:1382, mobile 4297:2879).
+   Desktop: thanh trên + cột bài học 380px bên trái + video và nội dung bên phải.
+   Điện thoại: tiêu đề → video → nút → tab → nội dung → danh sách bài ở cuối */
+
+/* ---------- THANH TRÊN ---------- */
+.lp-top {
+  padding: 16px 32px;
+}
+
+.lp-top__left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Nút quay lại chỉ có trên điện thoại */
+.lp-top__back {
+  display: none;
+}
+
+.lp-top__divider {
+  width: 1px;
+  height: 24px;
+  background: var(--gray-400);
+}
+
+.lp-top__course {
+  font-size: 18px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.lp-top__progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Thanh tiến độ khoá học: 320 × 4, phần đã học màu tối (JS gán --pct) */
+.lp-progress {
+  position: relative;
+  width: 320px;
+  height: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.lp-progress__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pct, 40%);
+  background: var(--dark);
+  transition: width 0.4s ease;
+}
+
+.lp-top__count {
+  color: var(--gray-700);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.lp-top__right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.lp-top__link {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------- KHUNG 2 CỘT ---------- */
+.lp {
+  display: flex;
+  align-items: stretch;
+}
+
+/* ---------- CỘT BÀI HỌC ---------- */
+.lp-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 380px;
+  padding: 32px 24px 48px;
+  border-right: 1px solid var(--line);
+}
+
+.lp-side__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.lp-side__title {
+  color: var(--gray-800);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.lp-side__meta {
+  color: var(--gray-700);
+}
+
+.lp-side__meta--mob {
+  display: none;
+}
+
+.lp-side nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Một chương: đường kẻ trên, tiêu đề bấm được để gập / mở */
+.lp-module {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lp-module__head {
+  font: inherit;
+}
+
+.lp-module__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px 12px;
+  border: 0;
+  background: none;
+  color: var(--dark);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lp-module__chevron {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+/* Desktop: chương đang gập thì mũi tên quay sang phải */
+.lp-module:not(.is-open) .lp-module__chevron {
+  transform: rotate(-90deg);
+}
+
+.lp-module__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+}
+
+.lp-module:not(.is-open) .lp-module__list {
+  display: none;
+}
+
+/* Một bài: icon trạng thái + tên + thời lượng */
+.lp-lesson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: var(--gray-900);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.lp-lesson:hover {
+  background: var(--hover-tint);
+}
+
+.lp-lesson:focus-visible,
+.lp-module__btn:focus-visible,
+.lp-tab:focus-visible {
+  outline: 2px solid var(--gray-800);
+  outline-offset: -2px;
+}
+
+/* Icon: vòng tròn rỗng (chưa học), dấu tích (đã học), nút play (đang học) */
+.lp-lesson__icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background: url("../../images/icons/circle.svg") center / 100% no-repeat;
+}
+
+.lp-lesson.is-done .lp-lesson__icon {
+  /* SVG dấu tích rộng 16.99px nằm giữa ô 18px (đúng Figma) */
+  background-image: url("../../images/icons/check-circle-sm.svg");
+  background-size: 16.99px;
+}
+
+.lp-lesson[aria-current] .lp-lesson__icon {
+  background-image: url("../../images/icons/play-sm.svg");
+  background-size: 100%;
+}
+
+.lp-lesson.is-done,
+.lp-lesson[aria-current] {
+  color: var(--dark);
+}
+
+/* Bài đang học: nền vàng chanh */
+.lp-lesson[aria-current],
+.lp-lesson[aria-current]:hover {
+  background: var(--lime-pastel);
+}
+
+.lp-lesson__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.lp-lesson__time {
+  flex-shrink: 0;
+  color: var(--gray-700);
+}
+
+/* ---------- CỘT CHÍNH ---------- */
+.lp-main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex: 1;
+  min-width: 0;
+  padding: 40px 48px 64px;
+}
+
+/* Video 16:9: ảnh bài + lớp tối 25% + nút play + thanh điều khiển */
+.lp-video {
+  position: relative;
+  aspect-ratio: 964 / 542;
+  overflow: hidden;
+  background: var(--gray-900);
+}
+
+.lp-video__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lp-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-25);
+}
+
+.lp-video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lime-pastel);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s ease;
+}
+
+.lp-video__play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.lp-video__play:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.lp-video__controls {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px 20px;
+  color: var(--cream);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lp-video__timeline {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  background: var(--white-30);
+}
+
+/* Phần đã xem (JS gán --played theo thời gian) */
+.lp-video__played,
+.lp-watched__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--played, 0%);
+  background: var(--lime-pastel);
+}
+
+/* Lời nhắn khi bấm play (bản demo không có video thật) */
+.lp-video__note {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  z-index: 1;
+  max-width: calc(100% - 32px);
+  padding: 8px 14px;
+  background: var(--dark);
+  color: var(--cream);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.lp-video__note:empty {
+  display: none;
+}
+
+/* Thanh đã xem dưới video: chỉ dùng trên điện thoại */
+.lp-watched {
+  display: none;
+}
+
+/* ---------- TIÊU ĐỀ BÀI + NÚT ---------- */
+.lp-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.lp-head__title {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lp-head__meta {
+  color: var(--gray-700);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+}
+
+.lp-head__name {
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance; /* 2 dòng dài gần bằng nhau, giống Figma */
+}
+
+.lp-head__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+/* 2 nút cao 60px, chữ 16px, rộng theo chữ (đệm 28px) */
+.lp-head__next {
+  --btn-h: 60px;
+  width: auto;
+  padding: 0 28px;
+  font-size: 16px;
+}
+
+.lp-head__done {
+  order: -1; /* desktop: "Mark as complete" đứng trước */
+  width: auto;
+  height: 60px;
+  padding: 0 28px;
+  color: var(--dark);
+  font-size: 16px;
+}
+
+.lp-head__done:hover {
+  color: var(--cream);
+}
+
+/* Đã đánh dấu xong: nền tối đứng yên */
+.lp-head__done[aria-pressed="true"] {
+  border-color: var(--brown);
+  color: var(--cream);
+}
+
+.lp-head__done[aria-pressed="true"]::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hết bài: nút "Next lesson" mờ đi */
+.lp-head__next:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lp-head__next:disabled .btn-lime__label {
+  transform: none;
+}
+
+/* ---------- TAB ---------- */
+.lp-tabs {
+  display: flex;
+  gap: 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-tab {
+  flex-shrink: 0;
+  padding: 8px 0 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--gray-700);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lp-tab:hover,
+.lp-tab[aria-selected="true"] {
+  color: var(--dark);
+}
+
+.lp-tab[aria-selected="true"] {
+  border-bottom-color: var(--dark);
+}
+
+/* ---------- NỘI DUNG TAB ---------- */
+.lp-content {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.lp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.lp-panel[hidden] {
+  display: none;
+}
+
+.lp-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lp-block--takeaways {
+  gap: 14px;
+}
+
+.lp-block__title {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.lp-block__text {
+  max-width: 720px;
+  color: var(--gray-900);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.lp-link {
+  color: var(--dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Ý chính: dấu tích 20px + chữ */
+.lp-takeaways {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+.lp-takeaways__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gray-900);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.lp-takeaways__item::before {
+  content: "";
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  /* SVG rộng 18.71px nằm giữa ô 20px (đúng Figma) */
+  background: url("../../images/icons/check-circle.svg") center / 18.71px no-repeat;
+}
+
+/* Dụng cụ dùng trong bài: các thẻ viền */
+.lp-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.lp-tools__label {
+  color: var(--gray-800);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.lp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.lp-chip {
+  padding: 8px 14px;
+  border: 1px solid var(--gray-400);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Ô ghi chú (tab Notes) */
+.lp-notes {
+  width: 100%;
+  max-width: 720px;
+  padding: 12px 16px;
+  border: 1px solid var(--gray-400);
+  border-radius: 0;
+  background: none;
+  color: var(--dark);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 0.3s ease;
+}
+
+.lp-notes:hover,
+.lp-notes:focus {
+  border-color: var(--dark);
+}
+
+.lp-notes:focus-visible {
+  outline: 1px solid var(--dark);
+}
+
+/* ---------- THẺ NHẬN XÉT TỪ MENTOR ---------- */
+.lp-feedback {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 48px;
+  border: 1px solid var(--gray-400);
+}
+
+.lp-feedback__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lp-feedback__icon {
+  width: 40px;
+  height: 40px;
+}
+
+.lp-feedback__title {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.lp-feedback__text {
+  color: var(--gray-900);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.lp-feedback__upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.lp-feedback__btn {
+  --btn-h: 60px;
+  width: 216px;
+  font-size: 16px;
+}
+
+.lp-feedback__note {
+  color: var(--gray-700);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---------- MÀN HÌNH NHỎ HƠN ---------- */
+@media (max-width: 1280px) {
+  .lp-side {
+    width: 320px;
+  }
+
+  .lp-main {
+    padding: 32px 32px 64px;
+  }
+
+  .lp-progress {
+    width: 200px;
+  }
+
+  .lp-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lp-head__name {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .lp-top {
+    padding: 16px 24px;
+  }
+
+  .lp-top__progress {
+    display: none;
+  }
+
+  .lp-side {
+    width: 280px;
+    padding: 24px 12px 48px;
+  }
+
+  .lp-main {
+    padding: 24px 24px 64px;
+  }
+
+  .lp-head__name {
+    font-size: 40px;
+  }
+
+  .lp-feedback {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 32px;
+  }
+
+  .lp-feedback__upload {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Thanh trên: nút quay lại + tên khoá + ảnh đại diện, cao 60px */
+  .lp-top {
+    gap: 8px;
+    height: 60px;
+    padding: 0 20px 0 14px;
+  }
+
+  .lp-top__left {
+    flex: 1;
+    gap: 8px;
+  }
+
+  .lp-top__back {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .lp-top__back img {
+    display: block;
+  }
+
+  .lp-top__logo,
+  .lp-top__divider,
+  .lp-top__link {
+    display: none;
+  }
+
+  .lp-top__course {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  /* Đổi thứ tự: nội dung bài lên trước, danh sách bài xuống cuối */
+  .lp {
+    flex-direction: column;
+  }
+
+  .lp-side {
+    order: 2;
+    gap: 0;
+    width: 100%;
+    padding: 28px 20px 48px;
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+
+  .lp-side__head {
+    font-size: 14px;
+  }
+
+  .lp-side__meta--desk {
+    display: none;
+  }
+
+  .lp-side__meta--mob {
+    display: block;
+  }
+
+  .lp-side nav {
+    gap: 0;
+  }
+
+  .lp-module {
+    gap: 4px;
+    padding: 16px 0;
+  }
+
+  .lp-module__btn {
+    padding: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  /* Điện thoại: đang mở thì mũi tên chỉ lên, gập thì chỉ xuống */
+  .lp-module.is-open .lp-module__chevron {
+    transform: rotate(180deg);
+  }
+
+  .lp-module:not(.is-open) .lp-module__chevron {
+    transform: none;
+  }
+
+  .lp-module__list {
+    gap: 4px;
+  }
+
+  .lp-lesson {
+    gap: 10px;
+    height: 48px;
+    padding: 0 12px;
+    color: var(--gray-800);
+  }
+
+  .lp-lesson__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .lp-lesson.is-done .lp-lesson__icon {
+    background-size: 15.1px;
+  }
+
+  .lp-lesson__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lp-lesson__time {
+    font-size: 14px;
+  }
+
+  /* Cột chính: các khối con xếp lại theo thứ tự Figma mobile */
+  .lp-main {
+    gap: 0;
+    padding: 0;
+  }
+
+  .lp-head {
+    display: contents;
+  }
+
+  .lp-head__title {
+    order: 1;
+    gap: 8px;
+    padding: 32px 20px;
+  }
+
+  .lp-head__name {
+    font-size: 36px;
+    line-height: 1.1;
+    text-wrap: wrap; /* mobile Figma xuống dòng tự nhiên */
+  }
+
+  .lp-video {
+    order: 2;
+    aspect-ratio: 375 / 212;
+  }
+
+  .lp-video__play {
+    width: 60px;
+    height: 60px;
+  }
+
+  .lp-video__play img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .lp-video__controls {
+    display: none;
+  }
+
+  .lp-video__note {
+    bottom: 16px;
+  }
+
+  .lp-watched {
+    order: 3;
+    position: relative;
+    display: block;
+    height: 3px;
+    background: var(--line);
+  }
+
+  .lp-watched__bar {
+    background: var(--dark);
+  }
+
+  .lp-head__actions {
+    order: 4;
+    flex-direction: column;
+    padding: 28px 20px 32px;
+  }
+
+  .lp-head__next,
+  .lp-head__done {
+    width: 100%;
+  }
+
+  .lp-head__next {
+    --btn-h: 56px;
+  }
+
+  .lp-head__done {
+    order: 0;
+    height: 56px;
+  }
+
+  /* Tab cuộn ngang, ẩn thanh cuộn */
+  .lp-tabs {
+    order: 5;
+    gap: 24px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lp-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lp-tab {
+    padding: 10px 0 12px;
+    border-bottom-width: 1px;
+    font-size: 16px;
+  }
+
+  .lp-content {
+    order: 6;
+    gap: 28px;
+    padding: 28px 20px 40px;
+  }
+
+  .lp-panel {
+    gap: 28px;
+  }
+
+  .lp-block {
+    gap: 8px;
+  }
+
+  .lp-block--takeaways {
+    gap: 12px;
+  }
+
+  .lp-block__title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .lp-block__text {
+    font-size: 16px;
+  }
+
+  .lp-takeaways {
+    gap: 12px;
+  }
+
+  .lp-takeaways__item {
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .lp-takeaways__item::before {
+    margin-top: 2px;
+  }
+
+  .lp-tools__label {
+    font-size: 14px;
+  }
+
+  .lp-chip {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .lp-feedback {
+    align-items: stretch;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+
+  .lp-feedback__copy,
+  .lp-feedback__upload {
+    gap: 16px;
+  }
+
+  .lp-feedback__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .lp-feedback__title {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .lp-feedback__text {
+    font-size: 16px;
+  }
+
+  .lp-feedback__upload {
+    align-items: stretch;
+  }
+
+  .lp-feedback__btn {
+    --btn-h: 56px;
+    width: 100%;
+  }
+
+  .lp-feedback__note {
+    font-size: 14px;
+  }
+}

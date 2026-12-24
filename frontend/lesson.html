@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson Player – The Orrin Course</title>
+  <meta name="description" content="Demo of the Orrin course player: ten straight-razor lessons in three modules, with notes, tools and mentor feedback.">
+  <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
+  <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
+  <link rel="stylesheet" href="assets/css/base/fonts.css">
+  <link rel="stylesheet" href="assets/css/base/tokens.css">
+  <link rel="stylesheet" href="assets/css/base/reset.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/icon.css">
+  <link rel="stylesheet" href="assets/css/components/topbar.css">
+  <link rel="stylesheet" href="assets/css/pages/lesson.css">
+</head>
+<body class="page-light page-lesson">
+
+  <!-- THANH TRÊN: logo + tên khoá | tiến độ | link + ảnh đại diện.
+       Điện thoại: nút quay lại + tên khoá + ảnh đại diện -->
+  <header class="topbar lp-top">
+    <div class="lp-top__left">
+      <a href="index.html" class="lp-top__back" aria-label="Back to store">
+        <img src="assets/images/icons/chevron-left.svg" alt="" width="22" height="22">
+      </a>
+      <a href="index.html" class="topbar__logo lp-top__logo" aria-label="Orrin home">
+        <img src="assets/images/logo/logo-dark.svg" alt="" width="24" height="24">
+        <span class="topbar__wordmark">Orrin</span>
+      </a>
+      <span class="lp-top__divider" aria-hidden="true"></span>
+      <p class="lp-top__course">The Orrin Course</p>
+    </div>
+
+    <div class="lp-top__progress">
+      <span class="lp-progress" aria-hidden="true"><span class="lp-progress__bar" data-progress-bar></span></span>
+      <p class="lp-top__count"><span data-progress-done>4</span> of 10 lessons · <span data-progress-pct>40</span>%</p>
+    </div>
+
+    <div class="lp-top__right">
+      <a href="about.html" class="topbar__link lp-top__link">Community</a>
+      <a href="course.html#faq" class="topbar__link lp-top__link">Help</a>
+      <span class="topbar__avatar" aria-label="Signed in as demo student">DK</span>
+    </div>
+  </header>
+
+  <div class="lp" data-lesson-player>
+
+    <!-- CỘT TRÁI: nội dung khoá (desktop). Điện thoại: chuyển xuống cuối trang, mỗi chương gập / mở -->
+    <aside class="lp-side" aria-labelledby="lp-side-title">
+      <div class="lp-side__head">
+        <p class="lp-side__title" id="lp-side-title">[Course content]</p>
+        <p class="lp-side__meta lp-side__meta--desk">3 modules</p>
+        <p class="lp-side__meta lp-side__meta--mob"><span data-progress-done>4</span> of 10 · <span data-progress-pct>40</span>%</p>
+      </div>
+
+      <nav aria-label="Lessons">
+        <section class="lp-module is-open">
+          <h2 class="lp-module__head">
+            <button class="lp-module__btn" type="button" aria-expanded="true" aria-controls="lp-module-1">
+              <span>Module 1 · Foundations</span>
+              <img class="lp-module__chevron" src="assets/images/icons/chevron-down.svg" alt="" width="20" height="20">
+            </button>
+          </h2>
+          <ol class="lp-module__list" id="lp-module-1">
+            <li><button class="lp-lesson is-done" type="button" data-lesson="1"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">Understanding straight razors</span><span class="lp-lesson__time">18m</span></button></li>
+            <li><button class="lp-lesson is-done" type="button" data-lesson="2"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">Choosing your first razor</span><span class="lp-lesson__time">21m</span></button></li>
+            <li><button class="lp-lesson is-done" type="button" data-lesson="3"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">Honing a straight razor</span><span class="lp-lesson__time">22m</span></button></li>
+            <li><button class="lp-lesson is-done" type="button" data-lesson="4"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">Stropping a straight razor</span><span class="lp-lesson__time">18m</span></button></li>
+          </ol>
+        </section>
+        <section class="lp-module is-open">
+          <h2 class="lp-module__head">
+            <button class="lp-module__btn" type="button" aria-expanded="true" aria-controls="lp-module-2">
+              <span>Module 2 · The Shave</span>
+              <img class="lp-module__chevron" src="assets/images/icons/chevron-down.svg" alt="" width="20" height="20">
+            </button>
+          </h2>
+          <ol class="lp-module__list" id="lp-module-2">
+            <li><button class="lp-lesson" type="button" data-lesson="5" aria-current="step"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">Prep: soap, lather &amp; hot towel</span><span class="lp-lesson__time">24m</span></button></li>
+            <li><button class="lp-lesson" type="button" data-lesson="6"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">The shave: angles &amp; stretches</span><span class="lp-lesson__time">31m</span></button></li>
+            <li><button class="lp-lesson" type="button" data-lesson="7"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">Against the grain &amp; touch-ups</span><span class="lp-lesson__time">27m</span></button></li>
+          </ol>
+        </section>
+        <section class="lp-module is-open">
+          <h2 class="lp-module__head">
+            <button class="lp-module__btn" type="button" aria-expanded="true" aria-controls="lp-module-3">
+              <span>Module 3 · Care &amp; Ritual</span>
+              <img class="lp-module__chevron" src="assets/images/icons/chevron-down.svg" alt="" width="20" height="20">
+            </button>
+          </h2>
+          <ol class="lp-module__list" id="lp-module-3">
+            <li><button class="lp-lesson" type="button" data-lesson="8"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">Skincare after shaving</span><span class="lp-lesson__time">20m</span></button></li>
+            <li><button class="lp-lesson" type="button" data-lesson="9"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">Equipment care &amp; storage</span><span class="lp-lesson__time">25m</span></button></li>
+            <li><button class="lp-lesson" type="button" data-lesson="10"><span class="lp-lesson__icon" aria-hidden="true"></span><span class="lp-lesson__name">Building your daily ritual</span><span class="lp-lesson__time">24m</span></button></li>
+          </ol>
+        </section>
+      </nav>
+    </aside>
+
+    <!-- CỘT PHẢI: video + tiêu đề bài + tab nội dung -->
+    <main class="lp-main">
+
+      <!-- Video: ảnh đại diện của từng bài (đổi theo bài đang chọn). Bản demo không có video thật -->
+      <div class="lp-video">
+        <img class="lp-video__img" src="assets/images/lessons/lesson-05.jpg" alt="" data-lesson-img>
+        <button class="lp-video__play" type="button" aria-label="Play lesson" data-lesson-play>
+          <img src="assets/images/icons/play.svg" alt="" width="24" height="24">
+        </button>
+        <div class="lp-video__controls" aria-hidden="true">
+          <img src="assets/images/icons/play-cream.svg" alt="" width="16" height="16">
+          <span class="lp-video__time" data-lesson-time>06:12 / 24:00</span>
+          <span class="lp-video__timeline"><span class="lp-video__played" data-lesson-played></span></span>
+          <span>CC</span>
+          <span>1×</span>
+        </div>
+        <p class="lp-video__note" role="status" aria-live="polite" data-lesson-note></p>
+      </div>
+
+      <!-- Thanh đã xem dưới video: chỉ hiện trên điện thoại -->
+      <span class="lp-watched" aria-hidden="true"><span class="lp-watched__bar" data-lesson-played></span></span>
+
+      <!-- Tiêu đề bài + 2 nút. Điện thoại: tiêu đề lên trên video, nút xuống dưới video -->
+      <div class="lp-head">
+        <div class="lp-head__title">
+          <p class="lp-head__meta" data-lesson-meta>Lesson 05 of 10  ·  24 min</p>
+          <h1 class="lp-head__name" data-lesson-heading>Prep: Soap, Lather &amp; Hot Towel</h1>
+        </div>
+        <div class="lp-head__actions">
+          <button class="btn-lime lp-head__next" type="button" data-lesson-next><span class="btn-lime__label">Next lesson →</span></button>
+          <button class="btn-line lp-head__done" type="button" aria-pressed="false" data-lesson-complete>Mark as complete</button>
+        </div>
+      </div>
+
+      <!-- Tab: Overview / Notes / Tools used / Mentor feedback / Discussion -->
+      <div class="lp-tabs" role="tablist" aria-label="Lesson sections">
+        <button class="lp-tab" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+        <button class="lp-tab" type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1">Notes</button>
+        <button class="lp-tab" type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1">Tools used</button>
+        <button class="lp-tab" type="button" role="tab" id="tab-feedback" aria-controls="panel-feedback" aria-selected="false" tabindex="-1">Mentor feedback</button>
+        <button class="lp-tab" type="button" role="tab" id="tab-discussion" aria-controls="panel-discussion" aria-selected="false" tabindex="-1">Discussion (12)</button>
+      </div>
+
+      <div class="lp-content">
+
+        <div class="lp-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+          <div class="lp-block">
+            <h2 class="lp-block__title">In this lesson</h2>
+            <p class="lp-block__text" data-lesson-text>How to prepare your skin and beard before every shave: the hot towel, building a protective lather and the order of each step.</p>
+          </div>
+          <div class="lp-block lp-block--takeaways">
+            <h2 class="lp-block__title">Key takeaways</h2>
+            <ul class="lp-takeaways" data-lesson-takeaways>
+              <li class="lp-takeaways__item">Warm, damp skin makes every pass smoother</li>
+              <li class="lp-takeaways__item">Build lather in the bowl, not on your face</li>
+              <li class="lp-takeaways__item">Two minutes of prep saves most irritation</li>
+            </ul>
+          </div>
+          <div class="lp-tools">
+            <h2 class="lp-tools__label">Tools used</h2>
+            <ul class="lp-chips" data-lesson-tools>
+              <li class="lp-chip">Badger brush</li>
+              <li class="lp-chip">Shaving soap</li>
+              <li class="lp-chip">Hot towel</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lp-panel" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" hidden>
+          <div class="lp-block">
+            <h2 class="lp-block__title">Your notes</h2>
+            <label class="lp-block__text" for="lp-notes">Jot down what to try on your next shave. In this demo, notes stay on this page only.</label>
+            <textarea class="lp-notes" id="lp-notes" rows="5" placeholder="e.g. Hold the towel a little longer on the chin"></textarea>
+          </div>
+        </div>
+
+        <div class="lp-panel" role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+          <div class="lp-block">
+            <h2 class="lp-block__title">Tools for this lesson</h2>
+            <ul class="lp-chips" data-lesson-tools>
+              <li class="lp-chip">Badger brush</li>
+              <li class="lp-chip">Shaving soap</li>
+              <li class="lp-chip">Hot towel</li>
+            </ul>
+            <p class="lp-block__text">Everything you need comes in our sets. <a class="lp-link" href="shaving-kits.html">See shaving kits</a></p>
+          </div>
+        </div>
+
+        <div class="lp-panel" role="tabpanel" id="panel-feedback" aria-labelledby="tab-feedback" hidden>
+          <div class="lp-block">
+            <h2 class="lp-block__title">No feedback yet</h2>
+            <p class="lp-block__text">Upload a video of your next shave below and a mentor will reply here within 48 hours.</p>
+          </div>
+        </div>
+
+        <div class="lp-panel" role="tabpanel" id="panel-discussion" aria-labelledby="tab-discussion" hidden>
+          <div class="lp-block">
+            <h2 class="lp-block__title">Discussion</h2>
+            <p class="lp-block__text">12 students talked about this lesson. The discussion board is part of the full course and is not included in this demo.</p>
+          </div>
+        </div>
+
+        <!-- Thẻ gửi video nhờ mentor nhận xét (luôn hiện dưới các tab) -->
+        <div class="lp-feedback">
+          <div class="lp-feedback__copy">
+            <span class="icon lp-feedback__icon" aria-hidden="true">
+              <span class="icon__part" style="inset: 35.42% 14.58% 14.58% 39.58%"><span class="icon__fill" style="inset: -3.75% -4.09% -9.05% -4.09%"><img src="assets/images/icons/chat-rear.svg" alt=""></span></span>
+              <span class="icon__part" style="inset: 14.58% 35.42% 31.25% 14.58%"><span class="icon__fill" style="inset: -3.46% -3.75% -8.36% -3.75%"><img src="assets/images/icons/chat-front.svg" alt=""></span></span>
+            </span>
+            <h2 class="lp-feedback__title">Get Feedback On Your Shave</h2>
+            <p class="lp-feedback__text">Record your next shave and a mentor will send you personal notes within 48 hours.</p>
+          </div>
+          <div class="lp-feedback__upload">
+            <button class="btn-lime lp-feedback__btn" type="button" data-lesson-upload><span class="btn-lime__label">Upload your video</span></button>
+            <p class="lp-feedback__note" data-lesson-upload-note>MP4 or MOV · up to 500 MB</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -117,6 +117,24 @@ await scenario("Checkout điện thoại: chia 2 bước", { url: "checkout.html
   ["Edit → về bước 1", `${click(".checkout__edit button")} return !${$(".checkout__form")}.classList.contains("is-step-2")`],
 ]);
 
+await scenario("Log in: báo lỗi, lời nhắn demo", { url: "login.html" }, [
+  ["gửi form trống → viền lỗi ô email", `${$("#login-form")}.requestSubmit(); return ${$("#login-email")}.getAttribute("aria-invalid") === "true" && document.activeElement === ${$("#login-email")}`],
+  ["điền đủ → lời nhắn bản demo", `const f = ${$("#login-form")}; f.elements.email.value = "an@mail.com"; f.elements.password.value = "x"; f.requestSubmit(); return f.querySelector(".login__message").textContent.includes("View as student") && !f.querySelector(".is-error")`],
+  ["View as student → lesson.html", `return ${$(".login__demo-btn")}.getAttribute("href") === "lesson.html"`],
+]);
+
+await scenario("Lesson Player: đổi bài, xong bài, tab", { url: "lesson.html" }, [
+  ["mở bài 05 như Figma", `return ${$("[aria-current]")}.dataset.lesson === "5" && ${$("[data-progress-pct]")}.textContent === "40"`],
+  ["bấm bài 08 → đổi ảnh + tiêu đề", `${click('[data-lesson="8"]')} return ${$("[data-lesson-img]")}.getAttribute("src").endsWith("lesson-08.jpg") && ${$("[data-lesson-heading]")}.textContent === "Skincare After Shaving" && location.search === "?lesson=8"`],
+  ["Mark as complete → 5 of 10", `${click("[data-lesson-complete]")} return ${$("[data-progress-done]")}.textContent === "5" && ${$('[data-lesson="8"]')}.classList.contains("is-done")`],
+  ["Next tới bài 10 thì nút tắt", `${click("[data-lesson-next]")} ${click("[data-lesson-next]")} return ${$("[aria-current]")}.dataset.lesson === "10" && ${$("[data-lesson-next]")}.disabled`],
+  ["tab Notes", `${click("#tab-notes")} return !${$("#panel-notes")}.hidden && ${$("#panel-overview")}.hidden`],
+]);
+
+await scenario("Lesson Player điện thoại: chỉ mở chương đang học", { url: "lesson.html?lesson=2", width: 375, height: 800 }, [
+  ["chương 1 mở, chương 2–3 gập", `return [...document.querySelectorAll(".lp-module")].map((m) => m.classList.contains("is-open")).join() === "true,false,false"`],
+]);
+
 browser.close();
 server.close();
 console.log(`\n${passed} đạt, ${failed} lỗi`);

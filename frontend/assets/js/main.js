@@ -22,6 +22,8 @@ import { initCart } from "./modules/cart.js";
 import { initFilterSort } from "./modules/filter-sort.js";
 import { initCheckout } from "./modules/checkout.js";
 import { initGallery } from "./modules/gallery.js";
+import { initLoginForm } from "./modules/login-form.js";
+import { initLessonPlayer } from "./modules/lesson-player.js";
 
 initReveal();
 initTouchFlag();
@@ -40,3 +42,5 @@ initCart(pageProduct);
 initFilterSort();
 initCheckout();
 initGallery();
+initLoginForm();
+await initLessonPlayer();

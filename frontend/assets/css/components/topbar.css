@@ -1,0 +1,62 @@
+/* components/topbar.css: Thanh trên cùng gọn của trang Log in và Lesson Player
+   (thay cho menu chính): logo bên trái, link / tiến độ bên phải */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  color: var(--dark);
+}
+
+/* Logo: icon + chữ ORRIN nghiêng (giống menu chính) */
+.topbar__logo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar__wordmark {
+  padding-top: 4px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Link chữ trên thanh: gạch chân hiện dần khi rê chuột */
+.topbar__link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+.topbar__link:hover {
+  background-size: 100% 1px;
+}
+
+/* Ảnh đại diện tròn với chữ viết tắt */
+.topbar__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gray-100);
+  color: var(--gray-800);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .topbar__avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+}

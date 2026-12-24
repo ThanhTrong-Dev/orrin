@@ -54,11 +54,26 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 - Chiều cao so Figma: Log in khớp (899 / 783), Lesson Player lệch 1px.
 - Kiểm tra: smoke và e2e đều qua (59 đạt, 0 lỗi).
 
+**Bộ lọc Shaving Kits chỉ chọn 1 ô mỗi nhóm (đã commit)**
+
+**Giai đoạn 3.5: 4 trang Admin (chưa commit)**
+- Overview: 4 ô số liệu, biểu đồ doanh thu 6 tháng (rê chuột xem số từng tháng), 4 món bán chạy, 4 đơn mới nhất. Số khớp Figma ($4,812, 23 đơn, $209).
+- Products: đủ 30 sản phẩm của cửa hàng, lọc theo loại, tìm theo tên, nhãn In stock / Low stock.
+- Thêm / sửa sản phẩm: điền sẵn khi sửa, bấm Save thì kiểm tra đủ luật (giá, kho, trùng tên, ảnh...) rồi báo "Preview mode" vì bản demo không lưu thật.
+- Orders: 23 đơn mẫu, lọc theo trạng thái, bấm đơn nào thì chi tiết hiện bên phải.
+- Trang Log in: nút "View as store owner" giờ mở trang admin.
+- Customers và Free lesson emails: bấm thì báo "Coming soon". Điện thoại: co giãn cơ bản (Figma không vẽ).
+- Kiểm tra: smoke và e2e đều qua (84 đạt, 0 lỗi).
+
+**Rà lại toàn bộ trước khi nối database**
+- Chạy 20 địa chỉ trang ở 6 bề rộng (1440 → 320): không lỗi JS, không link chết, không file 404, không trùng id, ảnh nào cũng có alt.
+- Sửa 2 lỗi: tab trình duyệt của trang thêm sản phẩm ghi "Edit product" (giờ là "New product"); thanh tab Lesson Player tràn ngang ở bề rộng tablet 768px (giờ cuộn ngang được).
+
 ### Việc của ông
-- Xem trang Shaving Kits ở máy tính và điện thoại, báo chỗ nào chưa giống.
-- Đọc lại câu mô tả của 18 món mới ở trang chi tiết (chữ tạm, Figma không có).
-- Xem trang Log in và Lesson Player. Đọc lại chữ của 9 bài (trừ bài 05, Figma chỉ có chữ bài này).
-- Gửi thiết kế giỏ hàng để làm tiếp.
+- Xem 4 trang admin (vào Log in → "View as store owner").
+- Xem số lượng kho của 18 món mới (mình tự đặt) và tên / địa chỉ khách trong đơn mẫu.
+- Đọc lại chữ của 9 bài học (trừ bài 05) và 18 món mới.
+- Khi sẵn sàng thì bắt đầu phần back-end (nối database).
 
 ---
 

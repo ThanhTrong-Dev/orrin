@@ -4,6 +4,7 @@ node_modules/
 # Biến môi trường, mật khẩu
 .env
 .env.*
+!.env.example
 
 # File rác của hệ điều hành
 .DS_Store

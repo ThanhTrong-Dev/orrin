@@ -1,33 +1,40 @@
 /* ==========================================================
    ADMIN PRODUCTS (admin-products.html)
-   - Bảng tất cả sản phẩm (đọc qua getProducts, giống trang cửa hàng)
+   - Bảng sản phẩm đang bán (đọc /api/admin/products, bỏ món đã ẩn)
    - Chip lọc theo loại (chỉ chọn 1), ô tìm theo tên / ghi chú
-   - Edit → admin-product.html?item=<slug>. Delete: bản xem thử, không xoá thật
+   - Edit → admin-product.html?item=<slug>
+   - Delete: chủ shop thật hỏi xác nhận rồi ẩn món đó; xem thử: server kiểm tra rồi báo không xoá
    ========================================================== */
-import { getProducts } from "../services/api.js";
+import { getAdminProducts, deleteProduct } from "../services/api.js";
 import { el } from "../utils/dom.js";
-import { CATEGORIES, PREVIEW_NOTE, stockState, tag, toast, usd } from "../utils/admin.js";
+import { CATEGORIES, PREVIEW_NOTE, isOwner, stockState, tag, takeFlash, toast, usd } from "../utils/admin.js";
 
 export async function initAdminProducts() {
   const body = document.querySelector("[data-products-rows]");
   if (!body) return;
 
-  const products = Object.entries(await getProducts());
+  let products = Object.entries(await getAdminProducts()).filter(([, p]) => !p.hidden);
   const chips = document.querySelector("[data-products-chips]");
   const search = document.querySelector("[data-products-search]");
   const empty = document.querySelector("[data-products-empty]");
   let category = "all";
 
-  const low = products.filter(([, p]) => stockState(p).key === "low").length;
-  document.querySelector("[data-products-sub]").textContent =
-    `${products.length} products` + (low ? `, ${low} running low` : "");
+  // Dòng tóm tắt + số món trên từng chip (vẽ lại sau khi xoá)
+  function renderCounts() {
+    const low = products.filter(([, p]) => stockState(p).key === "low").length;
+    document.querySelector("[data-products-sub]").textContent =
+      `${products.length} products` + (low ? `, ${low} running low` : "");
+    const count = (key) => products.filter(([, p]) => key === "all" || p.category === key).length;
+    chipBtns.forEach((btn) => {
+      btn.textContent = `${btn.dataset.label} (${count(btn.dataset.category)})`;
+    });
+  }
 
   // Chip: All + từng loại, kèm số món
-  const count = (key) => products.filter(([, p]) => key === "all" || p.category === key).length;
   const chipBtns = [["all", "All"], ...Object.entries(CATEGORIES)].map(([key, label]) =>
-    el("button", { class: "admin-chip", type: "button", "aria-pressed": String(key === category), "data-category": key },
-      `${label} (${count(key)})`));
+    el("button", { class: "admin-chip", type: "button", "aria-pressed": String(key === category), "data-category": key, "data-label": label }));
   chips.replaceChildren(...chipBtns);
+  renderCounts();
 
   chipBtns.forEach((btn) => btn.addEventListener("click", () => {
     category = btn.dataset.category;
@@ -50,7 +57,7 @@ export async function initAdminProducts() {
     const state = stockState(p);
     const edit = `admin-product.html?item=${slug}`;
     const del = el("button", { class: "admin-link", type: "button", "aria-label": `Delete ${p.name}` }, "Delete");
-    del.addEventListener("click", () => toast(`${PREVIEW_NOTE} “${p.name}” was not deleted.`));
+    del.addEventListener("click", () => remove(slug, p, del));
     return el("tr", {},
       el("td", {}, el("div", { class: "admin-product-cell" },
         el("img", { class: "admin-thumb", src: p.img, alt: "", width: 52, height: 52, loading: "lazy" }),
@@ -66,5 +73,24 @@ export async function initAdminProducts() {
         del)));
   }
 
+  // Xoá = ẩn khỏi cửa hàng (đơn cũ vẫn giữ). Xem thử vẫn gọi server để chạy đủ luật
+  async function remove(slug, p, btn) {
+    if (isOwner() && !confirm(`Delete “${p.name}”? It will be hidden from the shop.`)) return;
+    btn.disabled = true;
+    try {
+      await deleteProduct(slug);
+      products = products.filter(([key]) => key !== slug);
+      renderCounts();
+      render();
+      toast(`“${p.name}” was deleted.`);
+    } catch (err) {
+      toast(err.code === "PREVIEW_READ_ONLY" ? `${PREVIEW_NOTE} “${p.name}” was not deleted.` : err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   render();
+  const flash = takeFlash();
+  if (flash) toast(flash);
 }

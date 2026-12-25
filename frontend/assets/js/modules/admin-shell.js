@@ -23,6 +23,17 @@ export async function initAdminShell() {
     return false;
   }
 
+  // Module admin khác đọc chế độ ở đây (vd xoá: chủ shop thật mới hỏi xác nhận)
+  document.documentElement.dataset.adminMode = session.mode;
+
+  // Góc trên phải: tên tài khoản thật (xem thử giữ "Store owner" / "SO")
+  const userBox = document.querySelector(".admin-top__user");
+  if (session.mode === "owner" && session.user?.name && userBox) {
+    const initials = session.user.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+    userBox.querySelector("span:not(.topbar__avatar)").textContent = session.user.name;
+    userBox.querySelector(".topbar__avatar").textContent = initials;
+  }
+
   if (session.mode === "preview-owner") {
     document.querySelector(".admin-main")?.prepend(
       el("p", { class: "admin-preview", role: "status" },

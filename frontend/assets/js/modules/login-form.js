@@ -2,16 +2,17 @@
    TRANG LOG IN (login.html)
    - Form: đăng nhập chủ shop thật (server kiểm tra mật khẩu). Đúng thì vào trang admin
      (hoặc trang admin đang mở dở, ?next=...). Sai 5 lần trong 5 phút thì server khoá tạm 5 phút.
+   - Chủ shop đã đăng nhập rồi (phiên còn nhớ) thì vào thẳng trang admin, không hỏi lại mật khẩu.
    - 2 nút xem thử: server tạo phiên xem thử rồi mới chuyển trang
      ("View as store owner" → admin chỉ đọc, "View as student" → khoá học).
    ========================================================== */
-import { logIn, startPreview } from "../services/api.js";
+import { getSession, logIn, maybeSignedIn, startPreview } from "../services/api.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Chỉ cho quay về trang admin của chính web (chặn ?next= trỏ ra trang lạ)
 const SAFE_NEXT = /^admin(-[a-z]+)?\.html(\?[\w=&%.-]*)?$/;
 
-export function initLoginForm() {
+export async function initLoginForm() {
   const form = document.getElementById("login-form");
   if (!form) return;
 
@@ -27,6 +28,15 @@ export function initLoginForm() {
 
   const next = new URLSearchParams(location.search).get("next");
   const target = next && SAFE_NEXT.test(next) ? next : "admin.html";
+
+  // Đã đăng nhập chủ shop: khỏi nhập lại (server tắt thì cứ hiện form như thường)
+  if (maybeSignedIn()) {
+    const session = await getSession().catch(() => null);
+    if (session?.mode === "owner") {
+      location.replace(target);
+      return;
+    }
+  }
 
   // Gõ lại thì bỏ viền lỗi
   [email, password].forEach((input) =>

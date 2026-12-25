@@ -23,7 +23,10 @@
   <link rel="stylesheet" href="assets/css/components/stepper.css">
   <link rel="stylesheet" href="assets/css/components/cart-drawer.css">
   <link rel="stylesheet" href="assets/css/components/totals.css">
+  <link rel="stylesheet" href="assets/css/components/page-loading.css">
   <link rel="stylesheet" href="assets/css/pages/shop.css">
+  <!-- Giấu nội dung tới khi thẻ sản phẩm khớp database (modules/catalog-sync.js) -->
+  <script src="assets/js/page-loading.js" data-always></script>
 </head>
 <body class="page-light page-kits">
 
@@ -150,7 +153,7 @@
     </section>
 
     <!-- INDIVIDUAL TOOLS: bộ lọc bên trái + lưới sản phẩm bên phải.
-       Thêm sản phẩm: chép 1 thẻ <li class="product"> rồi đổi data-category / data-price / data-stock ("in" hoặc "out").
+       Thẻ viết sẵn giữ ảnh theo Figma; tên, giá, kho, món mới / đã xoá lấy từ database (modules/catalog-sync.js).
        Số lượng trong bộ lọc và số trang tự tính (modules/filter-sort.js) -->
     <section class="tools" id="tools" aria-labelledby="tools-title">
       <div class="store-head store-head--tall">

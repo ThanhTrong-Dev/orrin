@@ -7,7 +7,7 @@
    - Latest orders: 4 đơn mới nhất
    Doanh thu = tiền hàng (không tính phí ship), bỏ đơn đã huỷ.
    ========================================================== */
-import { getOrders, getProducts, getSalesHistory } from "../services/api.js";
+import { getOrders, getAdminProducts, getSalesHistory } from "../services/api.js";
 import { el, svgEl } from "../utils/dom.js";
 import { ORDER_STATUS, orderNames, orderTotals, shortDate, tag, usd } from "../utils/admin.js";
 
@@ -15,7 +15,7 @@ export async function initAdminOverview() {
   const page = document.querySelector("[data-overview-stats]");
   if (!page) return;
 
-  const [orders, products, history] = await Promise.all([getOrders(), getProducts(), getSalesHistory()]);
+  const [orders, products, history] = await Promise.all([getOrders(), getAdminProducts(), getSalesHistory()]);
   const live = orders.filter((order) => order.status !== "cancelled");
 
   // Cộng tiền hàng theo bộ kit / món lẻ + đếm từng món

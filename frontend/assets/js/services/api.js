@@ -2,8 +2,9 @@
    CỔNG DỮ LIỆU: mọi module lấy dữ liệu qua đây, không tự gọi fetch.
    - Sản phẩm, khoá học: lấy từ server (/api/...), rồi đổi về đúng dạng các module
      đang dùng (giá theo đô, ảnh img / alt...), nên module không phải sửa.
-   - Đơn hàng, số liệu admin: vẫn đọc data/orders.js. API admin cần đăng nhập,
-     làm ở Giai đoạn 9 và 11.
+   - Admin sản phẩm: đọc (gồm cả món đã ẩn), thêm, sửa, xoá qua /api/admin (cần phiên admin).
+     Phiên xem thử: server kiểm tra đủ luật rồi trả lỗi PREVIEW_READ_ONLY, không lưu.
+   - Đơn hàng, số liệu admin: vẫn đọc data/orders.js (Giai đoạn 11, phần đơn hàng).
    - Tài khoản: đăng nhập chủ shop, phiên xem thử, đăng xuất (cookie httpOnly do server giữ).
    Mở bằng Live Server (cổng 5500) thì gọi server cổng 3000 cùng tên máy (127.0.0.1 → 127.0.0.1:3000),
    để trình duyệt coi là cùng site và gửi kèm cookie đăng nhập.
@@ -47,6 +48,9 @@ async function request(path, { method = "GET", body } = {}) {
   return data;
 }
 
+// Ảnh chủ shop tải lên nằm trên server ("api/images/5"); ảnh gốc là file của front-end
+const imageSrc = (url) => (url.startsWith("api/") ? API + url.slice(3) : url);
+
 // Bỏ trường rỗng (null) để module vẫn kiểm tra kiểu "if (product.pill)" như trước
 const compact = (obj) => Object.fromEntries(Object.entries(obj).filter(([, v]) => v != null));
 const pad = (n) => String(n).padStart(2, "0");
@@ -60,7 +64,7 @@ function toProduct(p) {
     category: p.category,
     stock: p.stock,
     pill: p.pill,
-    img: p.image.url,
+    img: imageSrc(p.image.url),
     alt: p.image.alt,
     text: p.description,
     ...p.details, // more, colors, included, materials, box, reviews
@@ -113,28 +117,65 @@ export async function getSalesHistory() {
   return HISTORY;
 }
 
+/* --- Admin sản phẩm ---
+   body: { name, note, category, description, price, stock, availability, bestSeller, image? }
+   image = { type: "image/png", data: base64 }; không gửi image khi sửa = giữ ảnh cũ */
+
+// Mọi sản phẩm kể cả đã ẩn (đơn cũ vẫn cần tên / giá), dạng { slug: sản phẩm }; món ẩn có hidden: true.
+// Không nhớ đệm: trang admin luôn thấy dữ liệu mới nhất
+export async function getAdminProducts() {
+  const { items } = await request("/admin/products");
+  return Object.fromEntries(items.map((p) => [p.slug, { ...toProduct(p), ...(p.hidden && { hidden: true }) }]));
+}
+
+export function createProduct(body) {
+  return request("/admin/products", { method: "POST", body });
+}
+
+export function updateProduct(slug, body) {
+  return request(`/admin/products/${encodeURIComponent(slug)}`, { method: "PATCH", body });
+}
+
+export function deleteProduct(slug) {
+  return request(`/admin/products/${encodeURIComponent(slug)}`, { method: "DELETE" });
+}
+
 /* --- Tài khoản ---
-   Phiên trả về: { mode: "owner" | "preview-owner" | "preview-student", canSave, user } */
+   Phiên trả về: { mode: "owner" | "preview-owner" | "preview-student", canSave, user }
+   Cookie phiên là httpOnly (JS không đọc được), nên giữ thêm 1 dấu "đã đăng nhập" trong localStorage:
+   trang thường chỉ hỏi server khi có dấu này, khách lạ không tốn thêm request nào. */
+const SIGNED_IN_KEY = "orrin-signed-in";
+const markSignedIn = (on) => (on ? localStorage.setItem(SIGNED_IN_KEY, "1") : localStorage.removeItem(SIGNED_IN_KEY));
+export const maybeSignedIn = () => localStorage.getItem(SIGNED_IN_KEY) === "1";
 
 // Phiên hiện tại; chưa đăng nhập thì trả null (không coi là lỗi)
 export async function getSession() {
   try {
-    return await request("/auth/me");
+    const session = await request("/auth/me");
+    markSignedIn(session.mode === "owner");
+    return session;
   } catch (err) {
-    if (err.status === 401) return null;
+    if (err.status === 401) {
+      markSignedIn(false);
+      return null;
+    }
     throw err;
   }
 }
 
-export function logIn(email, password) {
-  return request("/auth/login", { method: "POST", body: { email, password } });
+export async function logIn(email, password) {
+  const session = await request("/auth/login", { method: "POST", body: { email, password } });
+  markSignedIn(true);
+  return session;
 }
 
 // role: "owner" | "student" (nút xem thử ở trang Log in)
 export function startPreview(role) {
+  markSignedIn(false); // xem thử thay cho phiên cũ (server tạo phiên mới)
   return request("/auth/preview", { method: "POST", body: { role } });
 }
 
 export function logOut() {
+  markSignedIn(false);
   return request("/auth/logout", { method: "POST" });
 }

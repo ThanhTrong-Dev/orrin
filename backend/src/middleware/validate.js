@@ -8,7 +8,8 @@ export function validate(part, schema) {
     if (!result.success) {
       const fields = {};
       for (const issue of result.error.issues) {
-        const key = issue.path.join(".") || part;
+        // Lỗi trong object con (vd image.data) báo theo ô ngoài cùng (image) cho khớp ô trong form
+        const key = issue.path.length ? String(issue.path[0]) : part;
         // Không gửi body (hoặc gửi sai kiểu) thì báo dễ hiểu thay cho câu mặc định của zod
         const message = issue.path.length || req[part] !== undefined ? issue.message : "Request body is missing.";
         fields[key] ??= message;

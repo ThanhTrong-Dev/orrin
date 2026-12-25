@@ -6,6 +6,20 @@ import { el } from "./dom.js";
 
 // Bản xem thử ("View as store owner"): lưu / xoá đều không được ghi lại
 export const PREVIEW_NOTE = "Preview mode: changes are not saved.";
+// Lưu khi xem thử: server đã kiểm tra đủ luật, chỉ không ghi
+export const PREVIEW_CHECKED = "Preview mode: everything checks out, but changes are not saved.";
+
+// Đang là chủ shop thật (admin-shell gắn chế độ phiên lên <html>)
+export const isOwner = () => document.documentElement.dataset.adminMode === "owner";
+
+// Thông báo cho trang kế tiếp (vd thêm xong chuyển sang trang sửa rồi mới báo)
+const FLASH_KEY = "orrin-admin-flash";
+export const setFlash = (message) => sessionStorage.setItem(FLASH_KEY, message);
+export function takeFlash() {
+  const message = sessionStorage.getItem(FLASH_KEY);
+  sessionStorage.removeItem(FLASH_KEY);
+  return message;
+}
 
 export const CATEGORIES = {
   sets: "Sets", razors: "Razors", brushes: "Brushes", strops: "Strops", stones: "Stones", care: "Soaps & care",
@@ -17,8 +31,9 @@ const FREE_SHIPPING = 150; // giống giỏ hàng: từ $150 miễn phí, dướ
 const SHIPPING_FEE = 9;
 const LOW_STOCK = 5;       // còn ≤ 5 = "Low stock"
 
-// 4812 → "$4,812"
-export const usd = (n) => "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+// 4812 → "$4,812", 36.5 → "$36.50"
+export const usd = (n) => "$" + n.toLocaleString("en-US",
+  Number.isInteger(n) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // "2026-12-17T09:42" → "Dec 17" / "December 17, 2026, 9:42 AM"
 export const shortDate = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });

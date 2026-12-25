@@ -2,7 +2,7 @@
 import bcrypt from "bcryptjs";
 import { findUserByEmail, findUserById } from "../repositories/users.repository.js";
 import { HttpError } from "../utils/http-error.js";
-import { SESSION_COOKIE, COOKIE_OPTIONS } from "../config/session.js";
+import { SESSION_COOKIE, COOKIE_OPTIONS, OWNER_MAX_AGE } from "../config/session.js";
 
 // Email không tồn tại vẫn so mật khẩu với một mã băm giả, để thời gian trả lời như nhau
 // (người lạ không đo được email nào có tài khoản)
@@ -15,6 +15,7 @@ const promisify = (sess, method) => new Promise((resolve, reject) => sess[method
 // Đổi mã phiên mỗi lần đăng nhập / vào xem thử (chống "cố định phiên": kẻ gian không dùng lại được mã cũ)
 async function startSession(req, data) {
   await promisify(req.session, "regenerate");
+  if (data.mode === "owner") req.session.cookie.maxAge = OWNER_MAX_AGE; // ghi nhớ đăng nhập
   Object.assign(req.session, data);
   await promisify(req.session, "save");
 }

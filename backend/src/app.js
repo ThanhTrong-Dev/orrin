@@ -2,10 +2,11 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
-import helmet from "helmet";
+import { securityHeaders } from "./config/security.js";
 import { healthRouter } from "./routes/health.routes.js";
 import { catalogRouter } from "./routes/catalog.routes.js";
 import { authRouter } from "./routes/auth.routes.js";
+import { adminRouter, imagesRouter } from "./routes/admin.routes.js";
 import { sessionMiddleware } from "./config/session.js";
 import { jsonOnly } from "./middleware/json-only.js";
 import { devCors } from "./middleware/dev-cors.js";
@@ -19,9 +20,8 @@ export function createApp() {
   // Render đứng sau 1 lớp proxy: tin địa chỉ IP / https nó báo (cần cho cookie secure và giới hạn theo IP)
   if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
 
-  // Header bảo mật. Web chỉ tải file của chính nó, nên CSP mặc định của helmet là đủ;
-  // riêng nút "Email customer" cần mailto:, không bị CSP chặn.
-  app.use(helmet());
+  // Header bảo mật (CSP...): config/security.js
+  app.use(securityHeaders());
 
   // API (dữ liệu thay đổi theo database nên trình duyệt không được giữ bản cũ).
   // Đặt trước express.json để cả lỗi JSON hỏng cũng có header này.
@@ -29,11 +29,16 @@ export function createApp() {
     res.set("Cache-Control", "no-store");
     next();
   });
-  app.use("/api", jsonOnly, express.json({ limit: "100kb" }));
+  app.use("/api", jsonOnly);
+  // Admin gửi kèm ảnh (base64, tối đa 2 MB file) nên cho body lớn hơn; chỗ khác giữ 100KB
+  app.use("/api/admin", express.json({ limit: "3mb" }));
+  app.use("/api", express.json({ limit: "100kb" }));
   app.use("/api/health", healthRouter);
+  app.use("/api/images", imagesRouter);
   app.use("/api", catalogRouter);
-  // Phiên đăng nhập chỉ cần cho phần tài khoản (và admin sau này), không cho file tĩnh
+  // Phiên đăng nhập chỉ cần cho tài khoản và admin, không cho file tĩnh
   app.use("/api/auth", sessionMiddleware, authRouter);
+  app.use("/api/admin", sessionMiddleware, adminRouter);
   app.use("/api", apiNotFound);
 
   // Trang web tĩnh (giống Live Server). Trang không có thì trả 404 dạng chữ.

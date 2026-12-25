@@ -22,6 +22,8 @@ import { initFreeLessonForm } from "./modules/free-lesson-form.js";
 import { initProductDetail } from "./modules/product-detail.js";
 import { initCart } from "./modules/cart.js";
 import { initFilterSort } from "./modules/filter-sort.js";
+import { initCatalogSync } from "./modules/catalog-sync.js";
+import { initAccountLink } from "./modules/account-link.js";
 import { initCheckout } from "./modules/checkout.js";
 import { initGallery } from "./modules/gallery.js";
 import { initLoginForm } from "./modules/login-form.js";
@@ -55,13 +57,15 @@ initLessons();
 initAccordion();
 initCompareScroll();
 initFreeLessonForm();
+initAccountLink(); // không chờ: chỉ đổi chữ "Log in" khi chủ shop đã đăng nhập
 
 const pageProduct = await loadSafely(initProductDetail);
+await loadSafely(initCatalogSync); // tên, giá, kho trên thẻ khớp database, trước khi giỏ hàng / bộ lọc đọc thẻ
 initCart(pageProduct);
 initFilterSort();
 initCheckout();
 initGallery();
-initLoginForm();
+await initLoginForm();
 await loadSafely(initLessonPlayer);
 // Trang admin: kiểm tra phiên trước (chưa đăng nhập thì admin-shell chuyển sang Log in, trả false)
 const adminSession = await loadSafely(initAdminShell);

@@ -1,23 +1,8 @@
-// Nhận request đã kiểm tra, gọi repository, trả JSON (tiền: cent, tên trường: camelCase)
+// Nhận request đã kiểm tra, gọi repository, trả JSON (dạng sản phẩm: product-json.js)
 import { listProducts, findProductBySlug } from "../repositories/products.repository.js";
 import { findCourseBySlug } from "../repositories/courses.repository.js";
 import { notFound } from "../utils/http-error.js";
-
-function toProduct(row) {
-  return {
-    slug: row.slug,
-    name: row.name,
-    category: row.category,
-    priceCents: row.price_cents,
-    stock: row.stock,
-    note: row.note,
-    pill: row.pill,
-    description: row.description,
-    image: { url: row.image_url, alt: row.image_alt },
-    details: row.details,
-    lessons: row.lesson_numbers,
-  };
-}
+import { toProduct } from "./product-json.js";
 
 export async function getProductList(req, res) {
   const { page, limit } = req.valid.query;

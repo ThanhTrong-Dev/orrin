@@ -40,6 +40,9 @@ async function scenario(name, { url, width = 1440, height = 900, beforeLoad, all
 const $ = (sel) => `document.querySelector(${JSON.stringify(sel)})`;
 const click = (sel) => `${$(sel)}.click();`;
 const count = `Number(${$(".nav__cart-count")}.textContent)`;
+// Chờ tới khi điều kiện đúng (tối đa 8 giây), dùng cho bước phải đợi server trả lời
+const until = (cond) => `for (let i = 0; i < 80 && !(${cond}); i++) await new Promise((r) => setTimeout(r, 100));`;
+const toastIs = (start) => `${$("[data-admin-toast]")}.textContent.startsWith(${JSON.stringify(start)})`;
 
 await scenario("Trang chủ: carousel + menu điện thoại", { url: "index.html", width: 375, height: 800 }, [
   ["carousel sẵn sàng, có bản sao card", `return ${$("[data-carousel]")}.classList.contains("is-ready") && ${$("[data-carousel-track]")}.children.length === 9`],
@@ -180,7 +183,7 @@ await scenario("Admin Products: lọc, tìm, xoá thử", { url: "admin-products
   ["chip Razors → 6 dòng", `document.querySelector('[data-category="razors"]').click(); return document.querySelectorAll("[data-products-rows] tr").length === 6`],
   ["tìm 'horn' trong Razors → 1 dòng", `const s = ${$("[data-products-search]")}; s.value = "horn"; s.dispatchEvent(new Event("input")); return document.querySelectorAll("[data-products-rows] tr").length === 1`],
   ["tìm chữ không có → báo trống", `const s = ${$("[data-products-search]")}; s.value = "zzz"; s.dispatchEvent(new Event("input")); return !${$("[data-products-empty]")}.hidden`],
-  ["Delete → Preview mode", `const s = ${$("[data-products-search]")}; s.value = ""; s.dispatchEvent(new Event("input")); document.querySelector("[data-products-rows] .admin-actions button").click(); return ${$("[data-admin-toast]")}.textContent.startsWith("Preview mode") && document.querySelectorAll("[data-products-rows] tr").length === 6`],
+  ["Delete → Preview mode", `const s = ${$("[data-products-search]")}; s.value = ""; s.dispatchEvent(new Event("input")); document.querySelector("[data-products-rows] .admin-actions button").click(); ${until(toastIs("Preview mode"))} return ${toastIs("Preview mode: changes are not saved.")} && document.querySelectorAll("[data-products-rows] tr").length === 6`],
 ]);
 
 await scenario("Admin sửa sản phẩm: điền sẵn, kiểm tra luật", { url: "admin-product.html?item=straight-razor" }, [
@@ -188,7 +191,9 @@ await scenario("Admin sửa sản phẩm: điền sẵn, kiểm tra luật", { u
   ["giá sai → báo lỗi dưới ô", `const f = ${$("#product-form")}; f.elements.price.value = "abc"; f.requestSubmit(); return f.elements.price.getAttribute("aria-invalid") === "true" && document.activeElement === f.elements.price`],
   ["kho 0 mà vẫn In stock → báo lỗi", `const f = ${$("#product-form")}; f.elements.price.value = "119"; f.elements.stock.value = "0"; f.requestSubmit(); return f.querySelector("#pf-stock-error").textContent.includes("Sold out")`],
   ["trùng tên sản phẩm khác → báo lỗi", `const f = ${$("#product-form")}; f.elements.stock.value = "24"; f.elements.name.value = "badger brush"; f.requestSubmit(); return f.querySelector("#pf-name-error") !== null`],
-  ["hợp lệ → Preview mode", `const f = ${$("#product-form")}; f.elements.name.value = '5/8" Straight Razor'; f.requestSubmit(); return !f.querySelector(".field__error") && ${$("[data-admin-toast]")}.textContent.startsWith("Preview mode")`],
+  ["kho > 0 mà Sold out → báo lỗi", `const f = ${$("#product-form")}; f.elements.name.value = '5/8" Straight Razor'; f.elements.availability.value = "out"; f.requestSubmit(); return f.querySelector("#pf-stock-error").textContent.startsWith("Sold out needs stock 0")`],
+  ["hợp lệ → server kiểm tra xong, báo Preview mode (không lưu)", `const f = ${$("#product-form")}; f.elements.availability.value = "in"; f.requestSubmit(); ${until(toastIs("Preview mode"))} return !f.querySelector(".field__error") && ${toastIs("Preview mode: everything checks out")}`],
+  ["Delete → server báo không xoá", `${click("[data-form-delete]")} ${until(toastIs("Preview mode: changes"))} return ${toastIs("Preview mode: changes are not saved.")} && location.search === "?item=straight-razor"`],
 ]);
 
 await scenario("Admin thêm sản phẩm: form trống", { url: "admin-product.html" }, [

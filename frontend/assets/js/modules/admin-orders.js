@@ -5,7 +5,7 @@
    - Nút theo trạng thái: New → "Mark as shipping", Shipping → "Mark as delivered".
      Đổi trạng thái / huỷ đơn: bản xem thử nên chỉ báo "Preview mode"
    ========================================================== */
-import { getOrders, getProducts } from "../services/api.js";
+import { getOrders, getAdminProducts } from "../services/api.js";
 import { el } from "../utils/dom.js";
 import { ORDER_STATUS, PREVIEW_NOTE, longDate, orderNames, orderTotals, shortDate, tag, toast, usd } from "../utils/admin.js";
 
@@ -15,7 +15,7 @@ export async function initAdminOrders() {
   const body = document.querySelector("[data-orders-rows]");
   if (!body) return;
 
-  const [orders, products] = await Promise.all([getOrders(), getProducts()]);
+  const [orders, products] = await Promise.all([getOrders(), getAdminProducts()]);
   const chips = document.querySelector("[data-orders-chips]");
   const empty = document.querySelector("[data-orders-empty]");
   const panel = document.querySelector("[data-order]");

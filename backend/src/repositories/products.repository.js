@@ -8,7 +8,7 @@ const ORDER_BY = {
 };
 
 // Cột trả ra ngoài (không có created_at / is_active)
-const COLUMNS = `p.id, p.slug, p.name, p.category, p.price_cents, p.stock, p.note, p.pill,
+export const COLUMNS = `p.id, p.slug, p.name, p.category, p.price_cents, p.stock, p.note, p.pill,
   p.description, p.image_url, p.image_alt, p.details, p.position,
   COALESCE((SELECT array_agg(l.number ORDER BY l.number) FROM product_lessons pl
             JOIN lessons l ON l.id = pl.lesson_id WHERE pl.product_id = p.id), '{}') AS lesson_numbers`;

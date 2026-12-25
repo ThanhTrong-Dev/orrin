@@ -5,6 +5,7 @@
    đọc tên, giá, ảnh từ trang. Trả về sản phẩm đang xem để cart.js bỏ vào giỏ.
    ========================================================== */
 
+import { money } from "../utils/money.js";
 import { getProducts } from "../services/api.js";
 
 // Không phải trang chi tiết thì trả về null
@@ -29,9 +30,9 @@ export async function initProductDetail() {
   document.title = `${product.name} – Orrin`;
   setText(".breadcrumb [aria-current]", product.name);
   setText(".kit__title", product.name);
-  setText(".kit__price", "$" + product.price);
+  setText(".kit__price", money(product.price));
   setText(".kit__text", product.text);
-  setText(".kit__cart", "Add to cart · $" + product.price);
+  setText(".kit__cart", "Add to cart · " + money(product.price));
   setText("#kit-materials .accordion__answer", product.materials);
   if (product.pill) setText(".kit__pill", product.pill);
   else find(".kit__pill").remove();
@@ -125,7 +126,7 @@ export async function initProductDetail() {
     link.setAttribute("aria-label", "View " + other.name);
     link.querySelector("img").src = other.img;
     card.querySelector(".product__name").textContent = other.name;
-    card.querySelector(".product__price").textContent = "$" + other.price;
+    card.querySelector(".product__price").textContent = money(other.price);
     card.querySelector(".product__note").textContent = other.note;
   });
 

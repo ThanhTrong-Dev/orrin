@@ -14,6 +14,9 @@ const PgStore = connectPgSimple(session);
 const isProduction = process.env.NODE_ENV === "production";
 
 export const SESSION_COOKIE = "orrin.sid";
+// Chủ shop đăng nhập thật: nhớ 30 ngày (còn dùng thì tự gia hạn). Phiên xem thử: 8 giờ
+export const OWNER_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
+const PREVIEW_MAX_AGE = 8 * 60 * 60 * 1000;
 export const COOKIE_OPTIONS = {
   httpOnly: true,
   sameSite: "lax",       // trang lạ gửi form / fetch sang thì trình duyệt không kèm cookie
@@ -28,5 +31,5 @@ export const sessionMiddleware = session({
   resave: false,
   saveUninitialized: false,         // chưa đăng nhập thì không tạo phiên, không gửi cookie
   rolling: true,                    // còn dùng thì gia hạn
-  cookie: { ...COOKIE_OPTIONS, maxAge: 8 * 60 * 60 * 1000 }, // 8 giờ không dùng thì hết hạn
+  cookie: { ...COOKIE_OPTIONS, maxAge: PREVIEW_MAX_AGE }, // mặc định 8 giờ; đăng nhập thật đổi thành 30 ngày
 });

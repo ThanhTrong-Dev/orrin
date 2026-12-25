@@ -7,7 +7,7 @@
 
 DROP TABLE IF EXISTS order_items, orders, discount_codes, monthly_sales,
   product_lessons, lessons, course_modules, courses, products,
-  free_lesson_signups, users, session CASCADE;
+  free_lesson_signups, users, session, uploads CASCADE;
 
 -- Tài khoản. Hiện chỉ có chủ shop (role 'admin'); học viên đăng ký để sau.
 CREATE TABLE users (
@@ -41,6 +41,18 @@ CREATE TABLE products (
   updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX products_category_idx ON products (category) WHERE is_active;
+
+-- Ảnh sản phẩm chủ shop tải lên trang admin. Lưu ngay trong database vì Render gói miễn phí
+-- xoá file trên ổ đĩa mỗi lần deploy. Server phục vụ ở /api/images/<id>; products.image_url = 'api/images/<id>'.
+CREATE TABLE IF NOT EXISTS uploads (
+  id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  mime       TEXT NOT NULL CHECK (mime IN ('image/jpeg', 'image/png')),
+  width      INTEGER NOT NULL CHECK (width >= 800),
+  height     INTEGER NOT NULL CHECK (height >= 800),
+  bytes      INTEGER NOT NULL CHECK (bytes BETWEEN 1 AND 2097152),   -- tối đa 2 MB
+  data       BYTEA NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 
 -- Khoá học → chương → bài
 CREATE TABLE courses (

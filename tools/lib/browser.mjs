@@ -17,10 +17,10 @@ const backendFile = (rel) => import(pathToFileURL(path.join(BACKEND, rel)).href)
 // App Express (cho /api) và helmet (header bảo mật), nạp 1 lần
 let backend = null;
 if (process.env.DATABASE_URL) {
-  const [{ createApp }, { pool }, { default: helmet }] = await Promise.all([
-    backendFile("src/app.js"), backendFile("src/config/db.js"), backendFile("node_modules/helmet/index.mjs"),
+  const [{ createApp }, { pool }, { securityHeaders }] = await Promise.all([
+    backendFile("src/app.js"), backendFile("src/config/db.js"), backendFile("src/config/security.js"),
   ]);
-  backend = { app: createApp(), pool, headers: helmet() };
+  backend = { app: createApp(), pool, headers: securityHeaders() };
 } else {
   console.warn("! Không có backend/.env (DATABASE_URL): trang lấy dữ liệu từ /api sẽ báo lỗi.");
 }

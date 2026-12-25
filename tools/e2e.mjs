@@ -16,7 +16,8 @@ let passed = 0;
 let failed = 0;
 
 // Một kịch bản: mở trang rồi chạy lần lượt các bước [mô tả, biểu thức, chờ ms]
-async function scenario(name, { url, width = 1440, height = 900, beforeLoad }, steps) {
+// allowErrors: kịch bản cố ý gây lỗi (giả lập server hỏng) nên lỗi trong console là đúng
+async function scenario(name, { url, width = 1440, height = 900, beforeLoad, allowErrors = false }, steps) {
   const tab = await openTab(browser, { width, height, beforeLoad });
   await tab.goto(base + url, 1500);
   console.log(`\n${name}`);
@@ -32,7 +33,7 @@ async function scenario(name, { url, width = 1440, height = 900, beforeLoad }, s
     ok ? passed++ : failed++;
     await sleep(wait);
   }
-  if (tab.errors.length) { console.log("  ✗ lỗi trong trang:", tab.errors); failed++; }
+  if (tab.errors.length && !allowErrors) { console.log("  ✗ lỗi trong trang:", tab.errors); failed++; }
   await tab.close();
 }
 
@@ -90,7 +91,7 @@ await scenario("Shaving Kits: lọc, sắp xếp, phân trang, giỏ hàng", { u
 ]);
 
 await scenario("Kit detail: sản phẩm theo ?item, số lượng, gallery", { url: "kit-detail.html?item=expert-set" }, [
-  ["điền đúng Expert Set, bỏ trạng thái đang tải", `return ${$(".kit__title")}.textContent === "Expert Set" && !document.documentElement.classList.contains("kit-loading") && document.title.startsWith("Expert Set")`],
+  ["điền đúng Expert Set, bỏ trạng thái đang tải", `return ${$(".kit__title")}.textContent === "Expert Set" && !document.documentElement.classList.contains("page-loading") && document.title.startsWith("Expert Set")`],
   ["gallery: bấm mũi tên sau → ảnh 02", `document.querySelectorAll(".kit__arrows button")[1].click(); return ${$(".kit__count")}.textContent.startsWith("02 /")`],
   ["bấm + hai lần → nút giá ×3", `const [m, p] = document.querySelectorAll(".kit__actions .stepper button"); p.click(); p.click(); return ${$(".kit__actions .stepper__value")}.textContent === "3" && ${$(".kit__cart")}.textContent.includes("$" + 3 * Number(${$(".kit__price")}.textContent.slice(1)))`],
   ["đổi màu strop", `const r = [...document.querySelectorAll("input[name='strop']")].find(i => !i.checked); if (!r) return true; r.click(); return ${$(".swatches__label span")}.textContent.includes(r.getAttribute("aria-label"))`],
@@ -173,6 +174,24 @@ await scenario("Admin Orders: lọc, chọn đơn", { url: "admin-orders.html?or
   ["bấm đơn shipping → nút Mark as delivered", `document.querySelector("[data-orders-rows] .admin-order-open").click(); return ${$("[data-order-next] .btn-lime__label")}.textContent === "Mark as delivered" && location.search === "?order=1046"`],
   ["đơn dưới $150 tính ship $9", `document.querySelector('[data-status="all"]').click(); [...document.querySelectorAll(".admin-order-open")].find((b) => b.textContent === "#1037").click(); return ${$("[data-order-shipping]")}.textContent === "$9" && ${$("[data-order-total]")}.textContent === "$63"`],
   ["đơn đã giao: ẩn nút đổi trạng thái + huỷ", `return ${$("[data-order-next]")}.hidden && ${$("[data-order-cancel]")}.hidden`],
+]);
+
+// Giả lập mất kết nối tới server: mọi fetch đều hỏng
+const API_DOWN = `window.fetch = () => Promise.reject(new TypeError("Failed to fetch"));`;
+
+await scenario("Server lỗi: trang chi tiết sản phẩm", { url: "kit-detail.html?item=razor-oil", beforeLoad: API_DOWN + CART(ONE_ITEM), allowErrors: true }, [
+  ["hiện khung báo lỗi + nút Try again", `const box = ${$(".load-error")}; return !!box && box.getAttribute("role") === "alert" && !!box.querySelector(".load-error__retry")`],
+  ["không hiện nhầm Expert Set (nội dung vẫn ẩn)", `return getComputedStyle(${$("main")}).visibility === "hidden"`],
+  ["giỏ hàng vẫn chạy", `return ${$(".nav__cart")}.getAttribute("aria-haspopup") === "dialog" && ${$(".nav__cart-count")}.textContent.trim() === "1"`],
+]);
+
+await scenario("Server lỗi: Admin Products", { url: "admin-products.html", beforeLoad: API_DOWN, allowErrors: true }, [
+  ["hiện khung báo lỗi đúng 1 lần", `return document.querySelectorAll(".load-error").length === 1`],
+  ["phần không cần server vẫn chạy (số đơn mới)", `return ${$("[data-admin-new]")}.textContent === "2"`],
+]);
+
+await scenario("Lesson Player: mở bài theo ?lesson= từ database", { url: "lesson.html?lesson=3" }, [
+  ["điền bài 03, bỏ trạng thái đang tải", `return ${$("[data-lesson-heading]")}.textContent === "Honing a Straight Razor" && !document.documentElement.classList.contains("page-loading")`],
 ]);
 
 browser.close();

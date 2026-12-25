@@ -1,0 +1,51 @@
+/* =========================================================
+   ĐANG TẢI / LỖI TẢI DỮ LIỆU
+   - .page-loading (page-loading.js thêm vào <html>): giấu <main> tới khi JS điền xong
+   - .load-error: khung báo không tải được dữ liệu từ server, kèm nút thử lại
+   ========================================================= */
+.page-loading main {
+  visibility: hidden;
+}
+
+.load-error {
+  position: fixed;
+  inset: auto 0 24px;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  margin-inline: auto;
+  padding: 14px 16px 14px 20px;
+  background: var(--dark);
+  color: var(--cream);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.load-error__retry {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--cream);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.load-error__retry:hover,
+.load-error__retry:focus-visible {
+  background: var(--cream);
+  color: var(--dark);
+}
+
+@media (max-width: 767px) {
+  .load-error {
+    inset: auto 0 12px;
+    max-width: calc(100% - 24px);
+    font-size: 14px;
+  }
+}

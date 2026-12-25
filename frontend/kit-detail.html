@@ -24,9 +24,10 @@
   <link rel="stylesheet" href="assets/css/components/stepper.css">
   <link rel="stylesheet" href="assets/css/components/cart-drawer.css">
   <link rel="stylesheet" href="assets/css/components/totals.css">
+  <link rel="stylesheet" href="assets/css/components/page-loading.css">
   <link rel="stylesheet" href="assets/css/pages/kit-detail.css">
   <!-- Đang xem sản phẩm khác (?item=...): giấu nội dung tới khi product-detail.js điền xong, khỏi chớp Expert Set -->
-  <script>if (location.search) document.documentElement.classList.add("kit-loading");</script>
+  <script src="assets/js/page-loading.js"></script>
 </head>
 <body class="page-light">
 
@@ -123,7 +124,7 @@
           <p class="kit__text">The complete toolkit for daily shaving — plus lifetime access to the full 10-part Orrin course, so you learn to use every piece properly.</p>
         </div>
 
-        <form class="kit__form" onsubmit="return false">
+        <form class="kit__form">
           <fieldset class="swatches">
             <legend class="swatches__label">Strop colour <span>— Black</span></legend>
             <label class="swatch" style="--color: #1c130c"><input type="radio" name="strop" value="black" aria-label="Black" checked></label>

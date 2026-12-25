@@ -1,4 +1,5 @@
-// Kiểm tra nhanh: mở từng trang, báo lỗi JS, console.error, ảnh hỏng, font lỗi, file 404.
+// Kiểm tra nhanh: mở từng trang, báo lỗi JS, console.error, ảnh hỏng, font lỗi, file 404,
+// script viết thẳng trong HTML (server chặn bằng CSP).
 //   node tools/smoke.mjs [thư mục frontend, mặc định frontend]
 import { PAGES, serve, launch, openTab } from "./lib/browser.mjs";
 
@@ -12,7 +13,10 @@ for (const pg of PAGES) {
     const tab = await openTab(browser, { width });
     await tab.goto(`http://127.0.0.1:${port}/${pg}`, 2000);
     const broken = await tab.evaluate(`[...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.getAttribute("src")).map(i => i.getAttribute("src"))
-      .concat([...document.fonts].filter(f => f.status === "error").map(f => "font " + f.family))`);
+      .concat([...document.fonts].filter(f => f.status === "error").map(f => "font " + f.family))
+      // Server bật CSP (helmet): script viết thẳng trong HTML và thuộc tính on...= sẽ bị chặn
+      .concat([...document.querySelectorAll("script:not([src])")].length ? ["script viết thẳng trong HTML (CSP sẽ chặn)"] : [])
+      .concat([...document.querySelectorAll("*")].flatMap(e => [...e.attributes].filter(a => /^on/.test(a.name)).map(a => a.name + "= trên <" + e.tagName.toLowerCase() + "> (CSP sẽ chặn)")))`);
     const issues = [...tab.errors, ...broken.map((b) => "Hỏng: " + b)];
     console.log(`${issues.length ? "✗" : "✓"} ${pg} @${width}`);
     issues.forEach((i) => console.log("    " + i));

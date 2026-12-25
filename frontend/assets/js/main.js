@@ -4,6 +4,8 @@
    nên trang nào cũng nạp file này.
    Thứ tự gọi giữ như script.js cũ: chi tiết sản phẩm phải điền trang xong
    trước khi giỏ hàng và gallery đọc tên, giá, ảnh.
+   Module lấy dữ liệu từ server chạy qua loadSafely(): lỗi thì hiện khung báo lỗi,
+   các module khác vẫn chạy tiếp (giỏ hàng, menu...).
    ========================================================== */
 
 import { initReveal } from "./modules/reveal.js";
@@ -29,6 +31,18 @@ import { initAdminOverview } from "./modules/admin-overview.js";
 import { initAdminProducts } from "./modules/admin-products.js";
 import { initProductForm } from "./modules/admin-product-form.js";
 import { initAdminOrders } from "./modules/admin-orders.js";
+import { showLoadError } from "./utils/load-error.js";
+
+// Chạy 1 module cần dữ liệu; lỗi (server tắt, mất mạng...) thì ghi console và báo người xem
+async function loadSafely(init) {
+  try {
+    return await init();
+  } catch (err) {
+    console.error(err);
+    showLoadError();
+    return null;
+  }
+}
 
 initReveal();
 initTouchFlag();
@@ -42,11 +56,14 @@ initAccordion();
 initCompareScroll();
 initFreeLessonForm();
 
-const pageProduct = await initProductDetail();
+const pageProduct = await loadSafely(initProductDetail);
 initCart(pageProduct);
 initFilterSort();
 initCheckout();
 initGallery();
 initLoginForm();
-await initLessonPlayer();
-await Promise.all([initAdminShell(), initAdminOverview(), initAdminProducts(), initProductForm(), initAdminOrders()]);
+await loadSafely(initLessonPlayer);
+await Promise.all([initAdminShell, initAdminOverview, initAdminProducts, initProductForm, initAdminOrders].map(loadSafely));
+
+// Mọi module đã chạy xong (công cụ kiểm tra trong tools/ chờ dấu hiệu này)
+document.documentElement.dataset.ready = "";

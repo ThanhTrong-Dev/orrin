@@ -145,6 +145,7 @@ export async function initLessonPlayer() {
 
   initTabs(root);
   show(current, { initial: true });
+  document.documentElement.classList.remove("page-loading"); // điền xong → hiện trang
 }
 
 // Tab có bàn phím: ← → chuyển tab, Home / End về đầu / cuối

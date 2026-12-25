@@ -41,7 +41,7 @@ const APPLY_STATES = `(() => {
 })()`;
 // Máy cảm ứng (tắt hiệu ứng rê chuột); kit-detail thêm trạng thái "đang tải"
 const APPLY_TOUCH = `document.documentElement.classList.add("is-touch");
-  if (location.pathname.includes("kit-detail")) document.documentElement.classList.add("kit-loading")`;
+  if (location.pathname.includes("kit-detail")) document.documentElement.classList.add("page-loading")`;
 
 const DUMP = `(() => {
   const props = (cs) => { const a = []; for (let i = 0; i < cs.length; i++) a.push(cs[i] + ":" + cs.getPropertyValue(cs[i])); return a.join(";"); };

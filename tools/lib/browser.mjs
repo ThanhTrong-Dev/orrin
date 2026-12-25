@@ -1,10 +1,29 @@
 // Dùng chung cho các công cụ kiểm tra: server tĩnh + điều khiển Chrome headless qua DevTools Protocol.
-// Không cần cài thư viện nào, chỉ cần Node 22+ và Chrome (hoặc Edge).
+// Cần Node 22+, Chrome (hoặc Edge), và đã chạy npm install trong backend/.
+// Đường /api/... chạy bằng app Express thật (đọc database trong backend/.env);
+// mọi trang nhận header bảo mật (CSP) giống server thật, nên lỗi CSP lộ ra ngay khi kiểm tra.
 import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import { pathToFileURL } from "node:url";
+
+const BACKEND = path.resolve(import.meta.dirname, "../../backend");
+const ENV_FILE = path.join(BACKEND, ".env");
+if (fs.existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
+const backendFile = (rel) => import(pathToFileURL(path.join(BACKEND, rel)).href);
+
+// App Express (cho /api) và helmet (header bảo mật), nạp 1 lần
+let backend = null;
+if (process.env.DATABASE_URL) {
+  const [{ createApp }, { pool }, { default: helmet }] = await Promise.all([
+    backendFile("src/app.js"), backendFile("src/config/db.js"), backendFile("node_modules/helmet/index.mjs"),
+  ]);
+  backend = { app: createApp(), pool, headers: helmet() };
+} else {
+  console.warn("! Không có backend/.env (DATABASE_URL): trang lấy dữ liệu từ /api sẽ báo lỗi.");
+}
 
 export const PAGES = [
   "index.html", "course.html", "free-lesson.html", "about.html", "shaving-kits.html",
@@ -24,7 +43,7 @@ const TYPES = {
 // Server tĩnh phục vụ thư mục frontend; ghi lại mọi đường dẫn bị 404
 export function serve(root, port) {
   const notFound = new Set();
-  const server = http.createServer((req, res) => {
+  const sendFile = (req, res) => {
     const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
     const file = path.join(root, urlPath === "/" ? "index.html" : urlPath);
     fs.readFile(file, (err, data) => {
@@ -32,8 +51,13 @@ export function serve(root, port) {
       res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
       res.end(data);
     });
+  };
+  const server = http.createServer((req, res) => {
+    if (!backend) return sendFile(req, res);
+    if (req.url.startsWith("/api/")) return backend.app(req, res);
+    backend.headers(req, res, () => sendFile(req, res));
   }).listen(port);
-  return { notFound, close: () => server.close() };
+  return { notFound, close: () => { server.close(); backend?.pool.end(); } };
 }
 
 function findChrome() {
@@ -108,9 +132,17 @@ export async function openTab(browser, { width = 1440, height = 900, beforeLoad 
     if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || "lỗi evaluate");
     return r.result?.result?.value;
   };
+  // Mở trang, chờ `wait` ms, rồi chờ thêm tới khi main.js chạy xong mọi module
+  // (<html data-ready>, gồm cả lấy dữ liệu từ API). Tối đa 10 giây, vì Neon ngủ sau 5 phút rảnh,
+  // lần đầu thức dậy chậm.
   const goto = async (url, wait = 1500) => {
     await send("Page.navigate", { url }, sessionId);
     await sleep(wait);
+    for (let t = 0; t < 10_000; t += 200) {
+      const r = await send("Runtime.evaluate", { expression: `document.readyState === "complete" && document.documentElement.hasAttribute("data-ready")`, returnByValue: true }, sessionId);
+      if (r.result?.result?.value) break;
+      await sleep(200);
+    }
   };
   const close = async () => { off(); await send("Target.closeTarget", { targetId }); };
   return { send: (m, p) => send(m, p, sessionId), evaluate, goto, errors, close };

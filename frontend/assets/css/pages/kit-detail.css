@@ -73,11 +73,6 @@
   }
 }
 
-/* Đang điền thông tin sản phẩm */
-.kit-loading main {
-  visibility: hidden;
-}
-
 /* Màu dây liếc dao: input radio thật, vẽ lại thành ô màu */
 .swatches {
   display: flex;

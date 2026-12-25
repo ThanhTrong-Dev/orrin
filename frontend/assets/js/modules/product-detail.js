@@ -20,6 +20,9 @@ export async function initProductDetail() {
   const isSet = product.category === "sets";
 
   const find = (selector) => document.querySelector(selector);
+
+  // Form chọn màu / số lượng không gửi đi đâu: chặn Enter tải lại trang
+  find(".kit__form")?.addEventListener("submit", (event) => event.preventDefault());
   const setText = (selector, text) => { find(selector).textContent = text; };
 
   // Tên, giá, mô tả
@@ -126,7 +129,7 @@ export async function initProductDetail() {
     card.querySelector(".product__note").textContent = other.note;
   });
 
-  document.documentElement.classList.remove("kit-loading"); // điền xong → hiện trang
+  document.documentElement.classList.remove("page-loading"); // điền xong → hiện trang
 
   /* --- Nút "‹ Back": về đúng trang, đúng chỗ vừa bấm --- */
   const back = find(".breadcrumb__back");

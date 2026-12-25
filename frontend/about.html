@@ -6,6 +6,15 @@
   <title>About Us – Orrin</title>
   <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
   <meta name="description" content="Orrin is a small team of barbers teaching the straight razor: our story, our numbers, what we believe and the mentors behind every lesson.">
+  <!-- Thẻ chia sẻ (Facebook, Zalo, X...). og:image: server tự thêm tên miền (backend/src/middleware/share-meta.js) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orrin">
+  <meta property="og:title" content="About Us – Orrin">
+  <meta property="og:description" content="Orrin is a small team of barbers teaching the straight razor: our story, our numbers, what we believe and the mentors behind every lesson.">
+  <meta property="og:image" content="/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base/fonts.css">
   <link rel="stylesheet" href="assets/css/base/tokens.css">
@@ -214,7 +223,7 @@
 
     <!-- CTA: dùng lại của trang khoá học -->
     <section class="cta" aria-labelledby="cta-title">
-      <img class="cta__bg" src="assets/images/stats/stats.jpg" alt="">
+      <img loading="lazy" class="cta__bg" src="assets/images/stats/stats.jpg" alt="">
       <div class="cta__content">
         <div class="cta__titles">
           <h2 class="cta__title" id="cta-title">Start with a Free Lesson Today</h2>
@@ -235,7 +244,7 @@
     <div class="footer__top">
       <div class="footer__brand">
         <a href="#" aria-label="Orrin – back to top">
-          <img src="assets/images/footer/logo-mark.svg" alt="" width="48" height="48">
+          <img loading="lazy" src="assets/images/footer/logo-mark.svg" alt="" width="48" height="48">
         </a>
       </div>
 

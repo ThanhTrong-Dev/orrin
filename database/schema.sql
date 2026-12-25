@@ -149,7 +149,8 @@ CREATE TABLE monthly_sales (
 CREATE TABLE free_lesson_signups (
   id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name       TEXT NOT NULL,
-  email      TEXT NOT NULL,
+  email      TEXT NOT NULL UNIQUE CHECK (email = lower(email)), -- đăng ký lại cùng email thì cập nhật, không tạo dòng mới
+  tips       BOOLEAN NOT NULL DEFAULT false,                    -- đồng ý nhận mẹo cạo râu qua email
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 

@@ -18,9 +18,9 @@ const RUNS = [
 ];
 
 // Giỏ có sẵn 2 món để bảng giỏ hàng, checkout có nội dung
-const SEED_CART = `sessionStorage.setItem("orrin-cart-2", JSON.stringify([
-  {name:"Expert Set",note:"Full barber's kit",price:399,qty:2,img:"assets/images/shop/razor-small.jpg"},
-  {name:"Razor Oil",note:"30 ml",price:12,qty:1,img:"assets/images/shop/razor-small.jpg"}]));`;
+const SEED_CART = `localStorage.setItem("orrin-cart-3", JSON.stringify([
+  {slug:"expert-set",name:"Expert Set",note:"Full barber's kit",price:399,qty:2,img:"assets/images/shop/razor-small.jpg"},
+  {slug:"razor-oil",name:"Razor Oil",note:"30 ml",price:12,qty:1,img:"assets/images/shop/razor-small.jpg"}]));`;
 
 // Bật cùng lúc mọi trạng thái: bỏ :hover/:focus khỏi selector (luôn khớp), mở menu, accordion,
 // bộ lọc, giỏ hàng, hiện các phần đang [hidden], bước 2 của form checkout

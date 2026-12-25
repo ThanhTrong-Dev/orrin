@@ -3,7 +3,7 @@
    Dữ liệu và cách tính tiền nằm ở services/cart.js.
    ========================================================== */
 
-import { readCart, addToCart, putInCart, countItems, getTotals, MAX_QTY, FREE_SHIP_FROM } from "../services/cart.js";
+import { readCart, addToCart, putInCart, countItems, getTotals, refreshCart, MAX_QTY, FREE_SHIP_FROM } from "../services/cart.js";
 import { renderCartLines, listenCartLines } from "./cart-lines.js";
 import { money } from "../utils/money.js";
 import { el } from "../utils/dom.js";
@@ -29,7 +29,7 @@ export function initCart(pageProduct) {
   // 2 món gợi ý khi giỏ trống. Giá viết sẵn chỉ để hiện ngay; mở giỏ thì lấy tên / giá thật
   // từ database (món đã xoá hoặc hết hàng thì ẩn gợi ý đó)
   const popular = [
-    { slug: "expert-set", name: "Expert Set", note: "Black strop", price: 289, qty: 1, img: "assets/images/shop/master-set-large.png" },
+    { slug: "expert-set", color: "Black", name: "Expert Set", note: "Black strop", price: 289, qty: 1, img: "assets/images/shop/master-set-large.png" },
     { slug: "straight-razor", name: "5/8\" Straight Razor", note: "Carbon steel", price: 119, qty: 1, img: "assets/images/shop/razor-small.jpg" },
   ];
   const popularRows = popular.map((item) => {
@@ -41,8 +41,7 @@ export function initCart(pageProduct) {
         el("p", { class: "cart-line__note" }, money(item.price))),
       add);
     add.addEventListener("click", () => {
-      const { slug, ...line } = item;
-      addToCart(line);
+      addToCart({ ...item });
       title.focus(); // nút "Add" vừa biến mất → đưa con trỏ lên tiêu đề
     });
     drawer.querySelector(".cart__popular").append(li);
@@ -55,6 +54,7 @@ export function initCart(pageProduct) {
     popularSynced = true;
     try {
       const products = await getProducts();
+      refreshCart(products); // món trong giỏ: giá / tên mới nhất, bỏ món đã xoá hoặc hết hàng
       popular.forEach((item, i) => {
         const p = products[item.slug];
         popularRows[i].hidden = !p || p.stock === 0;
@@ -155,7 +155,12 @@ export function initCart(pageProduct) {
     btn.addEventListener("click", () => {
       const product = btn.closest(".product");
       const text = (selector) => product.querySelector(selector).textContent;
+      // slug: catalog-sync gắn data-slug; thẻ "You may also like" thì lấy từ link ?item=
+      const link = product.querySelector("a[href*='item=']");
+      const slug = product.dataset.slug || (link && new URL(link.href).searchParams.get("item"));
+      if (!slug) return;
       const added = addToCart({
+        slug,
         name: text(".product__name"),
         note: text(".product__note"),
         price: Number(text(".product__price").replace("$", "")),
@@ -193,6 +198,8 @@ export function initCart(pageProduct) {
     }
 
     const kitItem = () => ({
+        slug: pageProduct.slug,
+        ...(pageProduct.colors && { color: currentColor() }),
         name: document.querySelector(".kit__title").textContent,
         note: cartNote(),
         price,

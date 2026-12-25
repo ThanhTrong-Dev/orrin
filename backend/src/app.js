@@ -5,6 +5,9 @@ import express from "express";
 import { securityHeaders } from "./config/security.js";
 import { healthRouter } from "./routes/health.routes.js";
 import { catalogRouter } from "./routes/catalog.routes.js";
+import { ordersRouter } from "./routes/orders.routes.js";
+import { seoRouter } from "./routes/seo.routes.js";
+import { shareMeta } from "./middleware/share-meta.js";
 import { authRouter } from "./routes/auth.routes.js";
 import { adminRouter, imagesRouter } from "./routes/admin.routes.js";
 import { sessionMiddleware } from "./config/session.js";
@@ -36,14 +39,25 @@ export function createApp() {
   app.use("/api/health", healthRouter);
   app.use("/api/images", imagesRouter);
   app.use("/api", catalogRouter);
+  app.use("/api", ordersRouter);
   // Phiên đăng nhập chỉ cần cho tài khoản và admin, không cho file tĩnh
   app.use("/api/auth", sessionMiddleware, authRouter);
   app.use("/api/admin", sessionMiddleware, adminRouter);
   app.use("/api", apiNotFound);
 
+  // robots.txt, sitemap.xml; trang có thẻ chia sẻ thì thêm tên miền vào og:image
+  app.use(seoRouter);
+  app.use(shareMeta(FRONTEND));
   // Trang web tĩnh (giống Live Server). Trang không có thì trả 404 dạng chữ.
   app.use(express.static(FRONTEND, { extensions: ["html"] }));
-  app.use((req, res) => res.status(404).type("text").send("Page not found."));
+  // Trang không có: trang 404 có giao diện (file khác như ảnh / css thì trả chữ ngắn)
+  app.use((req, res) => {
+    const ext = path.extname(req.path);
+    if (req.method === "GET" && req.accepts("html") && (!ext || ext === ".html")) {
+      return res.status(404).sendFile(path.join(FRONTEND, "404.html"));
+    }
+    res.status(404).type("text").send("Page not found.");
+  });
 
   app.use(errorHandler);
   return app;

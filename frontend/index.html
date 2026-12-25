@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orrin</title>
+  <title>Orrin – Straight Razor Shaving Course &amp; Kits</title>
   <meta name="description" content="Learn to shave with a straight razor at home: a 10-part video course from master barbers, plus kits with every tool you need.">
+  <!-- Thẻ chia sẻ (Facebook, Zalo, X...). og:image: server tự thêm tên miền (backend/src/middleware/share-meta.js) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orrin">
+  <meta property="og:title" content="Orrin – Straight Razor Shaving Course &amp; Kits">
+  <meta property="og:description" content="Learn to shave with a straight razor at home: a 10-part video course from master barbers, plus kits with every tool you need.">
+  <meta property="og:image" content="/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
   <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
   <link rel="stylesheet" href="assets/css/base/fonts.css">
@@ -106,7 +115,7 @@
   <section class="about" id="about">
 
     <div class="about__row">
-      <img class="about__img" src="assets/images/about/about.jpg" alt="Barber shaving a client with a straight razor" width="204" height="288">
+      <img loading="lazy" class="about__img" src="assets/images/about/about.jpg" alt="Barber shaving a client with a straight razor" width="204" height="288">
 
       <div class="about__head">
         <p class="about__label">[about us]</p>
@@ -693,7 +702,7 @@
     <div class="footer__top">
       <div class="footer__brand">
         <a href="#" aria-label="Orrin – back to top">
-          <img src="assets/images/footer/logo-mark.svg" alt="" width="48" height="48">
+          <img loading="lazy" src="assets/images/footer/logo-mark.svg" alt="" width="48" height="48">
         </a>
       </div>
 

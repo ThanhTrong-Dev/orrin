@@ -28,7 +28,7 @@ if (process.env.DATABASE_URL) {
 export const PAGES = [
   "index.html", "course.html", "free-lesson.html", "about.html", "shaving-kits.html",
   "kit-detail.html?item=expert-set", "kit-detail.html?item=razor-oil", "checkout.html",
-  "login.html", "lesson.html",
+  "login.html", "lesson.html", "404.html",
   "admin.html", "admin-products.html", "admin-product.html?item=straight-razor", "admin-product.html", "admin-orders.html",
 ];
 

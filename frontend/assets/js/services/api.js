@@ -18,11 +18,12 @@ const DEMO_PROGRESS = { completed: [1, 2, 3, 4], current: 5 };
 
 // Lỗi khi gọi API: status = mã HTTP (0 = không kết nối được server), fields = lỗi từng ô
 export class ApiError extends Error {
-  constructor(status, code, message, fields) {
+  constructor(status, code, message, fields, detail = {}) {
     super(message);
     this.status = status;
     this.code = code;
     this.fields = fields;
+    this.detail = detail; // phần thêm của lỗi, vd { slug, stock } khi món trong giỏ hết hàng
   }
 }
 
@@ -43,7 +44,7 @@ async function request(path, { method = "GET", body } = {}) {
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const err = data?.error;
-    throw new ApiError(res.status, err?.code ?? "HTTP_ERROR", err?.message ?? `Request failed (${res.status}).`, err?.fields);
+    throw new ApiError(res.status, err?.code ?? "HTTP_ERROR", err?.message ?? `Request failed (${res.status}).`, err?.fields, err ?? {});
   }
   return data;
 }
@@ -58,6 +59,7 @@ const pad = (n) => String(n).padStart(2, "0");
 // Sản phẩm từ API → dạng cũ của data/products.js
 function toProduct(p) {
   return compact({
+    slug: p.slug,
     name: p.name,
     price: p.priceCents / 100,
     note: p.note,
@@ -237,4 +239,27 @@ export function startPreview(role) {
 export function logOut() {
   markSignedIn(false);
   return request("/auth/logout", { method: "POST" });
+}
+
+/* --- Khách: đặt hàng, mã giảm giá, đăng ký học thử ---
+   Giá do server tính từ database; gửi lên chỉ slug + số lượng + màu. Thông tin thẻ không gửi. */
+
+// order: { email, phone, firstName, lastName, address, city, zip, country, discountCode, items: [{ slug, qty, color? }] }
+// Trả về { id, itemCount, subtotal, discount, shipping, total } (đô la)
+export async function placeOrder(order) {
+  const o = await request("/orders", { method: "POST", body: order });
+  return {
+    id: o.id, itemCount: o.itemCount,
+    subtotal: dollars(o.subtotalCents), discount: dollars(o.discountCents),
+    shipping: dollars(o.shippingCents), total: dollars(o.totalCents),
+  };
+}
+
+// Mã đúng → { code, percent }; sai → lỗi 404
+export function checkDiscount(code) {
+  return request("/discounts/validate", { method: "POST", body: { code } });
+}
+
+export function signUpFreeLesson({ name, email, tips }) {
+  return request("/free-lesson", { method: "POST", body: { name, email, tips } });
 }

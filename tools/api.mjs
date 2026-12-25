@@ -100,6 +100,7 @@ let tempOrderId = null;
 // Mốc giờ lấy từ database (đồng hồ máy có thể lệch vài giây)
 const { rows: [{ now: testStart }] } = await pool.query("SELECT now()");
 
+const ORDER_EMAIL = `api-order-${randomBytes(4).toString("hex")}@example.com`;
 try {
   await pool.query("INSERT INTO users (email, password_hash, name, role) VALUES ($1, $2, 'API test', 'admin')",
     [TEMP_EMAIL, await bcrypt.hash(TEMP_PASSWORD, 4)]);
@@ -228,11 +229,108 @@ try {
   await run(["tài khoản bị xoá → mất quyền admin ngay (401)", "/admin/orders", 401], jar);
   await run(["tài khoản bị xoá → phiên hết hiệu lực (401)", "/auth/me", 401], jar);
 
+  // Khách đặt hàng: giá / giảm giá / phí ship do server tính, trừ kho, lưu đơn thật
+  console.log("\nKhách đặt hàng, mã giảm giá, đăng ký học thử");
+  const price = async (slug) => (await pool.query("SELECT price_cents, stock FROM products WHERE slug = $1", [slug])).rows[0];
+  const oil = await price("razor-oil");
+  const expert = await price("expert-set");
+  const contact = { email: ORDER_EMAIL, phone: "", firstName: "Api", lastName: "Buyer", address: "1 Test Road", city: "Austin", zip: "78701", country: "United States" };
+  const sub = oil.price_cents * 2 + expert.price_cents;
+  const off = Math.round(sub * 0.1);
+  for (const c of [
+    ["mã ORRIN10 (chữ thường) → 10%", "/discounts/validate", 200, (b) => b.code === "ORRIN10" && b.percent === 10, json({ code: "orrin10" })],
+    ["mã sai → 404", "/discounts/validate", 404, null, json({ code: "NOPE" })],
+    ["mã trống → 400", "/discounts/validate", 400, null, json({ code: " " })],
+    ["đặt hàng: giá + giảm 10% + ship do server tính", "/orders", 201,
+      (b) => b.subtotalCents === sub && b.discountCents === off && b.shippingCents === (sub >= 15000 ? 0 : 900) && b.totalCents === sub - off + b.shippingCents && b.itemCount === 3,
+      json({ ...contact, discountCode: "orrin10", items: [{ slug: "razor-oil", qty: 1 }, { slug: "expert-set", qty: 1, color: "Brown" }, { slug: "razor-oil", qty: 1 }] })],
+    ["gửi kèm giá → 400 (giá không bao giờ lấy từ trình duyệt)", "/orders", 400, null, json({ ...contact, items: [{ slug: "razor-oil", qty: 1, price: 1 }] })],
+    ["11 cái 1 món → 400 ô items", "/orders", 400, (b) => b.error.fields.items.includes("Max 10"), json({ ...contact, items: [{ slug: "razor-oil", qty: 11 }] })],
+    ["2 dòng cộng lại 11 cái → 409", "/orders", 409, (b) => b.error.code === "TOO_MANY", json({ ...contact, items: [{ slug: "razor-oil", qty: 6 }, { slug: "razor-oil", qty: 5 }] })],
+    ["món không có → 409 kèm slug", "/orders", 409, (b) => b.error.code === "ITEM_UNAVAILABLE" && b.error.slug === "no-such", json({ ...contact, items: [{ slug: "no-such", qty: 1 }] })],
+    ["món đã xoá (ẩn) → 409", "/orders", 409, (b) => b.error.code === "ITEM_UNAVAILABLE", json({ ...contact, items: [{ slug: createdSlugs[0] ?? "no-such", qty: 1 }] })],
+    ["màu strop lạ → 400", "/orders", 400, (b) => !!b.error.fields.items, json({ ...contact, items: [{ slug: "expert-set", qty: 1, color: "Pink" }] })],
+    ["mã giảm giá sai → 400 ô discountCode, không lưu", "/orders", 400, (b) => !!b.error.fields.discountCode, json({ ...contact, discountCode: "FREE", items: [{ slug: "razor-oil", qty: 1 }] })],
+    ["giỏ trống, thiếu ô, nước lạ → 400 từng ô", "/orders", 400, (b) => !!b.error.fields.items && !!b.error.fields.country && !!b.error.fields.firstName, json({ email: ORDER_EMAIL, country: "Mars", items: [] })],
+  ]) await run(c);
+  const low = (await pool.query("SELECT slug, stock FROM products WHERE is_active AND stock BETWEEN 1 AND 9 ORDER BY stock LIMIT 1")).rows[0];
+  if (low) await run([`mua quá kho (${low.slug}: còn ${low.stock}) → 409 OUT_OF_STOCK`, "/orders", 409, (b) => b.error.code === "OUT_OF_STOCK" && b.error.stock === low.stock, json({ ...contact, items: [{ slug: low.slug, qty: low.stock + 1 }] })]);
+  {
+    const { rows } = await pool.query(`SELECT o.is_sample, o.discount_code, o.customer_name, i.product_name, i.qty, i.color, i.unit_price_cents
+      FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.email = $1 ORDER BY i.id`, [ORDER_EMAIL]);
+    const after = { oil: await price("razor-oil"), expert: await price("expert-set") };
+    const ok = rows.length === 2 && !rows[0].is_sample && rows[0].discount_code === "ORRIN10" && rows[0].customer_name === "Api Buyer"
+      && rows[0].qty === 2 && rows[1].color === "Brown" && rows[1].unit_price_cents === expert.price_cents
+      && after.oil.stock === oil.stock - 2 && after.expert.stock === expert.stock - 1;
+    console.log(`  ${ok ? "✓" : "✗"} đúng 1 đơn thật trong database (gộp dòng trùng, giữ màu), kho đã trừ${ok ? "" : " " + JSON.stringify({ rows, after })}`);
+    ok ? passed++ : failed++;
+  }
+  // Cùng món: dòng "không màu" và dòng "Black" là 1 → gộp 1 dòng trong đơn
+  await run(["không màu + Black cùng món → 201", "/orders", 201, (b) => b.itemCount === 2,
+    json({ ...contact, email: `merge-${ORDER_EMAIL}`, items: [{ slug: "expert-set", qty: 1 }, { slug: "expert-set", qty: 1, color: "Black" }] })]);
+  {
+    const { rows } = await pool.query(`SELECT i.qty, i.color FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.email = $1`, [`merge-${ORDER_EMAIL}`]);
+    const ok = rows.length === 1 && rows[0].qty === 2 && rows[0].color === "Black";
+    console.log(`  ${ok ? "✓" : "✗"} lưu 1 dòng Expert Set × 2, màu Black${ok ? "" : " " + JSON.stringify(rows)}`);
+    ok ? passed++ : failed++;
+  }
+  // 4 đơn cùng lúc, 2 món theo thứ tự ngược nhau: không khoá chéo (trước đây có đơn bị 500)
+  {
+    const both = (reverse) => {
+      const items = [{ slug: "razor-oil", qty: 1 }, { slug: "badger-brush", qty: 1 }];
+      return fetch(base + "/orders", json({ ...contact, email: `race-${ORDER_EMAIL}`, items: reverse ? items.reverse() : items }));
+    };
+    const codes = (await Promise.all([both(false), both(true), both(false), both(true)])).map((r) => r.status);
+    const ok = codes.every((c) => c === 201);
+    console.log(`  ${ok ? "✓" : "✗"} 4 đơn cùng lúc, thứ tự món ngược nhau → đều 201${ok ? "" : " " + codes}`);
+    ok ? passed++ : failed++;
+  }
+  // SEO: robots.txt, sitemap.xml, thẻ chia sẻ đúng món, Host giả không chèn được HTML
+  {
+    // Các đường này do app Express trả (server test ở trên chỉ chuyển /api sang app): chạy app riêng ở cổng ngẫu nhiên
+    const { createApp } = await import("../backend/src/app.js");
+    const site = createApp().listen(0);
+    await new Promise((resolve) => site.once("listening", resolve));
+    const at = (path) => fetch(`http://127.0.0.1:${site.address().port}${path}`).then((r) => r.text());
+    const [robots, sitemap, kit] = await Promise.all([at("/robots.txt"), at("/sitemap.xml"), at("/kit-detail.html?item=razor-oil")]);
+    site.close();
+    const ok = robots.includes("Sitemap: http") && sitemap.includes("kit-detail.html?item=razor-oil") && sitemap.trim().endsWith("</urlset>")
+      && kit.includes("<title>Razor Oil – Orrin</title>") && /og:image" content="http[^"]+og-image\.jpg"/.test(kit);
+    console.log(`  ${ok ? "✓" : "✗"} robots.txt, sitemap.xml, thẻ chia sẻ trang sản phẩm theo ?item=`);
+    ok ? passed++ : failed++;
+  }
+
+  for (const c of [
+    ["học thử: đăng ký mới → 201", "/free-lesson", 201, null, json({ name: "Api", email: ORDER_EMAIL.toUpperCase(), tips: true })],
+    ["học thử: cùng email lần nữa → 200, không trùng", "/free-lesson", 200, null, json({ name: "Api 2", email: ORDER_EMAIL })],
+    ["học thử: email sai → 400", "/free-lesson", 400, (b) => !!b.error.fields.email, json({ name: "A", email: "x" })],
+  ]) await run(c);
+  {
+    const { rows } = await pool.query("SELECT name, tips FROM free_lesson_signups WHERE email = $1", [ORDER_EMAIL]);
+    const ok = rows.length === 1 && rows[0].name === "Api 2" && rows[0].tips === true;
+    console.log(`  ${ok ? "✓" : "✗"} 1 dòng đăng ký, giữ đồng ý nhận tin${ok ? "" : " " + JSON.stringify(rows)}`);
+    ok ? passed++ : failed++;
+  }
+
   // Giới hạn đăng nhập sai: 5 lần / 5 phút. Ở trên đã sai 4 lần (2 lỗi 400 + 2 lỗi 401)
   await run(["sai lần thứ 5 → vẫn 401", "/auth/login", 401, null, json({ email: "nobody@example.com", password: "x" })]);
   await run(["sai lần thứ 6 → 429 khoá tạm", "/auth/login", 429, (b) => b.error.code === "TOO_MANY_REQUESTS" && b.error.message.includes("5 minutes"), json({ email: "nobody@example.com", password: "x" })]);
 } finally {
   await pool.query("DELETE FROM users WHERE email = $1", [TEMP_EMAIL]);
+  // Đơn thử của khách: trả lại kho rồi xoá; xoá lượt đăng ký học thử
+  await pool.query(`UPDATE products p SET stock = p.stock + t.qty
+    FROM (SELECT i.product_id, sum(i.qty)::int AS qty FROM order_items i JOIN orders o ON o.id = i.order_id
+          WHERE o.email = $1 GROUP BY i.product_id) t
+    WHERE t.product_id = p.id`, [ORDER_EMAIL]);
+  for (const extra of [`merge-${ORDER_EMAIL}`, `race-${ORDER_EMAIL}`]) {
+    await pool.query(`UPDATE products p SET stock = p.stock + t.qty
+      FROM (SELECT i.product_id, sum(i.qty)::int AS qty FROM order_items i JOIN orders o ON o.id = i.order_id
+            WHERE o.email = $1 GROUP BY i.product_id) t
+      WHERE t.product_id = p.id`, [extra]);
+    await pool.query("DELETE FROM orders WHERE email = $1", [extra]);
+  }
+  await pool.query("DELETE FROM orders WHERE email = $1", [ORDER_EMAIL]);
+  await pool.query("DELETE FROM free_lesson_signups WHERE email = $1", [ORDER_EMAIL]);
   if (tempOrderId) await pool.query("DELETE FROM orders WHERE id = $1", [tempOrderId]);
   // Dọn sản phẩm thử, rồi mọi ảnh tạo ra trong lúc test mà không sản phẩm nào dùng
   for (const slug of createdSlugs) await pool.query("DELETE FROM products WHERE slug = $1", [slug]);

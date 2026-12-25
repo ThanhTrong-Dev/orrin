@@ -6,6 +6,15 @@
   <title>The Course – Orrin</title>
   <!-- CSS: base → layout → components → riêng trang. Chỉ nạp file trang này dùng, giữ đúng thứ tự -->
   <meta name="description" content="The Orrin course: 10 video lessons from master barbers that take you from your first stroke to a calm daily shaving ritual.">
+  <!-- Thẻ chia sẻ (Facebook, Zalo, X...). og:image: server tự thêm tên miền (backend/src/middleware/share-meta.js) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orrin">
+  <meta property="og:title" content="The Course – Orrin">
+  <meta property="og:description" content="The Orrin course: 10 video lessons from master barbers that take you from your first stroke to a calm daily shaving ritual.">
+  <meta property="og:image" content="/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/images/logo/logo-dark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base/fonts.css">
   <link rel="stylesheet" href="assets/css/base/tokens.css">
@@ -193,7 +202,7 @@
     <!-- LESSONS: video bên trái dính lại khi cuộn (sticky), danh sách 10 bài bên phải -->
     <section class="lessons" id="lessons" aria-labelledby="lessons-title">
       <div class="lessons__video">
-        <img src="assets/images/course/lesson-video.jpg" alt="Straight razor lesson preview">
+        <img loading="lazy" src="assets/images/course/lesson-video.jpg" alt="Straight razor lesson preview">
         <button class="lessons__play" type="button" aria-label="Play lesson">
           <img src="assets/images/icons/play-button.svg" alt="" width="84" height="84">
         </button>
@@ -540,7 +549,7 @@
 
     <!-- CTA: ảnh nền + lớp tối 72%, chữ và 2 nút ở giữa -->
     <section class="cta" aria-labelledby="cta-title">
-      <img class="cta__bg" src="assets/images/stats/stats.jpg" alt="">
+      <img loading="lazy" class="cta__bg" src="assets/images/stats/stats.jpg" alt="">
       <div class="cta__content">
         <div class="cta__titles">
           <h2 class="cta__title" id="cta-title">Start with a Free Lesson Today</h2>
@@ -561,7 +570,7 @@
     <div class="footer__top">
       <div class="footer__brand">
         <a href="#" aria-label="Orrin – back to top">
-          <img src="assets/images/footer/logo-mark.svg" alt="" width="48" height="48">
+          <img loading="lazy" src="assets/images/footer/logo-mark.svg" alt="" width="48" height="48">
         </a>
       </div>
 

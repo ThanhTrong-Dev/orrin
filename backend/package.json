@@ -12,7 +12,8 @@
     "start": "node server.js",
     "db:setup": "node --env-file=.env scripts/db-setup.js",
     "db:seed-build": "node ../database/build-seed.mjs",
-    "db:admin": "node --env-file=.env scripts/create-admin.js"
+    "db:admin": "node --env-file=.env scripts/create-admin.js",
+    "db:migrate": "node --env-file=.env scripts/migrate.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -9,8 +9,17 @@ const base = `http://127.0.0.1:${port}/`;
 const server = serve(root, port);
 const browser = await launch(port + 100);
 
-const CART = (items) => `sessionStorage.setItem("orrin-cart-2", ${JSON.stringify(JSON.stringify(items))});`;
-const ONE_ITEM = [{ name: "Razor Oil", note: "30 ml", price: 12, qty: 1, img: "assets/images/products/razor-oil.jpg" }];
+// Giỏ nằm trong localStorage (chung cho mọi tab) nên mỗi kịch bản bắt đầu bằng giỏ trống.
+// Chỉ làm 1 lần mỗi tab (đánh dấu bằng sessionStorage), chuyển trang trong kịch bản thì giỏ vẫn giữ
+const CART_KEY = "orrin-cart-3";
+const once = (key, code) => `if (!sessionStorage.getItem(${JSON.stringify(key)})) { sessionStorage.setItem(${JSON.stringify(key)}, "1"); ${code} }`;
+const EMPTY_CART = once("e2e-empty", `localStorage.removeItem("${CART_KEY}");`);
+const CART = (items) => once("e2e-cart", `localStorage.setItem("${CART_KEY}", ${JSON.stringify(JSON.stringify(items))});`);
+const ONE_ITEM = [{ slug: "razor-oil", name: "Razor Oil", note: "30 ml", price: 12, qty: 1, img: "assets/images/products/razor-oil.jpg" }];
+
+// Đặt hàng / đăng ký học thử ghi thật vào database: dùng email riêng của lần chạy này,
+// cuối file xoá đơn (trả lại kho) và lượt đăng ký
+const RUN_EMAIL = `e2e-${Date.now().toString(36)}@example.com`;
 
 let passed = 0;
 let failed = 0;
@@ -18,7 +27,7 @@ let failed = 0;
 // Một kịch bản: mở trang rồi chạy lần lượt các bước [mô tả, biểu thức, chờ ms]
 // allowErrors: kịch bản cố ý gây lỗi (giả lập server hỏng) nên lỗi trong console là đúng
 async function scenario(name, { url, width = 1440, height = 900, beforeLoad, allowErrors = false }, steps) {
-  const tab = await openTab(browser, { width, height, beforeLoad });
+  const tab = await openTab(browser, { width, height, beforeLoad: EMPTY_CART + (beforeLoad ?? "") });
   await tab.goto(base + url, 1500);
   console.log(`\n${name}`);
   for (const [label, expr, wait = 400] of steps) {
@@ -70,8 +79,8 @@ await scenario("Course: timeline, bài học, FAQ", { url: "course.html" }, [
 ]);
 
 await scenario("Free lesson: gửi form → thẻ cảm ơn", { url: "free-lesson.html" }, [
-  ["điền và gửi", `const f = document.querySelector("[data-free-form] form"); f.elements.name.value = "An"; f.elements.email.value = "an@mail.com"; if (f.elements.agree) f.elements.agree.checked = true; f.requestSubmit(); return true`],
-  ["form ẩn, thẻ cảm ơn hiện", `return ${$("[data-free-form]")}.hidden && !${$("[data-free-thanks]")}.hidden`],
+  ["điền và gửi", `const f = document.querySelector("[data-free-form] form"); f.elements.name.value = "An"; f.elements.email.value = "${RUN_EMAIL}"; if (f.elements.agree) f.elements.agree.checked = true; f.requestSubmit(); return true`],
+  ["form ẩn, thẻ cảm ơn hiện", `${until(`${$("[data-free-form]")}.hidden`)} return ${$("[data-free-form]")}.hidden && !${$("[data-free-thanks]")}.hidden`],
 ]);
 
 await scenario("Shaving Kits: lọc, sắp xếp, phân trang, giỏ hàng", { url: "shaving-kits.html" }, [
@@ -109,13 +118,19 @@ await scenario("Kit detail: món lẻ (razor-oil)", { url: "kit-detail.html?item
 
 await scenario("Checkout: mã giảm giá, báo lỗi, đặt hàng", { url: "checkout.html", beforeLoad: CART(ONE_ITEM) }, [
   ["hiện đơn hàng", `return !${$(".checkout")}.hidden && document.querySelectorAll(".order__list .cart-line").length === 1 && ${$("[data-order='total']")}.textContent === "$21"`],
-  ["mã sai báo lỗi", `const f = ${$(".order__code")}; f.querySelector("input").value = "abc"; f.requestSubmit(); return ${$(".order__code-msg")}.textContent.includes("isn’t valid")`],
-  ["ORRIN10 giảm 10%", `const f = ${$(".order__code")}; f.querySelector("input").value = "orrin10"; f.requestSubmit(); return !${$("[data-order='off-row']")}.hidden && ${$("[data-order='off']")}.textContent === "−$1.20"`],
+  ["mã sai báo lỗi", `const f = ${$(".order__code")}; f.querySelector("input").value = "abc"; f.requestSubmit(); ${until(`${$(".order__code-msg")}.textContent`)} return ${$(".order__code-msg")}.textContent.includes("isn’t valid")`],
+  ["ORRIN10 giảm 10%", `const f = ${$(".order__code")}; f.querySelector("input").value = "orrin10"; f.requestSubmit(); ${until(`!${$("[data-order='off-row']")}.hidden`)} return !${$("[data-order='off-row']")}.hidden && ${$("[data-order='off']")}.textContent === "−$1.20"`],
   ["gửi form trống → báo lỗi dưới ô", `${$(".checkout__form")}.requestSubmit(); return document.querySelectorAll(".field__error").length > 0 && document.querySelector("[aria-invalid='true']") === document.activeElement`],
   ["chọn PayPal → ẩn ô thẻ", `document.querySelector("[name='payment'][value='paypal']").click(); return ${$(".checkout__card")}.hidden && !${$(".checkout__pay-note")}.hidden`],
   ["chọn Card, gõ số thẻ tự cách", `document.querySelector("[name='payment'][value='card']").click(); const c = ${$(".checkout__form")}.elements.card; c.value = "4242424242424242"; c.dispatchEvent(new Event("input")); return c.value === "4242 4242 4242 4242"`],
-  ["điền đủ và đặt hàng", `const e = ${$(".checkout__form")}.elements; Object.entries({ email: "an@mail.com", first: "An", last: "Tran", address: "1 Main St", city: "Hue", zip: "53000", expiry: "1229", cvc: "123" }).forEach(([k, v]) => { e[k].value = v; e[k].dispatchEvent(new Event("input")); }); ${$(".checkout__form")}.requestSubmit(); return !${$(".checkout-done")}.hidden && ${$("[data-done='name']")}.textContent === "An" && ${$("[data-done='total']")}.textContent === "$19.80"`],
-  ["giỏ đã trống", `return JSON.parse(sessionStorage.getItem("orrin-cart-2")).length === 0`],
+  ["điền đủ và đặt hàng", `const e = ${$(".checkout__form")}.elements; Object.entries({ email: "${RUN_EMAIL}", first: "An", last: "Tran", address: "1 Main St", city: "Hue", zip: "53000", expiry: "1229", cvc: "123" }).forEach(([k, v]) => { e[k].value = v; e[k].dispatchEvent(new Event("input")); }); ${$(".checkout__form")}.requestSubmit(); ${until(`!${$(".checkout-done")}.hidden`)} return !${$(".checkout-done")}.hidden && /^#\\d+$/.test(${$("[data-done='number']")}.textContent) && ${$("[data-done='name']")}.textContent === "An" && ${$("[data-done='total']")}.textContent === "$19.80"`],
+  ["giỏ đã trống", `return JSON.parse(localStorage.getItem("${CART_KEY}")).length === 0`],
+]);
+
+await scenario("Checkout: server tính giá, kho, món không còn bán", { url: "checkout.html", beforeLoad: CART([{ ...ONE_ITEM[0], price: 1 }]) }, [
+  ["giá sửa trong trình duyệt ($1) được đổi lại theo database ($12)", `${until(`${$("[data-order='subtotal']")}.textContent === "$12"`)} return ${$("[data-order='subtotal']")}.textContent === "$12"`],
+  ["món đã xoá trong giỏ → bị bỏ, có báo", `localStorage.setItem("${CART_KEY}", JSON.stringify([{ slug: "no-such-product", name: "Ghost Razor", note: "", price: 5, qty: 1, img: "" }, ...JSON.parse(localStorage.getItem("${CART_KEY}"))])); location.reload(); return true`, 2500],
+  ["báo Ghost Razor đã bị bỏ, còn 1 món", `return ${$(".checkout__error")}.textContent.includes("Ghost Razor") && document.querySelectorAll(".order__list .cart-line").length === 1`],
 ]);
 
 await scenario("Checkout điện thoại: chia 2 bước", { url: "checkout.html", width: 375, height: 800, beforeLoad: CART(ONE_ITEM) }, [
@@ -235,6 +250,20 @@ await scenario("Lesson Player: mở bài theo ?lesson= từ database", { url: "l
 ]);
 
 browser.close();
-server.close();
+
+// Dọn dữ liệu thật mà kịch bản đã tạo: trả lại kho rồi xoá đơn, xoá lượt đăng ký học thử.
+// Làm trước server.close() (hàm đó đóng luôn kết nối database)
+const { pool } = await import("../backend/src/config/db.js");
+try {
+  await pool.query(`UPDATE products p SET stock = p.stock + t.qty
+    FROM (SELECT i.product_id, sum(i.qty)::int AS qty FROM order_items i JOIN orders o ON o.id = i.order_id
+          WHERE o.email = $1 GROUP BY i.product_id) t
+    WHERE t.product_id = p.id`, [RUN_EMAIL]);
+  const { rowCount } = await pool.query("DELETE FROM orders WHERE email = $1", [RUN_EMAIL]);
+  await pool.query("DELETE FROM free_lesson_signups WHERE email = $1", [RUN_EMAIL]);
+  console.log(`\n(đã xoá ${rowCount} đơn thử, trả lại kho)`);
+} finally {
+  server.close();
+}
 console.log(`\n${passed} đạt, ${failed} lỗi`);
 process.exit(failed ? 1 : 0);

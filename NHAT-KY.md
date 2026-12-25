@@ -7,6 +7,19 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ## 2026-12-26
 
+**Làm nốt các giai đoạn (tối 26/12)**
+- Giá Straight Razor đã về $119.
+- Giỏ hàng: đóng tab mở lại vẫn còn; mở 2 tab thì dùng chung 1 giỏ. Giá trong giỏ tự cập nhật theo database khi mở giỏ / vào checkout; món đã xoá hoặc hết hàng tự bị bỏ và có báo.
+- Checkout đặt hàng thật: đơn vào database, server tự tính giá, giảm giá (ORRIN10), phí ship, trừ kho. Sửa giá trong trình duyệt không có tác dụng. Số thẻ không gửi đi đâu. Trang cảm ơn hiện số đơn thật. Đơn hiện ngay trong admin của ông.
+- Form học thử lưu tên + email thật (cùng email gửi lại không bị trùng). Overview đếm số đăng ký thật.
+- SEO: dán link lên Facebook / Zalo sẽ hiện ảnh + tiêu đề; có robots.txt, sitemap.xml; ảnh dưới trang tải khi cuộn tới.
+- Trang 404 có giao diện. README tiếng Anh cho GitHub, file `render.yaml` để đưa lên Render.
+- Chưa làm: gửi email thật (cần đăng ký dịch vụ gửi mail), trang Customers / Free lesson emails trong admin, các link Contact / mạng xã hội / Privacy / Terms (chưa có trang).
+
+**Trước khi push lên GitHub, ông cần quyết**
+1. Font Sequel Sans là font có bản quyền, đang nằm trong git (`frontend/assets/fonts/`). Đưa lên repo công khai là phát tán font. Cách an toàn: thay bằng font miễn phí gần giống, hoặc xoá font khỏi lịch sử git trước khi push.
+2. Repo để công khai hay riêng tư.
+
 **Sửa theo góp ý buổi sáng**
 - "All 27" ở Shaving Kits và "All (30)" ở admin đều đúng: admin đếm cả 3 bộ kit (Sets), lưới Shaving Kits chỉ có món lẻ (27); 3 bộ kit nằm ở khối riêng phía trên.
 - Tự thêm trang khi đầy: đã có từ hôm qua (mỗi trang 9 món, món thứ 28 tự sinh trang 4).

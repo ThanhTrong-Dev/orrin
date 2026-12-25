@@ -25,7 +25,7 @@ Daily log for the user (Vietnamese): [NHAT-KY.md](NHAT-KY.md), newest day on top
 - Font: Sequel Sans on the web (Figma fonts do not matter).
 - Keep button effects. Mobile cards use 12px padding.
 - Code comments in Vietnamese. Files are UTF-8, LF, 2-space indent (Markdown excluded).
-- Cart: `sessionStorage` key `orrin-cart-2`, `cart:change` event, max qty 10, free shipping from $150 (else $9).
+- Cart: `localStorage` key `orrin-cart-3`, items `{ slug, color?, name, note, price, qty, img }`, `cart:change` event, max qty 10, free shipping from $150 (else $9). Prices in the cart are display only: `POST /api/orders` takes slug + qty + color and the server prices everything.
 - Commits: Conventional Commits.
 - JS: one `export function initX()` per feature in `assets/js/modules/`, called from `main.js`; it returns early if its elements are missing. Data only through `services/` (api.js, cart.js). Build DOM with `el()` from `utils/dom.js`, never `innerHTML`.
 - Checks before commit: `node tools/smoke.mjs`, `node tools/e2e.mjs`, `node tools/api.mjs` (need `backend/.env` + `npm install` in `backend/`); for "no visual change" work also style-snapshot before/after + style-compare (expect 0).
@@ -60,4 +60,5 @@ Daily log for the user (Vietnamese): [NHAT-KY.md](NHAT-KY.md), newest day on top
 - 2026-12-26: Phase 11 orders part done: `/api/admin/orders`, `/api/admin/stats`, `PATCH /api/admin/orders/:id` (forward-only status rules, 422 otherwise). Admin money uses prices stored at purchase. `data/*.js` stay (seed source for build-seed.mjs).
 - 2026-12-26: full-site audit fixes committed (`cf9760d`). Page-transition prototype on branch `try/page-transitions` (not merged, waiting for the user). UX proposals and questions for the user in NHAT-KY.md 2026-12-26.
 - 2026-12-26 (user feedback): orders split by `orders.is_sample`. Owner sees only real orders (none until Phase 8 checkout), preview sees only the 23 sample orders (real customer data never shown to the public preview). Overview "this month" = current month in shop time zone (`SHOP_TZ` Asia/Ho_Chi_Minh) for owner, December 2026 for preview. Existing DB migrated with `backend/scripts/migrate-orders-sample.js` (one-off, safe to rerun). Page transitions merged into `main` (+ `assets/js/view-transition.js` in every `<head>` swallows aborted-transition errors). Sections fade up on scroll (`scroll-fade.js`, `components/scroll-fade.css`).
+- 2026-12-26: Phases 7, 8 done (cart in localStorage, real orders via `POST /api/orders`, stock decremented), Phase 12 sign-up saving done (no email sending yet), Phase 4 SEO part done (OG tags, robots/sitemap, lazy images), README + render.yaml + 404 page. DB changes via `npm run db:migrate`. e2e/api create real orders with a per-run email and delete them (restoring stock).
 - Before going public: `fonts/` holds licensed Sequel Sans; decide whether to keep it out of the repo.

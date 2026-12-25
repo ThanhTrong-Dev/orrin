@@ -760,7 +760,10 @@ Vai trò từng phần:
   - **2026-12-24, rà toàn bộ front-end trước back-end:** 20 địa chỉ × 6 bề rộng (1440/1280/1024/768/375/320) đều không lỗi JS, link chết, 404, id trùng, ảnh thiếu alt; code không dùng `innerHTML`, không màu cứng, LF, không BOM. Sửa: `<title>` mặc định của `admin-product.html` thành "New product"; `.lp-tabs` cuộn ngang ở mọi bề rộng (trước chỉ ≤ 767, nên 768–900px bị tràn).
   - **Ảnh không còn dùng ở đâu (ông duyệt, đã xoá 2026-12-24):** `course/marco.jpg`, `testimonials/testimonial-2.jpg`, `guarantee/train.jpg`, `curriculum/step-1.jpg`, `step-2.jpg`, `step-6.jpg`. (Đã sửa: `shop/razor-large.png`, `shop/brushes.jpg`, `course/nadia.jpg` vẫn đang dùng ở Shaving Kits, Kit detail, Free lesson nên **giữ lại**.)
 
-### ☐ Giai đoạn 4: HTML, SEO, nav/footer
+### ◐ Giai đoạn 4: HTML, SEO, nav/footer (phần SEO xong 2026-12-26)
+
+> **Đã làm 2026-12-26:** thẻ Open Graph + Twitter ở 6 trang công khai, ảnh `assets/images/og-image.jpg` (1200×630, chụp phần đầu trang chủ); `noindex` cho checkout / login / lesson (admin có sẵn); server tự thêm tên miền vào og:image (`middleware/share-meta.js`, theo `SITE_URL` hoặc địa chỉ đang gọi); `/robots.txt` + `/sitemap.xml` tạo lúc chạy (đủ trang sản phẩm); `loading="lazy"` cho 20 ảnh dưới màn hình đầu; tiêu đề trang chủ "Orrin – Straight Razor Shaving Course & Kits". **Chưa làm (chờ ông):** các link `href="#"` (Contact, mạng xã hội, Privacy, Terms) chưa có trang; `width/height` cho ảnh (dễ làm méo, để sau).
+
 - **Mục tiêu:** HTML sạch, đồng bộ, đủ thẻ SEO.
 - **Việc làm:**
   - Thêm Open Graph và ảnh `og-image.jpg` (1200×630).
@@ -834,7 +837,10 @@ Vai trò từng phần:
   - `?category=abc` trả 400.
 - **Commit:** `feat(products): serve products from API`
 
-### ☐ Giai đoạn 7: Giỏ hàng
+### ☑ Giai đoạn 7: Giỏ hàng (xong 2026-12-26, khác kế hoạch)
+
+> **Đã làm:** giỏ vẫn ở trình duyệt nhưng chuyển sang `localStorage` (key `orrin-cart-3`): đóng tab mở lại vẫn còn, nhiều tab dùng chung 1 giỏ (sự kiện `storage`). Mỗi món có `slug` (+ `color` nếu chọn màu strop). Mở giỏ / vào checkout thì lấy giá, tên mới nhất từ database, bỏ món đã xoá / hết hàng (`refreshCart`). **Khác kế hoạch 3.2:** không lưu giỏ lên server, vì mỗi khách vào xem sẽ sinh 1 phiên + 1 dòng database (tốn gói Neon miễn phí, thêm cookie cho mọi người). Server vẫn là bên quyết định lúc đặt hàng (giá, tối đa 10, kho).
+
 - **Việc làm:**
   - Viết endpoint 3.2; `cart.js` chuyển từ `sessionStorage` sang API.
   - Giữ nguyên drawer, giới hạn 10 cái, Buy now.
@@ -844,7 +850,10 @@ Vai trò từng phần:
   - Thêm cái thứ 11 thì server trả 409 và web báo "Max 10 in cart".
 - **Commit:** `feat(cart): persist cart on server`
 
-### ☐ Giai đoạn 8: Checkout và đơn hàng
+### ☑ Giai đoạn 8: Checkout và đơn hàng (xong 2026-12-26)
+
+> **Đã làm:** `POST /api/orders` (chỉ nhận slug + số lượng + màu; gửi kèm giá → 400), gộp dòng trùng, tối đa 10 / món, kiểm tra món còn bán + đủ kho, mã giảm giá từ bảng `discount_codes`, ship $9 dưới $150 (tính trên tiền hàng trước giảm, giống front-end), trừ kho có điều kiện trong 1 transaction (2 người mua món cuối cùng lúc → người sau 409). Lỗi: 400 từng ô, 409 `ITEM_UNAVAILABLE` / `OUT_OF_STOCK` / `TOO_MANY` kèm slug để trang checkout tự sửa giỏ. `POST /api/discounts/validate`. Mỗi IP tối đa 10 đơn thành công / 15 phút. Thông tin thẻ chỉ kiểm tra trên trang, không gửi. Trang cảm ơn hiện số đơn thật + tiền do server tính. Đơn mới là đơn thật (`is_sample = false`) nên hiện ngay ở admin của chủ shop. Test: `tools/api.mjs` (mục "Khách đặt hàng"), `tools/e2e.mjs` dùng email riêng mỗi lần chạy rồi xoá đơn + trả kho.
+
 - **Việc làm:**
   - Viết endpoint 3.3: validate ở server, tính tiền ở server, tạo đơn trong một transaction (gói nhiều lệnh SQL, lỗi giữa chừng thì huỷ hết), xoá giỏ.
   - Trang thành công hiện mã đơn. Thêm dòng "Demo, no real payment".
@@ -883,7 +892,7 @@ Vai trò từng phần:
   - Database chỉ có `password_hash`, không có mật khẩu gốc.
 - **Commit:** `feat(auth): register, login, logout`
 
-### ☐ Giai đoạn 10: Lesson Player (giao diện demo)
+### ☑ Giai đoạn 10: Lesson Player (giao diện demo, xong 2026-12-24)
 
 > Cập nhật 2026-12-23: chỉ làm giao diện theo Figma với dữ liệu mẫu, không có video, không lưu tiến độ.
 
@@ -930,10 +939,16 @@ Vai trò từng phần:
   - Database không đổi sau khi chạy hết test ở chế độ xem thử, kể cả gửi request thẳng tới API (so số dòng và nội dung các bảng trước/sau).
   - Có test tự động cho mọi luật ở mục 3.6.1, kể cả đổi trạng thái đơn sai chiều.
 
-### ☐ Giai đoạn 12 (tuỳ chọn): Form free lesson và email
+### ◐ Giai đoạn 12 (tuỳ chọn): Form free lesson và email (phần lưu đăng ký xong 2026-12-26)
+
+> **Đã làm:** `POST /api/free-lesson` lưu tên, email, đồng ý nhận tin vào `free_lesson_signups` (email không trùng: gửi lại thì cập nhật). Overview của chủ shop đếm lượt đăng ký thật trong tháng. **Chưa làm:** gửi email (bài học, xác nhận đơn) — cần dịch vụ gửi mail (vd Resend, gói miễn phí) và tên miền; trang admin "Free lesson emails" / "Customers" vẫn báo "sắp có".
+
 - **Việc làm:** lưu đăng ký vào `free_lesson_signups`; gửi email bài học, kèm quên mật khẩu, bằng Resend nếu bạn muốn (Q12).
 
-### ☐ Giai đoạn cuối: README, deploy, kiểm tra tổng thể
+### ◐ Giai đoạn cuối: README, deploy, kiểm tra tổng thể (chuẩn bị xong 2026-12-26)
+
+> **Đã làm:** `README.md` (tiếng Anh, cho người xem GitHub), `render.yaml` (Render Blueprint: `NODE_ENV=production`, `SESSION_SECRET` tự sinh, `DATABASE_URL` + `SITE_URL` tự dán), `npm run db:migrate` (cập nhật database đang chạy, không xoá dữ liệu), trang `404.html` (server trả cho mọi trang không có). **Còn lại (cần ông):** quyết font Sequel Sans (có bản quyền, đang nằm trong lịch sử git), tạo repo GitHub + push, tạo service trên Render, chạy lại checklist trên link thật.
+
 - **Việc làm:**
   - README tiếng Anh gồm: giới thiệu, ảnh chụp, link demo, tài khoản demo, công nghệ, tính năng, cách chạy ở máy, cấu trúc thư mục, những gì đã học.
   - Deploy: Render (back-end, phục vụ luôn front-end) + Neon (database).

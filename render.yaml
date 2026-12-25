@@ -1,0 +1,21 @@
+# Render Blueprint: Render đọc file này để tạo web service (Dashboard → New → Blueprint).
+# Database dùng Neon (không tạo ở Render). Các giá trị sync: false phải tự dán vào Dashboard.
+services:
+  - type: web
+    name: orrin
+    runtime: node
+    plan: free
+    region: singapore
+    # Không đặt rootDir: server cần cả thư mục frontend/ bên cạnh backend/
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SITE_URL
+        sync: false

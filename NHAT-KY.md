@@ -5,6 +5,25 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ---
 
+## 2026-12-26
+
+**Giai đoạn 11, phần sản phẩm: chủ shop thêm / sửa / xoá thật (chưa commit)**
+- Đăng nhập bằng tài khoản chủ shop thì nút Save, Delete trong admin lưu thật vào database: thêm món mới (có ảnh), sửa giá, kho, tên..., xoá.
+- Xoá thì món bị ẩn khỏi cửa hàng chứ không mất hẳn, để đơn hàng cũ vẫn còn tên món. Trước khi xoá có hỏi lại.
+- Ảnh tải lên lưu ngay trong database (tối đa 2 MB, JPG/PNG, ít nhất 800 × 800). Server tự đọc file để chắc đó là ảnh thật, không chỉ tin đuôi file.
+- "View as store owner": vẫn bấm được mọi nút. Server kiểm tra đủ mọi luật như chủ shop thật, nhập sai thì báo lỗi đúng ô, nhập đúng thì báo "everything checks out, but changes are not saved". Có 2 lớp chặn ghi, test đã so database trước và sau: không đổi gì.
+- Sửa thêm 1 lỗi cũ: chạy qua server thì khung xem trước ảnh vừa chọn không hiện (bị lớp bảo mật chặn). Giờ đã hiện.
+- Chưa làm: phần đơn hàng của admin.
+
+**Sửa theo góp ý của ông**
+- Trang Shaving Kits giờ khớp database: sửa giá, thêm, xoá ở admin là cửa hàng đổi theo (số món, giá, nhãn, hết hàng). Ảnh thẻ vẫn đúng Figma, trừ món ông tự tải ảnh lên. Giá các bộ kit ở Home, Course cũng lấy từ database.
+- Ảnh tải lên bị "mất" khi mở bằng Live Server: ảnh vẫn còn trong database, chỉ là trình duyệt chặn hiện vì khác cổng. Đã sửa.
+- Nút View store trong admin giờ mở trang Shaving Kits.
+- Đăng nhập chủ shop được nhớ 30 ngày. Chữ "Log in" trên nav đổi thành tên tài khoản, bấm vào là vào admin luôn; mở trang Log in khi đã đăng nhập cũng vào thẳng admin.
+- Giá lẻ hiện đủ 2 số ($36.50 thay vì $36.5).
+
+---
+
 ## 2026-12-25
 
 **Giai đoạn 5: dựng server và database (chưa commit)**

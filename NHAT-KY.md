@@ -30,7 +30,7 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 **Giai đoạn 9: đăng nhập chủ shop thật (xong)**
 - Trang Log in giờ đăng nhập thật bằng tài khoản chủ shop của ông. Sai email hay sai mật khẩu đều báo cùng một câu, để người lạ không dò được email nào có tài khoản.
-- Sai 5 lần trong 15 phút thì bị khoá tạm 15 phút.
+- Sai 5 lần trong 5 phút thì bị khoá tạm 5 phút (ông chọn 5 phút).
 - "View as store owner": vào admin ở chế độ xem thử, có dải vàng "Preview mode" trên đầu trang, bấm gì cũng không lưu. "View as student": vào khoá học.
 - Chưa đăng nhập mà mở trang admin thì bị chuyển về Log in, đăng nhập xong quay lại đúng trang đang mở.
 - Log out ở trang admin: đăng xuất thật.

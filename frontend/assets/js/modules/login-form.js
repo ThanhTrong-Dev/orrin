@@ -1,7 +1,7 @@
 /* ==========================================================
    TRANG LOG IN (login.html)
    - Form: đăng nhập chủ shop thật (server kiểm tra mật khẩu). Đúng thì vào trang admin
-     (hoặc trang admin đang mở dở, ?next=...). Sai 5 lần trong 15 phút thì server khoá tạm.
+     (hoặc trang admin đang mở dở, ?next=...). Sai 5 lần trong 5 phút thì server khoá tạm 5 phút.
    - 2 nút xem thử: server tạo phiên xem thử rồi mới chuyển trang
      ("View as store owner" → admin chỉ đọc, "View as student" → khoá học).
    ========================================================== */

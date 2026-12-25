@@ -102,9 +102,9 @@ try {
   await pool.query("DELETE FROM users WHERE email = $1", [TEMP_EMAIL]);
   await run(["tài khoản bị xoá → phiên hết hiệu lực (401)", "/auth/me", 401], jar);
 
-  // Giới hạn đăng nhập sai: 5 lần / 15 phút. Ở trên đã sai 4 lần (2 lỗi 400 + 2 lỗi 401)
+  // Giới hạn đăng nhập sai: 5 lần / 5 phút. Ở trên đã sai 4 lần (2 lỗi 400 + 2 lỗi 401)
   await run(["sai lần thứ 5 → vẫn 401", "/auth/login", 401, null, json({ email: "nobody@example.com", password: "x" })]);
-  await run(["sai lần thứ 6 → 429 khoá tạm", "/auth/login", 429, (b) => b.error.code === "TOO_MANY_REQUESTS", json({ email: "nobody@example.com", password: "x" })]);
+  await run(["sai lần thứ 6 → 429 khoá tạm", "/auth/login", 429, (b) => b.error.code === "TOO_MANY_REQUESTS" && b.error.message.includes("5 minutes"), json({ email: "nobody@example.com", password: "x" })]);
 } finally {
   await pool.query("DELETE FROM users WHERE email = $1", [TEMP_EMAIL]);
 }

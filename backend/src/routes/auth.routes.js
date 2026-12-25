@@ -8,14 +8,15 @@ import { HttpError } from "../utils/http-error.js";
 
 const tooMany = (message) => (req, res, next) => next(new HttpError(429, "TOO_MANY_REQUESTS", message));
 
-// Sai 5 lần trong 15 phút (mỗi IP) thì lần thứ 6 bị chặn. Đăng nhập đúng không bị tính.
+// Sai 5 lần trong 5 phút (mỗi IP) thì lần thứ 6 bị chặn, tới khi hết 5 phút. Đăng nhập đúng không bị tính.
+// (ông chọn 5 phút, 2026-12-25: đủ chặn đoán mật khẩu tự động, chủ shop gõ nhầm không phải chờ lâu)
 const loginLimit = rateLimit({
-  windowMs: 15 * 60 * 1000,
+  windowMs: 5 * 60 * 1000,
   limit: 5,
   skipSuccessfulRequests: true,
   standardHeaders: "draft-8",
   legacyHeaders: false,
-  handler: tooMany("Too many attempts. Please wait 15 minutes and try again."),
+  handler: tooMany("Too many attempts. Please wait 5 minutes and try again."),
 });
 
 // Nút xem thử: chặn bấm liên tục để tạo hàng loạt phiên

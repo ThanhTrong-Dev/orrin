@@ -33,3 +33,52 @@ body.page-light {
   background: var(--cream);
   color: var(--dark);
 }
+
+/* ---------------------------------------------------------
+   THỬ NGHIỆM (nhánh try/page-transitions): chuyển trang mượt
+   Cross-document View Transitions: chỉ CSS, không cần JS / framework.
+   Chrome / Edge 126+, Safari 18.2+; Firefox chưa hỗ trợ → tải trang như cũ.
+   --------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+/* Thanh nav và menu admin đứng yên, chỉ nội dung đổi */
+.nav {
+  view-transition-name: site-nav;
+}
+
+.admin-side {
+  view-transition-name: admin-side;
+}
+
+/* Trang cũ mờ đi nhanh, trang mới hiện lên + trượt nhẹ từ dưới */
+::view-transition-old(root) {
+  animation: 180ms ease-out both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Người dùng bật "giảm chuyển động" trong máy: không có hiệu ứng */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* Bấm link trong trang (#tools, #pricing...) thì cuộn mượt thay vì nhảy */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

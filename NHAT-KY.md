@@ -28,7 +28,16 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 - Đã tạo tài khoản chủ shop, mật khẩu lưu dạng mã hoá.
 - Rà kỹ trước khi commit: sửa 1 lỗi (gửi dữ liệu quá lớn trả "lỗi server" thay vì "dữ liệu quá lớn"). Mọi bộ kiểm tra đều qua.
 
+**Giai đoạn 9: đăng nhập chủ shop thật (xong)**
+- Trang Log in giờ đăng nhập thật bằng tài khoản chủ shop của ông. Sai email hay sai mật khẩu đều báo cùng một câu, để người lạ không dò được email nào có tài khoản.
+- Sai 5 lần trong 15 phút thì bị khoá tạm 15 phút.
+- "View as store owner": vào admin ở chế độ xem thử, có dải vàng "Preview mode" trên đầu trang, bấm gì cũng không lưu. "View as student": vào khoá học.
+- Chưa đăng nhập mà mở trang admin thì bị chuyển về Log in, đăng nhập xong quay lại đúng trang đang mở.
+- Log out ở trang admin: đăng xuất thật.
+- Chưa làm: nút Save / Delete trong admin vẫn chỉ báo "Preview mode", kể cả khi ông đăng nhập thật. Lưu thật là việc tiếp theo (Giai đoạn 11).
+
 ### Việc của ông
+- Đăng nhập thử bằng tài khoản của ông ở http://localhost:3000/login.html (nhớ bật server).
 - Xoá giá trị `ADMIN_PASSWORD` trong `backend/.env` (tài khoản đã tạo xong).
 - Duyệt để làm Giai đoạn 6: web lấy sản phẩm từ database.
 

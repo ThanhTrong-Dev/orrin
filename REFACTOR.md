@@ -853,7 +853,23 @@ Vai trò từng phần:
   - Dữ liệu sai trả 400 kèm lỗi từng ô.
 - **Commit:** `feat(orders): create demo orders`
 
-### ☐ Giai đoạn 9: Đăng nhập admin + chế độ xem thử
+### ☑ Giai đoạn 9: Đăng nhập admin + chế độ xem thử (xong 2026-12-25)
+
+> **Kết quả thực tế** (làm trước Giai đoạn 7–8 theo ý ông: quản lý sản phẩm trước, giỏ hàng sau):
+> - **Phiên:** `express-session` + `connect-pg-simple` (bảng `session`, đã thêm vào `schema.sql` và tạo riêng trên Neon, không chạy lại `db:setup`). Cookie `orrin.sid`: httpOnly, sameSite lax, secure khi production, hết hạn sau 8 giờ không dùng (rolling). `SESSION_SECRET` (48 byte ngẫu nhiên) trong `.env`; `.env.example` có cách tạo. Production bật `trust proxy`.
+> - **API** (`routes/auth.routes.js` → `controllers/auth.controller.js`, `repositories/users.repository.js`, `validators/auth.js`):
+>   - `POST /api/auth/login` `{ email, password }` → `{ mode: "owner", canSave: true, user }`. Sai email hay sai mật khẩu đều 401 "Email or password is incorrect."; email không có vẫn so bcrypt với mã băm giả (thời gian như nhau). Chỉ `role = 'admin'` đăng nhập được.
+>   - `POST /api/auth/preview` `{ role: "owner" | "student" }` → phiên `preview-owner` / `preview-student` (`canSave: false`).
+>   - `POST /api/auth/logout` → 204, xoá phiên + cookie. `GET /api/auth/me` → phiên hiện tại hoặc 401; tài khoản bị xoá / hạ quyền thì phiên hết hiệu lực.
+>   - Đăng nhập / vào xem thử đều đổi mã phiên (`regenerate`, chống cố định phiên).
+>   - Giới hạn: sai 5 lần / 15 phút / IP → lần 6 bị 429 (`express-rate-limit`, đăng nhập đúng không tính); xem thử 30 lần / 15 phút.
+>   - Lệnh ghi vào `/api` bắt buộc `Content-Type: application/json` (`middleware/json-only.js`, 415 nếu sai): form của trang lạ không gửi được → thêm lớp chống CSRF ngoài sameSite.
+>   - Sẵn cho Giai đoạn 11: `middleware/auth.js` có `requireAdmin` (owner + preview-owner) và `previewGuard(req, wouldSave)` → 403 `PREVIEW_READ_ONLY` kèm `wouldSave`.
+> - **Front-end:** `login-form.js` gọi server thật (đúng → `?next=` nếu là trang admin của web, không thì `admin.html`; sai → báo lỗi, xoá ô mật khẩu). 2 nút xem thử vẫn là link (tắt JS vẫn đi được), có JS thì xin phiên trước; xem thử chủ shop về đúng trang `?next=`. `admin-shell.js` kiểm tra phiên trước: không phải owner / preview-owner → `login.html?next=...`; xem thử → dải `.admin-preview` (CSS trong `components/admin.css`, màu `--lime-pastel`); "Log out" huỷ phiên rồi về Log in. Trang admin giấu `<main>` tới khi kiểm tra xong (`page-loading.js data-always`). Live Server: `api.js` gọi `127.0.0.1:3000` khi trang mở ở `127.0.0.1:5500` (cùng site → cookie đi kèm), `dev-cors.js` cho credentials + preflight POST.
+> - **Chưa đổi:** nút Save / Delete / đổi trạng thái trong admin vẫn chỉ báo "Preview mode" cho mọi phiên, kể cả chủ shop thật. Ghi thật làm ở Giai đoạn 11.
+> - **Công cụ:** `previewOwner()` trong `tools/lib/browser.mjs` (smoke, style-snapshot, e2e dùng). e2e thêm 15 bài (chưa đăng nhập bị chuyển, xem thử học viên / chủ shop, `?next=` an toàn, đăng xuất): 105 đạt. `tools/api.mjs` thêm 18 bài đăng nhập (tạo tài khoản tạm mật khẩu ngẫu nhiên, xoá trong `finally`): 40 đạt.
+> - **Kiểm tra:** smoke sạch; rà 20 địa chỉ × 6 bề rộng (có trang admin trong phiên xem thử) sạch; thử qua Live Server giả lập: chuyển về Log in → xem thử → đăng xuất đúng.
+
 
 > Cập nhật 2026-12-23: làm `login.html` theo Figma (Welcome Back + 2 nút xem thử). Phần đăng ký học viên tạm gác. Các mục bên dưới giữ để tham khảo khi bạn quyết.
 

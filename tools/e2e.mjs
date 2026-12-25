@@ -207,6 +207,8 @@ await scenario("Admin Orders: lọc, chọn đơn", { url: "admin-orders.html?or
   ["bấm đơn shipping → nút Mark as delivered", `document.querySelector("[data-orders-rows] .admin-order-open").click(); return ${$("[data-order-next] .btn-lime__label")}.textContent === "Mark as delivered" && location.search === "?order=1046"`],
   ["đơn dưới $150 tính ship $9", `document.querySelector('[data-status="all"]').click(); [...document.querySelectorAll(".admin-order-open")].find((b) => b.textContent === "#1037").click(); return ${$("[data-order-shipping]")}.textContent === "$9" && ${$("[data-order-total]")}.textContent === "$63"`],
   ["đơn đã giao: ẩn nút đổi trạng thái + huỷ", `return ${$("[data-order-next]")}.hidden && ${$("[data-order-cancel]")}.hidden`],
+  ["xem thử: Mark as shipping → server kiểm tra, báo không lưu", `[...document.querySelectorAll(".admin-order-open")].find((b) => b.textContent === "#1048").click(); ${click("[data-order-next]")} ${until(toastIs("Preview mode"))} return ${toastIs("Preview mode: changes are not saved. Order #1048 is still")} && ${$("[data-order-status]")}.textContent === "New"`],
+  ["xem thử: Cancel order → báo không huỷ", `${click("[data-order-cancel]")} ${until(`${$("[data-admin-toast]")}.textContent.includes("not cancelled")`)} return ${$("[data-admin-toast]")}.textContent.includes("#1048 was not cancelled")`],
 ]);
 
 await scenario("Log out: huỷ phiên ở server", { url: "admin.html" }, [

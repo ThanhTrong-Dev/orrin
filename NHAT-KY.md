@@ -15,6 +15,11 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 - Sửa thêm 1 lỗi cũ: chạy qua server thì khung xem trước ảnh vừa chọn không hiện (bị lớp bảo mật chặn). Giờ đã hiện.
 - Chưa làm: phần đơn hàng của admin.
 
+**Giai đoạn 11, phần đơn hàng (xong, đã commit)**
+- Trang Orders: chủ shop bấm "Mark as shipping / delivered", "Cancel order" là lưu thật. Đổi sai thứ tự (vd đơn đã giao mà huỷ) server không cho.
+- Đơn cũ giữ đúng giá lúc mua: ông đổi giá Straight Razor thành $29 làm Overview tụt còn $4,182, giờ về lại $4,812 đúng như Figma.
+- Số "Free lesson sign-ups" 148 vẫn là số mẫu, vì form học thử chưa lưu thật.
+
 **Sửa theo góp ý của ông**
 - Trang Shaving Kits giờ khớp database: sửa giá, thêm, xoá ở admin là cửa hàng đổi theo (số món, giá, nhãn, hết hàng). Ảnh thẻ vẫn đúng Figma, trừ món ông tự tải ảnh lên. Giá các bộ kit ở Home, Course cũng lấy từ database.
 - Ảnh tải lên bị "mất" khi mở bằng Live Server: ảnh vẫn còn trong database, chỉ là trình duyệt chặn hiện vì khác cổng. Đã sửa.

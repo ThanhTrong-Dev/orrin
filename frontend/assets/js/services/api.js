@@ -4,12 +4,12 @@
      đang dùng (giá theo đô, ảnh img / alt...), nên module không phải sửa.
    - Admin sản phẩm: đọc (gồm cả món đã ẩn), thêm, sửa, xoá qua /api/admin (cần phiên admin).
      Phiên xem thử: server kiểm tra đủ luật rồi trả lỗi PREVIEW_READ_ONLY, không lưu.
-   - Đơn hàng, số liệu admin: vẫn đọc data/orders.js (Giai đoạn 11, phần đơn hàng).
+   - Đơn hàng, số liệu admin: /api/admin/orders, /api/admin/stats (cần phiên admin). Tiền trong đơn
+     là giá lúc mua (server lưu), đổi giá sản phẩm sau này không làm đổi đơn cũ.
    - Tài khoản: đăng nhập chủ shop, phiên xem thử, đăng xuất (cookie httpOnly do server giữ).
    Mở bằng Live Server (cổng 5500) thì gọi server cổng 3000 cùng tên máy (127.0.0.1 → 127.0.0.1:3000),
    để trình duyệt coi là cùng site và gửi kèm cookie đăng nhập.
    ========================================================== */
-import { ORDERS, HISTORY } from "../data/orders.js";
 
 const API = location.port === "5500" ? `${location.protocol}//${location.hostname}:3000/api` : "/api";
 
@@ -107,14 +107,57 @@ export async function getCourse() {
   };
 }
 
-// Đơn hàng (trang admin), mới nhất trước
-export async function getOrders() {
-  return ORDERS;
+const dollars = (cents) => cents / 100;
+
+// Đơn hàng (trang admin), mới nhất trước. items: tên + giá lúc mua.
+// Mỗi trang chỉ gọi 1 lần (khung admin đếm đơn mới + trang Orders / Overview dùng chung)
+let ordersPromise;
+export function getOrders() {
+  ordersPromise ??= request("/admin/orders").then(({ items }) => items.map(toOrder));
+  return ordersPromise;
 }
 
-// Số liệu các tháng trước: biểu đồ doanh thu + so sánh với tháng 11
+function toOrder(o) {
+  return {
+    id: o.id,
+    date: o.createdAt,
+    status: o.status,
+    name: o.customer.name,
+    email: o.customer.email,
+    address: o.customer.address,
+    items: o.items.map((i) => ({
+      slug: i.slug,
+      name: i.name,
+      category: i.category,
+      img: imageSrc(i.imageUrl),
+      qty: i.qty,
+      price: dollars(i.unitPriceCents),
+      amount: dollars(i.unitPriceCents * i.qty),
+    })),
+    subtotal: dollars(o.subtotalCents),
+    discount: dollars(o.discountCents),
+    shipping: dollars(o.shippingCents),
+    total: dollars(o.totalCents),
+  };
+}
+
+// Lượt đăng ký học thử tháng này: form Free lesson chưa lưu thật (Giai đoạn 12), tạm dùng số Figma
+const DEMO_SIGNUPS = 148;
+
+// Số liệu các tháng trước: biểu đồ doanh thu + so sánh với tháng trước
 export async function getSalesHistory() {
-  return HISTORY;
+  const { months } = await request("/admin/stats");
+  const last = months.at(-1);
+  return {
+    months: months.map((m) => ({ label: m.label, name: m.name, kits: dollars(m.kitsCents), tools: dollars(m.toolsCents) })),
+    november: { revenue: dollars(last.kitsCents + last.toolsCents), orders: last.orders, signups: last.signups },
+    signups: DEMO_SIGNUPS,
+  };
+}
+
+// Đổi trạng thái đơn: "shipping" | "delivered" | "cancelled"
+export function setOrderStatus(id, status) {
+  return request(`/admin/orders/${id}`, { method: "PATCH", body: { status } });
 }
 
 /* --- Admin sản phẩm ---

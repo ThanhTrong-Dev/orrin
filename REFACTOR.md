@@ -890,7 +890,16 @@ Vai trò từng phần:
 - **Việc làm:** viết endpoint 3.5; thêm `account.html` gồm khóa học, tiến độ, đơn đã đặt.
 - **Định nghĩa hoàn thành:** mua bộ kit thì thấy khóa học; đánh dấu bài đã xem thì tải lại trang vẫn còn; người khác không xem được (403).
 
-### ◐ Giai đoạn 11: Dashboard admin (phần sản phẩm xong 2026-12-26, chưa commit; phần đơn hàng còn lại)
+### ☑ Giai đoạn 11: Dashboard admin (sản phẩm + đơn hàng xong 2026-12-26)
+
+> **Kết quả thực tế, phần đơn hàng:**
+> - `GET /api/admin/orders` (mọi đơn, mới nhất trước, món kèm tên + giá lúc mua từ `order_items`, địa chỉ ghép sẵn), `GET /api/admin/stats` (các tháng trước từ `monthly_sales`, tên tháng tạo trong SQL để khỏi lệch múi giờ), `PATCH /api/admin/orders/:id` `{ status }`.
+> - Luật đổi trạng thái (khớp nút trên trang): `new → shipping | cancelled`, `shipping → delivered | cancelled`; `delivered`, `cancelled` là cuối. Sai chiều → `422 INVALID_STATUS_TRANSITION` kèm `current`, `allowed`. Ghi có điều kiện trạng thái cũ (2 người đổi cùng lúc → `409 ORDER_CHANGED`). Xem thử → `PREVIEW_READ_ONLY` + `wouldSave`.
+> - Front-end: Overview / Orders tính tiền theo giá lúc mua (đổi giá sản phẩm không còn làm đổi doanh thu cũ: Overview về lại $4,812). Orders: chủ shop đổi trạng thái thật (huỷ hỏi xác nhận), số trên chip / badge đơn mới cập nhật ngay. Lượt đăng ký học thử tháng này vẫn là số demo 148 (form Free lesson chưa lưu, Giai đoạn 12).
+> - `data/orders.js`, `data/products.js`, `data/lessons.js`: front-end không dùng nữa nhưng `database/build-seed.mjs` dùng làm nguồn dữ liệu mẫu, nên giữ lại.
+> - Test: api thêm 13 bài đơn hàng (đơn tạm cho phần chủ shop, xoá trong `finally`; so md5 bảng orders trước / sau xem thử); e2e thêm 2 bài xem thử ở Orders; thử luồng chủ shop thật trong trình duyệt: đạt, dọn sạch.
+
+#### Phần sản phẩm
 
 > **Kết quả thực tế, phần sản phẩm:**
 > - **API** (`routes/admin.routes.js`, `requireAdmin` cho mọi đường): `GET /api/admin/products` (mọi món, kể cả đã ẩn, có `hidden`), `POST /api/admin/products` → 201, `PATCH /api/admin/products/:slug` → 200, `DELETE /api/admin/products/:slug` → ẩn (`is_active = false`). Ảnh công khai: `GET /api/images/:id` (cache 1 năm, immutable).

@@ -2,20 +2,21 @@
    ADMIN ORDERS (admin-orders.html)
    - Chip lọc theo trạng thái (chỉ chọn 1), kèm số đơn
    - Bấm 1 dòng: hiện chi tiết bên phải, đường dẫn thành ?order=<số>
-   - Nút theo trạng thái: New → "Mark as shipping", Shipping → "Mark as delivered".
-     Đổi trạng thái / huỷ đơn: bản xem thử nên chỉ báo "Preview mode"
+   - Nút theo trạng thái: New → "Mark as shipping", Shipping → "Mark as delivered", Cancel order.
+     Chủ shop thật: lưu vào database (huỷ đơn hỏi xác nhận). Xem thử: server kiểm tra luật rồi báo không lưu
    ========================================================== */
-import { getOrders, getAdminProducts } from "../services/api.js";
+import { getOrders, setOrderStatus } from "../services/api.js";
 import { el } from "../utils/dom.js";
-import { ORDER_STATUS, PREVIEW_NOTE, longDate, orderNames, orderTotals, shortDate, tag, toast, usd } from "../utils/admin.js";
+import { ORDER_STATUS, PREVIEW_NOTE, isOwner, longDate, orderNames, orderTotals, shortDate, tag, toast, usd } from "../utils/admin.js";
 
 const NEXT_STEP = { new: "Mark as shipping", shipping: "Mark as delivered" };
+const NEXT_STATUS = { new: "shipping", shipping: "delivered" };
 
 export async function initAdminOrders() {
   const body = document.querySelector("[data-orders-rows]");
   if (!body) return;
 
-  const [orders, products] = await Promise.all([getOrders(), getAdminProducts()]);
+  const orders = await getOrders();
   const chips = document.querySelector("[data-orders-chips]");
   const empty = document.querySelector("[data-orders-empty]");
   const panel = document.querySelector("[data-order]");
@@ -25,16 +26,24 @@ export async function initAdminOrders() {
   const fromUrl = Number(new URLSearchParams(location.search).get("order"));
   let selected = orders.find((order) => order.id === fromUrl) ?? orders[0];
 
-  const fresh = orders.filter((order) => order.status === "new").length;
-  document.querySelector("[data-orders-sub]").textContent =
-    `${orders.length} orders in December, ${fresh} waiting to be shipped`;
+  // Dòng tóm tắt, số trên chip, số đơn mới ở menu (vẽ lại sau khi đổi trạng thái)
+  function renderCounts() {
+    const fresh = orders.filter((order) => order.status === "new").length;
+    document.querySelector("[data-orders-sub]").textContent =
+      `${orders.length} orders in December, ${fresh} waiting to be shipped`;
+    const count = (key) => orders.filter((order) => key === "all" || order.status === key).length;
+    chipBtns.forEach((btn) => { btn.textContent = `${btn.dataset.label} (${count(btn.dataset.status)})`; });
+    document.querySelectorAll("[data-admin-new]").forEach((badge) => {
+      badge.textContent = fresh || "";
+      badge.setAttribute("aria-label", `${fresh} new orders`);
+    });
+  }
 
   // Chip: All + từng trạng thái, kèm số đơn
-  const count = (key) => orders.filter((order) => key === "all" || order.status === key).length;
   const chipBtns = [["all", "All"], ...Object.entries(ORDER_STATUS)].map(([key, label]) =>
-    el("button", { class: "admin-chip", type: "button", "aria-pressed": String(key === status), "data-status": key },
-      `${label} (${count(key)})`));
+    el("button", { class: "admin-chip", type: "button", "aria-pressed": String(key === status), "data-status": key, "data-label": label }));
   chips.replaceChildren(...chipBtns);
+  renderCounts();
   chipBtns.forEach((btn) => btn.addEventListener("click", () => {
     status = btn.dataset.status;
     chipBtns.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
@@ -51,9 +60,9 @@ export async function initAdminOrders() {
           el("td", {}, open),
           el("td", {}, el("div", { class: "admin-info" },
             el("span", {}, order.name),
-            el("span", { class: "admin-info__sub" }, orderNames(order, products)))),
+            el("span", { class: "admin-info__sub" }, orderNames(order)))),
           el("td", { class: "is-muted" }, shortDate(order.date)),
-          el("td", {}, usd(orderTotals(order, products).total)),
+          el("td", {}, usd(orderTotals(order).total)),
           el("td", {}, tag(order.status, ORDER_STATUS[order.status])));
       });
     body.replaceChildren(...rows);
@@ -65,7 +74,7 @@ export async function initAdminOrders() {
     body.querySelectorAll("tr").forEach((row) =>
       row.classList.toggle("is-selected", Number(row.dataset.orderRow) === order.id));
 
-    const totals = orderTotals(order, products);
+    const totals = orderTotals(order);
     q("[data-order-id]").textContent = `Order #${order.id}`;
     q("[data-order-status]").replaceChildren(tag(order.status, ORDER_STATUS[order.status]));
     q("[data-order-date]").textContent = longDate(order.date);
@@ -95,11 +104,32 @@ export async function initAdminOrders() {
     }
   }
 
-  q("[data-order-next]").addEventListener("click", () => {
-    toast(`${PREVIEW_NOTE} Order #${selected.id} is still “${ORDER_STATUS[selected.status]}”.`);
-  });
-  q("[data-order-cancel]").addEventListener("click", () => {
-    toast(`${PREVIEW_NOTE} Order #${selected.id} was not cancelled.`);
+  // Đổi trạng thái: server kiểm tra luật (đổi đúng chiều); xem thử thì không lưu
+  async function change(to, button) {
+    const order = selected;
+    button.disabled = true;
+    try {
+      await setOrderStatus(order.id, to);
+      order.status = to;
+      renderCounts();
+      renderList();
+      select(order);
+      toast(`Order #${order.id} is now “${ORDER_STATUS[to]}”.`);
+    } catch (err) {
+      if (err.code !== "PREVIEW_READ_ONLY") toast(err.message);
+      else if (to === "cancelled") toast(`${PREVIEW_NOTE} Order #${order.id} was not cancelled.`);
+      else toast(`${PREVIEW_NOTE} Order #${order.id} is still “${ORDER_STATUS[order.status]}”.`);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  const nextBtn = q("[data-order-next]");
+  nextBtn.addEventListener("click", () => change(NEXT_STATUS[selected.status], nextBtn));
+  const cancelBtn = q("[data-order-cancel]");
+  cancelBtn.addEventListener("click", () => {
+    if (isOwner() && !confirm(`Cancel order #${selected.id}? This can't be undone.`)) return;
+    change("cancelled", cancelBtn);
   });
 
   renderList();

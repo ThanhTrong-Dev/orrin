@@ -27,8 +27,6 @@ export const CATEGORIES = {
 
 export const ORDER_STATUS = { new: "New", shipping: "Shipping", delivered: "Delivered", cancelled: "Cancelled" };
 
-const FREE_SHIPPING = 150; // giống giỏ hàng: từ $150 miễn phí, dưới thì $9
-const SHIPPING_FEE = 9;
 const LOW_STOCK = 5;       // còn ≤ 5 = "Low stock"
 
 // 4812 → "$4,812", 36.5 → "$36.50"
@@ -53,20 +51,18 @@ export function stockState(product) {
   return { key: "in", label: "In stock" };
 }
 
-// Tiền 1 đơn: từng dòng, tiền hàng, phí ship, tổng
-export function orderTotals(order, products) {
-  const lines = order.items.map(([slug, qty]) => {
-    const product = products[slug];
-    return { slug, product, qty, amount: product.price * qty };
-  });
-  const subtotal = lines.reduce((sum, line) => sum + line.amount, 0);
-  const shipping = subtotal >= FREE_SHIPPING ? 0 : SHIPPING_FEE;
-  return { lines, subtotal, shipping, total: subtotal + shipping };
+// Tiền 1 đơn: từng dòng, tiền hàng, phí ship, tổng. Lấy đúng số server lưu lúc mua
+// (giá từng món, phí ship, giảm giá), không tính lại theo giá hiện tại
+export function orderTotals(order) {
+  const lines = order.items.map((item) => ({
+    slug: item.slug, product: { name: item.name, img: item.img, category: item.category }, qty: item.qty, amount: item.amount,
+  }));
+  return { lines, subtotal: order.subtotal, discount: order.discount, shipping: order.shipping, total: order.total };
 }
 
 // Tên món trong đơn: "5/8" Straight Razor + 1 more" (gọn) hoặc nối hết bằng dấu phẩy
-export function orderNames(order, products, short = true) {
-  const names = order.items.map(([slug]) => products[slug].name);
+export function orderNames(order, short = true) {
+  const names = order.items.map((item) => item.name);
   if (!short) return names.join(", ");
   return names.length > 1 ? `${names[0]} + ${names.length - 1} more` : names[0];
 }

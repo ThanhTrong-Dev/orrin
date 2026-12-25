@@ -5,9 +5,10 @@
      Rê chuột hoặc dùng phím ← → để xem số từng tháng
    - Best sellers: 4 món bán nhiều cái nhất tháng 12, xếp theo doanh thu
    - Latest orders: 4 đơn mới nhất
-   Doanh thu = tiền hàng (không tính phí ship), bỏ đơn đã huỷ.
+   Doanh thu = tiền hàng theo giá lúc mua (không tính phí ship), bỏ đơn đã huỷ.
+   Dữ liệu: /api/admin/orders + /api/admin/stats (các tháng trước).
    ========================================================== */
-import { getOrders, getAdminProducts, getSalesHistory } from "../services/api.js";
+import { getOrders, getSalesHistory } from "../services/api.js";
 import { el, svgEl } from "../utils/dom.js";
 import { ORDER_STATUS, orderNames, orderTotals, shortDate, tag, usd } from "../utils/admin.js";
 
@@ -15,7 +16,7 @@ export async function initAdminOverview() {
   const page = document.querySelector("[data-overview-stats]");
   if (!page) return;
 
-  const [orders, products, history] = await Promise.all([getOrders(), getAdminProducts(), getSalesHistory()]);
+  const [orders, history] = await Promise.all([getOrders(), getSalesHistory()]);
   const live = orders.filter((order) => order.status !== "cancelled");
 
   // Cộng tiền hàng theo bộ kit / món lẻ + đếm từng món
@@ -23,7 +24,7 @@ export async function initAdminOverview() {
   let tools = 0;
   const sold = new Map();
   live.forEach((order) => {
-    orderTotals(order, products).lines.forEach(({ slug, product, qty, amount }) => {
+    orderTotals(order).lines.forEach(({ slug, product, qty, amount }) => {
       if (product.category === "sets") kits += amount;
       else tools += amount;
       const row = sold.get(slug) ?? { product, qty: 0, amount: 0 };
@@ -37,7 +38,7 @@ export async function initAdminOverview() {
   renderChart([...history.months, { label: "Dec", name: "December 2026", kits, tools }]);
   // Best sellers: 4 món bán nhiều cái nhất, xếp theo doanh thu (như Figma)
   renderBest([...sold.values()].sort((a, b) => b.qty - a.qty).slice(0, 4).sort((a, b) => b.amount - a.amount));
-  renderLatest(orders.slice(0, 4), products);
+  renderLatest(orders.slice(0, 4));
 
   const fresh = orders.filter((order) => order.status === "new").length;
   document.querySelector("[data-overview-sub]").textContent =
@@ -212,13 +213,13 @@ function renderBest(rows) {
       el("span", {}, usd(amount)))));
 }
 
-function renderLatest(orders, products) {
+function renderLatest(orders) {
   document.querySelector("[data-latest]").replaceChildren(...orders.map((order) =>
     el("tr", {},
       el("td", {}, el("a", { href: `admin-orders.html?order=${order.id}` }, `#${order.id}`)),
       el("td", { class: "is-clip" }, order.name),
-      el("td", { class: "is-muted is-clip" }, orderNames(order, products, false)),
+      el("td", { class: "is-muted is-clip" }, orderNames(order, false)),
       el("td", { class: "is-muted" }, shortDate(order.date)),
-      el("td", {}, usd(orderTotals(order, products).total)),
+      el("td", {}, usd(orderTotals(order).total)),
       el("td", {}, tag(order.status, ORDER_STATUS[order.status])))));
 }

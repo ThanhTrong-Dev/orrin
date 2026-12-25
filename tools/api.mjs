@@ -85,7 +85,8 @@ function png(w, h) {
 async function dbSnapshot() {
   const { rows: [r] } = await pool.query(`SELECT
     (SELECT md5(string_agg(p::text, '|' ORDER BY id)) FROM products p) AS products,
-    (SELECT count(*) FROM uploads) AS uploads`);
+    (SELECT count(*) FROM uploads) AS uploads,
+    (SELECT md5(string_agg(o::text, '|' ORDER BY id)) FROM orders o) AS orders`);
   return JSON.stringify(r);
 }
 
@@ -95,6 +96,7 @@ const TEMP_EMAIL = `api-test-${randomBytes(4).toString("hex")}@example.com`;
 const TEMP_PASSWORD = randomBytes(18).toString("base64url");
 const TEST_NAME = `API Test Razor ${randomBytes(3).toString("hex")}`;
 const createdSlugs = [];
+let tempOrderId = null;
 // Mốc giờ lấy từ database (đồng hồ máy có thể lệch vài giây)
 const { rows: [{ now: testStart }] } = await pool.query("SELECT now()");
 
@@ -157,7 +159,16 @@ try {
     ["ảnh > 2 MB → 400", "/admin/products", 400, (b) => b.error.fields.image === "Image is larger than 2 MB.", send("POST", { ...good, image: { type: "image/png", data: "A".repeat(2_850_000) } })],
     ["trùng tên món khác (không phân biệt hoa thường) → 409 ô name", "/admin/products", 409, (b) => b.error.code === "NAME_TAKEN" && !!b.error.fields.name, send("POST", { ...good, name: "expert set" })],
     ["sửa món không có → 404", "/admin/products/no-such-thing", 404, null, send("PATCH", expertEdit)],
+    ["đơn hàng: 23 đơn mẫu, mới nhất trước, giá lúc mua", "/admin/orders", 200, (b) => b.items.length >= 23 && b.items[0].id >= b.items[1].id && b.items.find((o) => o.id === 1047)?.items[0].unitPriceCents === 11900 && b.items.find((o) => o.id === 1047).totalCents === 17800 && b.items.find((o) => o.id === 1048).customer.address === "12 Elm Road, Austin, TX 78701"],
+    ["số liệu: 5 tháng trước, tháng 11 có 19 đơn", "/admin/stats", 200, (b) => b.months.length === 5 && b.months[0].label === "Jul" && b.months[4].name === "November 2026" && b.months[4].orders === 19],
+    ["xem thử: New → Shipping hợp lệ → 403 PREVIEW_READ_ONLY", "/admin/orders/1048", 403, (b) => b.error.code === "PREVIEW_READ_ONLY" && b.error.wouldSave.from === "new" && b.error.wouldSave.status === "shipping", send("PATCH", { status: "shipping" })],
+    ["New → Delivered (nhảy bước) → 422", "/admin/orders/1048", 422, (b) => b.error.code === "INVALID_STATUS_TRANSITION" && b.error.allowed.join() === "shipping,cancelled", send("PATCH", { status: "delivered" })],
+    ["đơn đã giao không đổi được → 422", "/admin/orders/1045", 422, (b) => b.error.current === "delivered" && b.error.allowed.length === 0, send("PATCH", { status: "cancelled" })],
+    ["trạng thái lạ → 400", "/admin/orders/1048", 400, (b) => !!b.error.fields.status, send("PATCH", { status: "lost" })],
+    ["đơn không có → 404", "/admin/orders/999999", 404, null, send("PATCH", { status: "shipping" })],
+    ["số đơn sai dạng → 400", "/admin/orders/abc", 400, (b) => !!b.error.fields.id, send("PATCH", { status: "shipping" })],
   ]) await run(c, preview);
+  await run(["học viên: xem đơn hàng → 403", "/admin/orders", 403], student);
   const after = await dbSnapshot();
   const same = before === after;
   console.log(`  ${same ? "✓" : "✗"} database không đổi sau mọi lệnh xem thử`);
@@ -192,6 +203,18 @@ try {
     ["admin vẫn thấy món ẩn (hidden: true) cho đơn cũ", "/admin/products", 200, (b) => b.items.some((p) => p.slug === slug && p.hidden === true)],
   ]) await run(c, owner);
 
+  // Chủ shop đổi trạng thái: dùng 1 đơn tạm (không đụng đơn mẫu), xoá trong finally
+  const { rows: [tmp] } = await pool.query(`INSERT INTO orders (customer_name, email, address_line, city, zip, country, subtotal_cents, shipping_cents, total_cents)
+    VALUES ('API Test', 'api-test@example.com', '1 Test Road', 'Austin', '78701', 'United States', 1200, 900, 2100) RETURNING id`);
+  tempOrderId = tmp.id;
+  await pool.query("INSERT INTO order_items (order_id, product_id, product_name, unit_price_cents, qty) SELECT $1, id, name, 1200, 1 FROM products WHERE slug = 'razor-oil'", [tempOrderId]);
+  for (const c of [
+    ["chủ shop: New → Shipping → 200", `/admin/orders/${tempOrderId}`, 200, (b) => b.status === "shipping", send("PATCH", { status: "shipping" })],
+    ["chủ shop: Shipping → New (lùi) → 422", `/admin/orders/${tempOrderId}`, 422, (b) => b.error.current === "shipping", send("PATCH", { status: "new" })],
+    ["chủ shop: Shipping → Delivered → 200", `/admin/orders/${tempOrderId}`, 200, (b) => b.status === "delivered", send("PATCH", { status: "delivered" })],
+    ["đơn đã giao: huỷ → 422", `/admin/orders/${tempOrderId}`, 422, null, send("PATCH", { status: "cancelled" })],
+  ]) await run(c, owner);
+
   // Tài khoản bị xoá khi đang đăng nhập → phiên hết hiệu lực
   await run(["đăng nhập lại", "/auth/login", 200, (b) => b.mode === "owner", json({ email: TEMP_EMAIL, password: TEMP_PASSWORD })], jar);
   await pool.query("DELETE FROM users WHERE email = $1", [TEMP_EMAIL]);
@@ -202,6 +225,7 @@ try {
   await run(["sai lần thứ 6 → 429 khoá tạm", "/auth/login", 429, (b) => b.error.code === "TOO_MANY_REQUESTS" && b.error.message.includes("5 minutes"), json({ email: "nobody@example.com", password: "x" })]);
 } finally {
   await pool.query("DELETE FROM users WHERE email = $1", [TEMP_EMAIL]);
+  if (tempOrderId) await pool.query("DELETE FROM orders WHERE id = $1", [tempOrderId]);
   // Dọn sản phẩm thử, rồi mọi ảnh tạo ra trong lúc test mà không sản phẩm nào dùng
   for (const slug of createdSlugs) await pool.query("DELETE FROM products WHERE slug = $1", [slug]);
   await pool.query(`DELETE FROM uploads u WHERE u.created_at >= $1

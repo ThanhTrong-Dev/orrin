@@ -48,6 +48,11 @@ body.page-light {
   view-transition-name: site-nav;
 }
 
+/* Menu điện thoại đang mở: không giữ riêng nav, để menu mờ đi cùng trang cũ (khỏi đè lên trang mới) */
+.nav.is-open {
+  view-transition-name: none;
+}
+
 .admin-side {
   view-transition-name: admin-side;
 }

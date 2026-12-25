@@ -7,6 +7,15 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ## 2026-12-26
 
+**Sửa theo góp ý buổi sáng**
+- "All 27" ở Shaving Kits và "All (30)" ở admin đều đúng: admin đếm cả 3 bộ kit (Sets), lưới Shaving Kits chỉ có món lẻ (27); 3 bộ kit nằm ở khối riêng phía trên.
+- Tự thêm trang khi đầy: đã có từ hôm qua (mỗi trang 9 món, món thứ 28 tự sinh trang 4).
+- Đơn hàng: chủ shop giờ chỉ thấy đơn khách đặt thật; chế độ xem thử thấy 23 đơn mẫu. Đơn thật có tên, email, địa chỉ khách nên không hiện cho người xem thử. Hiện chưa có đơn thật vì trang Checkout chưa lưu đơn (Giai đoạn 8), nên Orders / Overview của chủ shop đang trống.
+- 2 đơn mẫu #1046, #1048 ông bấm đổi trạng thái lúc test đã trả về như cũ (đơn mẫu giờ chỉ để xem thử).
+- "Tháng này" trong Overview tính theo giờ Việt Nam (trước tính theo giờ UTC nên đơn đặt 0–7 giờ sáng ngày 1 bị tính sang tháng trước).
+- Agent kiểm tra lại từ nhiều góc (khách, chủ shop, xem thử; 4 cỡ màn hình; nhảy tới mục, back/forward, giảm chuyển động, bàn phím): sửa thêm số đơn / trung bình đơn so với tháng trước bị lệch vì đơn huỷ, Home chưa có hiệu ứng hiện dần, menu điện thoại đè lên trang mới lúc chuyển trang, in trang bị trống phần chưa cuộn tới.
+- Chuyển trang mượt + cuộn mượt: đã gộp vào `main`. Các phần trong trang hiện dần khi cuộn tới (mọi trang khách, trừ admin / Log in / Lesson).
+
 **Giai đoạn 11, phần sản phẩm: chủ shop thêm / sửa / xoá thật (đã commit)**
 - Đăng nhập bằng tài khoản chủ shop thì nút Save, Delete trong admin lưu thật vào database: thêm món mới (có ảnh), sửa giá, kho, tên..., xoá.
 - Xoá thì món bị ẩn khỏi cửa hàng chứ không mất hẳn, để đơn hàng cũ vẫn còn tên món. Trước khi xoá có hỏi lại.

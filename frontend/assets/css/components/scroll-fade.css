@@ -1,0 +1,21 @@
+/* components/scroll-fade.css: các phần trong trang hiện dần khi cuộn tới (scroll-fade.js) */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Hiện xong thì bỏ hẳn transform, để không ảnh hưởng phần tử sticky / fixed bên trong */
+.fade-up.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* In trang: phần chưa cuộn tới vẫn phải in ra */
+@media print {
+  .fade-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

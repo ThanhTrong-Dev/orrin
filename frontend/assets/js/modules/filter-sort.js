@@ -23,6 +23,16 @@ export function initFilterSort() {
   const countText = tools.querySelector(".store-head__count");
   const emptyText = tools.querySelector(".products__empty");
   const pagination = tools.querySelector(".pagination");
+  // HTML có sẵn nút trang 1–3; nhiều sản phẩm hơn (chủ shop thêm món) thì thêm nút 4, 5...
+  const numbered = pagination.querySelectorAll(".pagination__page");
+  for (let n = numbered.length + 1; n <= Math.ceil(products.length / PER_PAGE); n++) {
+    const link = numbered[numbered.length - 1].cloneNode(true);
+    link.dataset.page = String(n);
+    link.textContent = String(n);
+    link.classList.remove("is-current");
+    link.removeAttribute("aria-current");
+    pagination.querySelector('[data-page="next"]').before(link);
+  }
   const pageLinks = [...pagination.querySelectorAll("[data-page]")];
   const showBtn = filters.querySelector(".filters__show .btn-lime__label"); // nút "Show N tools" (điện thoại)
   let page = 1;
@@ -32,9 +42,11 @@ export function initFilterSort() {
   function matches(product, box) {
     if (box.value === "all") return true;
     if (box.name === "price") {
-      const [min, max] = box.value.split("-").map(Number);
+      // Giá có thể lẻ (24.50) nên so bằng < / >, không dùng khoảng số nguyên
       const price = Number(product.dataset.price);
-      return price >= min && price <= max;
+      if (box.value === "under-50") return price < 50;
+      if (box.value === "over-100") return price > 100;
+      return price >= 50 && price <= 100; // "50-100"
     }
     return product.dataset[box.name] === box.value; // data-category / data-stock
   }

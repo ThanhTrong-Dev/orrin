@@ -1,13 +1,22 @@
 // Phân quyền theo loại phiên (REFACTOR.md 3.6.1). Dùng cho các route admin ở Giai đoạn 11.
 import { HttpError } from "../utils/http-error.js";
+import { findUserById } from "../repositories/users.repository.js";
 
 export const ADMIN_MODES = new Set(["owner", "preview-owner"]);
 
-// Đọc trang admin: chủ shop thật hoặc xem thử chủ shop
-export function requireAdmin(req, res, next) {
+// Đọc trang admin: chủ shop thật hoặc xem thử chủ shop.
+// Chủ shop thật: kiểm tra lại tài khoản mỗi lần (phiên nhớ 30 ngày; tài khoản bị xoá / hạ quyền thì hết quyền ngay)
+export async function requireAdmin(req, res, next) {
   const mode = req.session?.mode;
-  if (!mode) return next(new HttpError(401, "NOT_SIGNED_IN", "Please log in."));
-  if (!ADMIN_MODES.has(mode)) return next(new HttpError(403, "FORBIDDEN", "This page is for the store owner."));
+  if (!mode) throw new HttpError(401, "NOT_SIGNED_IN", "Please log in.");
+  if (!ADMIN_MODES.has(mode)) throw new HttpError(403, "FORBIDDEN", "This page is for the store owner.");
+  if (mode === "owner") {
+    const user = await findUserById(req.session.userId);
+    if (!user || user.role !== "admin") {
+      await new Promise((resolve) => req.session.destroy(resolve));
+      throw new HttpError(401, "NOT_SIGNED_IN", "Please log in.");
+    }
+  }
   next();
 }
 

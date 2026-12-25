@@ -60,6 +60,12 @@ function fillCard(card, slug, p) {
   card.querySelector(".product__price").textContent = money(p.price);
   const note = card.querySelector(".product__note");
   if (note) note.textContent = p.note ?? "";
+  // Hết hàng: nút không bấm được, ghi rõ "Sold out"
+  const btn = card.querySelector(".product__btn");
+  if (btn) {
+    btn.disabled = p.stock === 0;
+    btn.textContent = p.stock === 0 ? "Sold out" : "Add to cart";
+  }
 }
 
 export async function initCatalogSync() {

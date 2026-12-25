@@ -7,6 +7,7 @@ import { readCart, addToCart, putInCart, countItems, getTotals, MAX_QTY, FREE_SH
 import { renderCartLines, listenCartLines } from "./cart-lines.js";
 import { money } from "../utils/money.js";
 import { el } from "../utils/dom.js";
+import { getProducts } from "../services/api.js";
 import { reduceMotion } from "../utils/motion.js";
 
 // pageProduct: sản phẩm đang xem ở trang chi tiết (null ở các trang khác)
@@ -25,12 +26,13 @@ export function initCart(pageProduct) {
   const title = drawer.querySelector(".cart__title");
   const slot = (name) => drawer.querySelector(`[data-cart='${name}']`);
 
-  // 2 món gợi ý khi giỏ trống
+  // 2 món gợi ý khi giỏ trống. Giá viết sẵn chỉ để hiện ngay; mở giỏ thì lấy tên / giá thật
+  // từ database (món đã xoá hoặc hết hàng thì ẩn gợi ý đó)
   const popular = [
-    { name: "Expert Set", note: "Black strop", price: 289, qty: 1, img: "assets/images/shop/master-set-large.png" },
-    { name: "5/8\" Straight Razor", note: "Carbon steel", price: 119, qty: 1, img: "assets/images/shop/razor-small.jpg" },
+    { slug: "expert-set", name: "Expert Set", note: "Black strop", price: 289, qty: 1, img: "assets/images/shop/master-set-large.png" },
+    { slug: "straight-razor", name: "5/8\" Straight Razor", note: "Carbon steel", price: 119, qty: 1, img: "assets/images/shop/razor-small.jpg" },
   ];
-  popular.forEach((item) => {
+  const popularRows = popular.map((item) => {
     const add = el("button", { class: "text-link", type: "button", "aria-label": `Add ${item.name} to cart` }, "Add");
     const li = el("li", { class: "cart-line cart-line--small" },
       el("div", { class: "cart-line__img" }, el("img", { alt: "", src: item.img })),
@@ -39,11 +41,33 @@ export function initCart(pageProduct) {
         el("p", { class: "cart-line__note" }, money(item.price))),
       add);
     add.addEventListener("click", () => {
-      addToCart({ ...item });
+      const { slug, ...line } = item;
+      addToCart(line);
       title.focus(); // nút "Add" vừa biến mất → đưa con trỏ lên tiêu đề
     });
     drawer.querySelector(".cart__popular").append(li);
+    return li;
   });
+
+  let popularSynced = false;
+  async function syncPopular() {
+    if (popularSynced) return;
+    popularSynced = true;
+    try {
+      const products = await getProducts();
+      popular.forEach((item, i) => {
+        const p = products[item.slug];
+        popularRows[i].hidden = !p || p.stock === 0;
+        if (!p) return;
+        item.name = p.name;
+        item.price = p.price;
+        popularRows[i].querySelector(".cart-line__name").textContent = p.name;
+        popularRows[i].querySelector(".cart-line__note").textContent = money(p.price);
+      });
+    } catch {
+      popularSynced = false; // server tắt: giữ gợi ý viết sẵn, lần mở sau thử lại
+    }
+  }
 
   function renderCart() {
     const cart = readCart();
@@ -70,6 +94,7 @@ export function initCart(pageProduct) {
     document.body.style.paddingRight = window.innerWidth - document.documentElement.clientWidth + "px";
     document.body.classList.add("menu-open");
     drawer.showModal(); // <dialog> tự giữ phím Tab ở trong bảng
+    syncPopular();
     title.focus();
   }
 
@@ -152,7 +177,7 @@ export function initCart(pageProduct) {
     const price = pageProduct.price;
     let qty = 1;
 
-    const label = () => `Add to cart · $${price * qty}`;
+    const label = () => `Add to cart · ${money(Math.round(price * qty * 100) / 100)}`;
     const currentColor = () => document.querySelector("input[name='strop']:checked").getAttribute("aria-label");
 
     // Ghi chú trong giỏ: có chọn màu thì ghi màu, không thì ghi như thẻ sản phẩm
@@ -174,6 +199,16 @@ export function initCart(pageProduct) {
         qty,
         img: photo,
       });
+
+    // Hết hàng: không cho bỏ vào giỏ / mua ngay
+    if (pageProduct.stock === 0) {
+      kitCart.disabled = true;
+      kitCart.textContent = "Sold out";
+      document.querySelector(".kit__buy").disabled = true;
+      minus.disabled = true;
+      plus.disabled = true;
+      return;
+    }
 
     minus.addEventListener("click", () => setQty(qty - 1));
     plus.addEventListener("click", () => setQty(qty + 1));

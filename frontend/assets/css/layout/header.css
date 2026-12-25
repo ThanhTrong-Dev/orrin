@@ -436,3 +436,19 @@
 .nav--light .btn-outline:hover::before {
   opacity: 1;
 }
+
+/* Chủ shop đã đăng nhập: "Log in" thành tên tài khoản (account-link.js). Tên dài cắt bằng "…" */
+.nav__account {
+  display: inline-block;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+@media (max-width: 1024px) {
+  .nav__account {
+    max-width: 100%;
+  }
+}

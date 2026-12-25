@@ -218,6 +218,7 @@ try {
   // Tài khoản bị xoá khi đang đăng nhập → phiên hết hiệu lực
   await run(["đăng nhập lại", "/auth/login", 200, (b) => b.mode === "owner", json({ email: TEMP_EMAIL, password: TEMP_PASSWORD })], jar);
   await pool.query("DELETE FROM users WHERE email = $1", [TEMP_EMAIL]);
+  await run(["tài khoản bị xoá → mất quyền admin ngay (401)", "/admin/orders", 401], jar);
   await run(["tài khoản bị xoá → phiên hết hiệu lực (401)", "/auth/me", 401], jar);
 
   // Giới hạn đăng nhập sai: 5 lần / 5 phút. Ở trên đã sai 4 lần (2 lỗi 400 + 2 lỗi 401)

@@ -6,6 +6,7 @@
    Server tắt / lỗi: giữ nguyên "Log in", không báo lỗi.
    ========================================================== */
 import { getSession, maybeSignedIn } from "../services/api.js";
+import { el } from "../utils/dom.js";
 
 export async function initAccountLink() {
   const links = [...document.querySelectorAll('.nav a[href="login.html"]')];
@@ -20,9 +21,10 @@ export async function initAccountLink() {
   if (session?.mode !== "owner") return;
 
   const name = session.user?.name || session.user?.email || "My account";
+  // Tên dài thì cắt bằng "…" (CSS .nav__account), di chuột vào thấy tên đầy đủ
   links.forEach((link) => {
-    link.textContent = name;
+    link.replaceChildren(el("span", { class: "nav__account" }, name));
     link.href = "admin.html";
-    link.title = "Open the store dashboard";
+    link.title = `${name}: open the store dashboard`;
   });
 }

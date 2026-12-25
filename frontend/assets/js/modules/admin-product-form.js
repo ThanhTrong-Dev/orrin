@@ -29,7 +29,7 @@ export async function initProductForm() {
   // Món đã ẩn coi như không còn: không sửa được, không tính trùng tên
   const products = Object.fromEntries(Object.entries(await getAdminProducts()).filter(([, p]) => !p.hidden));
   const slug = new URLSearchParams(location.search).get("item");
-  const product = products[slug];
+  let product = products[slug]; // đổi tên xong thì cập nhật (hộp hỏi xoá, thông báo dùng tên mới)
   const f = form.elements;
   const img = form.querySelector("[data-form-image]");
   const noImage = form.querySelector("[data-form-noimage]");
@@ -181,7 +181,8 @@ export async function initProductForm() {
         return;
       }
       newFile = null;
-      products[slug] = { ...product, name: saved.name }; // để luật trùng tên dùng tên mới
+      product = { ...product, name: saved.name };
+      products[slug] = product; // để luật trùng tên dùng tên mới
       form.querySelector("[data-form-title]").textContent = saved.name;
       document.title = `Edit ${saved.name} – Orrin Admin`;
       toast("Changes saved.");

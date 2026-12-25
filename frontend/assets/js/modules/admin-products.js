@@ -47,7 +47,7 @@ export async function initAdminProducts() {
     const words = search.value.trim().toLowerCase();
     const rows = products
       .filter(([, p]) => category === "all" || p.category === category)
-      .filter(([, p]) => !words || `${p.name} ${p.note}`.toLowerCase().includes(words))
+      .filter(([, p]) => !words || `${p.name} ${p.note ?? ""}`.toLowerCase().includes(words))
       .map(([slug, p]) => row(slug, p));
     body.replaceChildren(...rows);
     empty.hidden = rows.length > 0;

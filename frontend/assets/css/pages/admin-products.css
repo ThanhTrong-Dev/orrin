@@ -95,8 +95,9 @@
     overflow-x: auto;
   }
 
+  /* Bảng cuộn ngang; đủ rộng để cột tên sản phẩm không bị cắt còn vài chữ */
   .admin-table--products {
-    min-width: 860px;
+    min-width: 1040px;
   }
 }
 

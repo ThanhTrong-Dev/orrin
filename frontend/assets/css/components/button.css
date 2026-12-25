@@ -106,6 +106,26 @@ button.btn-line {
   background: none;
 }
 
+/* Hết hàng ("Sold out"): mờ đi, không có hiệu ứng hover */
+.btn-line:disabled,
+.btn-lime:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-line:disabled:hover {
+  border-color: var(--gray-800);
+  color: var(--gray-800);
+}
+
+.btn-line:disabled::before {
+  display: none;
+}
+
+.btn-lime:disabled .btn-lime__label {
+  transform: none;
+}
+
 /* Nút viền "Enroll now" */
 .btn-outline {
   position: relative;

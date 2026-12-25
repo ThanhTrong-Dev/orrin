@@ -16,8 +16,14 @@ export async function initProductDetail() {
   const PRODUCTS = await getProducts();
   const findProduct = (slug) => (Object.hasOwn(PRODUCTS, slug) ? PRODUCTS[slug] : null);
   const asked = new URLSearchParams(location.search).get("item");
-  const slug = findProduct(asked) ? asked : "expert-set";
-  const product = PRODUCTS[slug];
+  // Không có ?item= → Expert Set (link "Expert Set" ở footer). Có mà không tìm thấy (gõ sai, đã xoá)
+  // → về danh sách sản phẩm, trang vẫn đang ẩn nên không chớp
+  const slug = asked ?? "expert-set";
+  const product = findProduct(slug);
+  if (!product) {
+    location.replace("shaving-kits.html#tools");
+    return null;
+  }
   const isSet = product.category === "sets";
 
   const find = (selector) => document.querySelector(selector);
@@ -31,9 +37,10 @@ export async function initProductDetail() {
   setText(".breadcrumb [aria-current]", product.name);
   setText(".kit__title", product.name);
   setText(".kit__price", money(product.price));
-  setText(".kit__text", product.text);
+  setText(".kit__text", product.text ?? "");
+  find(".kit__text").hidden = !product.text; // món mới chưa có mô tả: không để đoạn trống
   setText(".kit__cart", "Add to cart · " + money(product.price));
-  setText("#kit-materials .accordion__answer", product.materials);
+  if (product.materials) setText("#kit-materials .accordion__answer", product.materials);
   if (product.pill) setText(".kit__pill", product.pill);
   else find(".kit__pill").remove();
   if (!product.colors) find(".swatches").remove();
@@ -42,7 +49,8 @@ export async function initProductDetail() {
   if (slug !== "expert-set") find(".nav__link[aria-current]")?.removeAttribute("aria-current");
 
   // Ảnh: ảnh chính + ảnh các món trong bộ
-  const photos = [product, ...(product.more || []).map((other) => PRODUCTS[other])];
+  // Món trong bộ đã bị xoá thì bỏ ảnh đó
+  const photos = [product, ...(product.more || []).map(findProduct).filter(Boolean)];
   const mainImg = find(".kit__main > img");
   mainImg.src = product.img;
   mainImg.alt = product.alt;
@@ -82,6 +90,8 @@ export async function initProductDetail() {
     find("#kit-materials").closest(".accordion__item").classList.add("is-open");
     find("#kit-materials-q").setAttribute("aria-expanded", "true");
   }
+  // Chưa có chất liệu (món chủ shop mới thêm): bỏ mục "Details & materials" trống
+  if (!product.materials) find("#kit-materials").closest(".accordion__item").remove();
 
   // Món lẻ không kèm khoá học
   if (!isSet) {
@@ -93,7 +103,8 @@ export async function initProductDetail() {
   if (product.box) {
     document.querySelectorAll(".box-item").forEach((item, i) => {
       const [photoOf, name, text] = product.box[i];
-      item.querySelector("img").src = PRODUCTS[photoOf].img;
+      const photo = findProduct(photoOf); // món đã xoá: giữ ảnh có sẵn trong HTML
+      if (photo) item.querySelector("img").src = photo.img;
       item.querySelector(".box-item__name").textContent = name;
       item.querySelector(".box-item__text").textContent = text;
     });

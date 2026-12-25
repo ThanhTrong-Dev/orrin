@@ -6,7 +6,7 @@ Daily log for the user (Vietnamese): [NHAT-KY.md](NHAT-KY.md), newest day on top
 
 ## Stack
 - Front-end: plain HTML / CSS / JS. No framework, no build tool.
-- Back-end (planned): Node.js + Express + PostgreSQL, hosted free on Render + Neon.
+- Back-end: Node.js + Express 5 + PostgreSQL (`backend/`, `database/`), Neon now; Render hosting later.
 - Design source: Figma file `i47mUgqzkSQfUlGJCWKGfH`, page "UI Design" only. Ignore the Wireframes page and layers named "Old (unused)".
 
 ## Scope
@@ -28,7 +28,7 @@ Daily log for the user (Vietnamese): [NHAT-KY.md](NHAT-KY.md), newest day on top
 - Cart: `sessionStorage` key `orrin-cart-2`, `cart:change` event, max qty 10, free shipping from $150 (else $9).
 - Commits: Conventional Commits.
 - JS: one `export function initX()` per feature in `assets/js/modules/`, called from `main.js`; it returns early if its elements are missing. Data only through `services/` (api.js, cart.js). Build DOM with `el()` from `utils/dom.js`, never `innerHTML`.
-- Checks before commit: `node tools/smoke.mjs`, `node tools/e2e.mjs`; for "no visual change" work also style-snapshot before/after + style-compare (expect 0).
+- Checks before commit: `node tools/smoke.mjs`, `node tools/e2e.mjs`, `node tools/api.mjs` (need `backend/.env` + `npm install` in `backend/`); for "no visual change" work also style-snapshot before/after + style-compare (expect 0).
 - CSS: new style goes in the component's own file (shared by 2+ pages → `components/`, one page → `pages/`). Media queries sit right under the component, desktop-first (`max-width` 1280/1024/767/374). Colors only via `tokens.css` variables. A page links files in order base → layout → components → pages; add a `<link>` when a page starts using a component.
 
 ## Status
@@ -50,4 +50,8 @@ Daily log for the user (Vietnamese): [NHAT-KY.md](NHAT-KY.md), newest day on top
 - 2026-12-24: Log in (`login.html`) and Lesson Player (`lesson.html`) built from Figma (committed). Shared slim top bar `components/topbar.css`. Course data in `data/lessons.js` via `getCourse()`; each lesson's Figma image (`images/lessons/`) is its video poster. Login and progress are demo only (nothing saved).
 - 2026-12-24: Shaving Kits filters allow one option per group (committed).
 - 2026-12-24: Admin pages built from Figma (not committed, waiting for review): `admin.html`, `admin-products.html`, `admin-product.html?item=`, `admin-orders.html?order=`. Shared `components/admin.css`, helpers in `utils/admin.js`. Products = the 30 store products (new `stock` field); sample orders in `data/orders.js` tuned to the Figma numbers. Preview mode: Save runs full validation, then shows "Preview mode: changes are not saved." Login "View as store owner" opens `admin.html`. Next: back-end.
+- 2026-12-24: Admin pages and front-end audit committed.
+- 2026-12-25: Phase 5 done (not committed): `backend/` Express server (serves `frontend/` + `/api`, helmet CSP: no inline scripts), Neon Postgres in Singapore, `database/schema.sql` + generated `seed.sql`. Run from `backend/`: `npm run dev` (http://localhost:3000), `npm run db:setup`, `npm run db:admin` (owner account from ADMIN_EMAIL / ADMIN_PASSWORD in `.env`). Secrets only in `backend/.env` (git-ignored). Phase 4 (SEO) moved after the back-end. Next: Phase 6 (products API).
+- 2026-12-25: Phase 6 mostly done (not committed): `/api/products`, `/api/products/:slug`, `/api/courses/:slug`. `services/api.js` fetches and maps back to the old data shape. Data pages need the server running: `npm run dev` in `backend/` (Live Server on 5500 calls port 3000 in dev). Loading: `page-loading.js` + `components/page-loading.css`; errors: `loadSafely()` in `main.js` shows `.load-error`. Open: Q7 (shop cards still static HTML), bad-slug page, deleting `data/products.js` + `data/lessons.js` (needs approval).
+- 2026-12-25: Owner account created (`npm run db:admin`). Phases 5 + 6 committed after a full re-check.
 - Before going public: `fonts/` holds licensed Sequel Sans; decide whether to keep it out of the repo.

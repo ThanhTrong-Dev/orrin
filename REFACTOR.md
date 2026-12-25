@@ -776,7 +776,19 @@ Vai trò từng phần:
   - Giao diện không đổi.
 - **Commit:** `feat(seo): add open graph, lazy images, sync nav and footer`
 
-### ☐ Giai đoạn 5: Khung back-end và database
+### ☑ Giai đoạn 5: Khung back-end và database (xong 2026-12-25, chưa commit)
+
+> **Kết quả thực tế** (làm trước Giai đoạn 4 theo ý ông: vào database trước, SEO làm sau):
+> - **Neon:** project `noisy-voice-74162985` (tên hiển thị "my-neon-project"), vùng AWS Singapore (gần Việt Nam, Render cũng có Singapore), Postgres 18, chỉ Postgres. Máy này đăng nhập Neon bằng `neonctl auth` (profile DEFAULT).
+> - **`backend/`:** Express 5, `pg`, `helmet`, `bcryptjs`. `server.js` → `src/app.js` (phục vụ `../frontend` + `/api`), `src/config/db.js` (pool, chỉ đọc `DATABASE_URL`), `src/middleware/error-handler.js` (format lỗi 3.0, JSON hỏng → 400 `BAD_JSON`, lỗi lạ → 500 không lộ chi tiết), `src/routes/health.routes.js`. Đường `/api/...` không có → 404 JSON; trang không có → 404 chữ.
+> - **Lệnh (trong `backend/`):** `npm run dev` (tự chạy lại khi sửa) · `npm run db:setup` (XOÁ rồi tạo lại bảng + nạp mẫu) · `npm run db:seed-build` (tạo lại `seed.sql` từ `frontend/assets/js/data/`) · `npm run db:admin` (tạo tài khoản chủ shop từ `ADMIN_EMAIL` / `ADMIN_PASSWORD` trong `.env`, mật khẩu ≥ 12 ký tự, băm bcrypt cost 12; **chưa chạy, chờ ông đặt mật khẩu**).
+> - **`.env`** (đã có, Git bỏ qua): `DATABASE_URL` bản pooled, `sslmode=verify-full`. `.env.example` được commit (thêm `!.env.example` vào `.gitignore`, trước đó bị `.env.*` chặn nhầm).
+> - **Database** (`database/schema.sql`, chỉnh từ 3.7 cho khớp dữ liệu thật): `users`, `products` (6 loại như front-end, `stock`, `position`, `is_active` để "xoá mềm", phần chi tiết gom trong `details` JSONB, ảnh chính nằm luôn trong bảng nên bỏ `product_images`), `courses` → `course_modules` → `lessons`, `product_lessons`, `discount_codes` (ORRIN10), `orders` (id = số đơn, trạng thái new / shipping / delivered / cancelled như trang admin, CHECK tổng tiền), `order_items` (lưu tên + giá lúc mua), `monthly_sales` (tổng tháng 7–11 cho biểu đồ), `free_lesson_signups`. Chưa tạo: giỏ hàng, review, testimonial, enrollments, tiến độ học, session (thêm ở giai đoạn dùng tới).
+> - **Dữ liệu mẫu** khớp web: 30 sản phẩm, 10 bài, 23 đơn (37 dòng món), doanh thu tháng 12 $4,812 (kit $3,179), trạng thái 2 / 3 / 17 / 1, 4 món sắp hết. Giờ đơn mẫu lưu như viết trong `orders.js`, hiểu là giờ UTC.
+> - **CSP của helmet** chặn script viết thẳng trong HTML: `kit-detail.html` có 2 chỗ (ẩn trang khi đang tải, `onsubmit`), đã chuyển sang `assets/js/kit-loading.js` và `product-detail.js`, giao diện không đổi. `tools/smoke.mjs` giờ báo lỗi nếu trang có script / `on...=` viết thẳng.
+> - **Session** để Giai đoạn 9 (làm cùng đăng nhập).
+> - Kiểm tra: `/api/health` → `{ ok: true, db: true }`; 15 địa chỉ trang qua `http://localhost:3000` ở 1440 và 375 không lỗi, không vi phạm CSP; smoke sạch; e2e 84 đạt.
+
 - **Mục tiêu:** server Express chạy được, có database với dữ liệu mẫu.
 - **Việc làm:**
   - Cài Node.js LTS.
@@ -791,7 +803,26 @@ Vai trò từng phần:
   - Bảng có đủ dữ liệu mẫu.
 - **Commit:** `feat(backend): scaffold express server, database schema and seed`
 
-### ☐ Giai đoạn 6: API sản phẩm và khóa học
+### ◐ Giai đoạn 6: API sản phẩm và khóa học (làm phần lớn 2026-12-25, chưa commit)
+
+> **Kết quả thực tế:**
+> - **API** (`backend/src/`: `routes/catalog.routes.js` → `controllers/catalog.controller.js` → `repositories/products.repository.js`, `courses.repository.js`; kiểm tra tham số bằng zod 4 trong `validators/catalog.js` + `middleware/validate.js`):
+>   - `GET /api/products?category=&sort=popular|price_asc|price_desc&page=&limit=` (mặc định 9, tối đa 100) → `{ items, page, limit, total, totalPages }`. Tham số sai hoặc lạ → 400 kèm lỗi từng trường.
+>   - `GET /api/products/:slug` → 404 nếu không có; slug sai dạng → 400.
+>   - `GET /api/courses/:slug` → khoá, chương, bài. `videoUrl` chỉ trả cho bài miễn phí.
+>   - Tiền trả bằng cent (`priceCents`), tên trường camelCase. Mọi `/api` có `Cache-Control: no-store`.
+>   - Khi chạy ở máy, trang mở bằng Live Server (cổng 5500) được gọi API cổng 3000 (chỉ GET / HEAD, `middleware/dev-cors.js`, tắt khi `NODE_ENV=production`).
+> - **Front-end:** `services/api.js` gọi API rồi đổi về đúng dạng cũ (giá theo đô, `img` / `alt`, `lessons: ["03"]`...), nên module không phải sửa. Đã so từng trường: dữ liệu từ API giống hệt `products.js` + `lessons.js`. Trang dùng API: chi tiết sản phẩm, Lesson Player, 4 trang admin (phần sản phẩm). Đơn hàng + số liệu admin vẫn đọc `data/orders.js` (API admin cần đăng nhập, Giai đoạn 9 / 11). Tiến độ học demo (`completed`, `current`) chuyển vào `api.js`.
+> - **Đang tải / lỗi:** `page-loading.js` (đổi tên từ `kit-loading.js`) giấu `<main>` ở `kit-detail?item=` và `lesson?lesson=` tới khi điền xong; CSS ở `components/page-loading.css`. `main.js` chạy module cần dữ liệu qua `loadSafely()`: lỗi thì hiện khung `.load-error` (dưới đáy màn hình, nút Try again), module khác vẫn chạy. Xong hết thì gắn `<html data-ready>`.
+> - **Công cụ:** `tools/lib/browser.mjs` dùng app Express thật cho `/api` + header CSP, chờ `data-ready`. Thêm `tools/api.mjs` (21 bài). e2e thêm 6 bài (server hỏng, Lesson Player theo `?lesson=`): 90 đạt.
+> - **Kiểm tra:** smoke sạch; e2e 90 / 0; api 21 / 0; thử qua Live Server giả lập (cổng 5500) chạy đúng; style-snapshot HEAD (đổi tên class `kit-loading` → `page-loading` trong bản sao) so với bản mới: **0 thuộc tính khác**.
+> - **Rà lại trước khi commit (2026-12-25):** thử đọc lén `.env` / `database/` qua `../` và mã hoá đường dẫn → 404; body JSON quá 100KB trước trả 500, nay 413 `PAYLOAD_TOO_LARGE` (lỗi 4xx khác của Express → `BAD_REQUEST`), thêm vào `tools/api.mjs` (22 bài). `npm run dev` giờ theo dõi `src/`, `server.js` và `.env` (đổi `.env` thì tự chạy lại). `npm audit`: 0 lỗ hổng.
+> - **Tài khoản chủ shop** đã tạo (`npm run db:admin`, bcrypt cost 12). Mật khẩu database Neon đã đổi sau khi lộ trong ảnh chụp; `.env` chưa từng vào Git.
+> - **Chưa làm, chờ ông:**
+>   - Q7: thẻ sản phẩm ở Shaving Kits vẫn là HTML tĩnh (giá ở trang này chưa đổi theo database).
+>   - Slug sai (`kit-detail.html?item=abc`) vẫn hiện Expert Set như trước; "trang lỗi đẹp" cần thiết kế.
+>   - Xoá `data/products.js` và `data/lessons.js` (front-end không còn dùng; chỉ `database/build-seed.mjs` còn đọc).
+
 - **Việc làm:**
   - Viết endpoint 3.1.
   - `kit-detail` lấy dữ liệu từ `/api/products/:slug`.

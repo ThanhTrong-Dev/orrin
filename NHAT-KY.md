@@ -5,6 +5,33 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ---
 
+## 2026-12-25
+
+**Giai đoạn 5: dựng server và database (chưa commit)**
+- Database Neon ở Singapore đã có đủ dữ liệu như web: 30 sản phẩm, 10 bài học, 23 đơn mẫu, mã ORRIN10. Số liệu khớp trang admin ($4,812).
+- Thư mục mới `backend/` (server) và `database/` (cấu trúc bảng + dữ liệu mẫu).
+- Server chạy được: mở http://localhost:3000 là thấy web y như Live Server. Địa chỉ http://localhost:3000/api/health báo server và database đều ổn.
+- Server có thêm lớp bảo mật chặn mã lạ chèn vào trang. Trang chi tiết sản phẩm có 2 đoạn mã viết thẳng trong HTML bị chặn nhầm, mình đã chuyển sang file JS, giao diện không đổi.
+- Trang web **chưa** đọc dữ liệu từ database. Việc đó là Giai đoạn 6.
+- Mật khẩu database nằm trong `backend/.env`, không lên Git.
+
+**Giai đoạn 6: web lấy sản phẩm và khoá học từ database (làm phần lớn, chưa commit)**
+- Server có 3 đường dữ liệu: danh sách sản phẩm (lọc, sắp xếp, chia trang), chi tiết 1 sản phẩm, khoá học. Gửi sai thì báo lỗi rõ ràng.
+- Trang chi tiết sản phẩm, Lesson Player và phần sản phẩm ở trang admin giờ đọc từ database. Mình đã so: dữ liệu giống hệt trước, giao diện giống hệt (0 khác biệt).
+- Server hỏng hoặc mất mạng: hiện khung "We couldn't load..." có nút Try again; giỏ hàng, menu vẫn chạy.
+- Từ giờ phải bật server (`npm run dev` trong `backend`) thì các trang trên mới có dữ liệu. Live Server vẫn dùng được, miễn server đang chạy.
+- Database Neon miễn phí ngủ sau 5 phút không ai dùng, lần mở đầu tiên sau đó chậm 1–3 giây. Trang đã ẩn nội dung trong lúc chờ nên không bị chớp.
+- Chưa làm (chờ ông): trang Shaving Kits vẫn là thẻ HTML viết sẵn (Q7); đường dẫn sản phẩm sai vẫn hiện Expert Set; xoá 2 file dữ liệu cũ.
+
+**Bảo mật và rà lại**
+- Ông đã đổi mật khẩu database Neon (mật khẩu cũ lộ trong ảnh chụp). File `.env` chưa từng lên Git.
+- Đã tạo tài khoản chủ shop, mật khẩu lưu dạng mã hoá.
+- Rà kỹ trước khi commit: sửa 1 lỗi (gửi dữ liệu quá lớn trả "lỗi server" thay vì "dữ liệu quá lớn"). Mọi bộ kiểm tra đều qua.
+
+### Việc của ông
+- Xoá giá trị `ADMIN_PASSWORD` trong `backend/.env` (tài khoản đã tạo xong).
+- Duyệt để làm Giai đoạn 6: web lấy sản phẩm từ database.
+
 ## 2026-12-24
 
 ### Hôm nay đã làm được gì

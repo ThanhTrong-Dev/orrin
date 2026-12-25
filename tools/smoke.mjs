@@ -1,12 +1,13 @@
 // Kiểm tra nhanh: mở từng trang, báo lỗi JS, console.error, ảnh hỏng, font lỗi, file 404,
 // script viết thẳng trong HTML (server chặn bằng CSP).
 //   node tools/smoke.mjs [thư mục frontend, mặc định frontend]
-import { PAGES, serve, launch, openTab } from "./lib/browser.mjs";
+import { PAGES, serve, launch, openTab, previewOwner } from "./lib/browser.mjs";
 
 const root = process.argv[2] || "frontend";
 const port = 5599;
 const server = serve(root, port);
 const browser = await launch(port + 100);
+await previewOwner(browser, `http://127.0.0.1:${port}/`); // trang admin cần phiên chủ shop (xem thử)
 let problems = 0;
 for (const pg of PAGES) {
   for (const width of [1440, 375]) {

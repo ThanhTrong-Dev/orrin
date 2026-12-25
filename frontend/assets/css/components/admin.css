@@ -431,6 +431,39 @@
   pointer-events: none;
 }
 
+/* ---------- DẢI "PREVIEW MODE" (phiên xem thử chủ shop, admin-shell.js chèn vào) ---------- */
+.admin-preview {
+  padding: 12px 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--lime-pastel);
+  color: var(--dark);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.admin-preview strong {
+  font-weight: 500;
+}
+
+.admin-preview__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.admin-preview__link:hover,
+.admin-preview__link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 767px) {
+  .admin-preview {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
 /* ---------- MÀN HÌNH NHỎ (Figma không vẽ, co giãn cơ bản) ---------- */
 @media (max-width: 1280px) {
   .admin-side {

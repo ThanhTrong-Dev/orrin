@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="assets/css/components/admin.css">
   <link rel="stylesheet" href="assets/css/components/page-loading.css">
   <link rel="stylesheet" href="assets/css/pages/admin-overview.css">
+  <!-- Giấu nội dung tới khi kiểm tra xong đăng nhập (admin-shell.js) -->
+  <script src="assets/js/page-loading.js" data-always></script>
 </head>
 <body class="page-light page-admin">
   <div class="admin">
@@ -40,7 +42,7 @@
     </div>
     <div class="admin-side__bottom">
       <a class="admin-nav__item" href="index.html"><span class="admin-nav__icon admin-nav__icon--viewstore" aria-hidden="true"></span><span class="admin-nav__label">View store</span></a>
-      <a class="admin-nav__item" href="login.html"><span class="admin-nav__icon admin-nav__icon--logout" aria-hidden="true"></span><span class="admin-nav__label">Log out</span></a>
+      <a class="admin-nav__item" href="login.html" data-admin-logout><span class="admin-nav__icon admin-nav__icon--logout" aria-hidden="true"></span><span class="admin-nav__label">Log out</span></a>
     </div>
   </aside>
 

@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
-import { PAGES, serve, launch, openTab, sleep } from "./lib/browser.mjs";
+import { PAGES, serve, launch, openTab, sleep, previewOwner } from "./lib/browser.mjs";
 
 // [rộng, cao, trạng thái]
 const RUNS = [
@@ -56,6 +56,8 @@ const fileName = (key) => key.replace(/[^a-z0-9@x.-]+/gi, "_") + ".json";
 async function worker(root, outDir, port, pageIndexes) {
   const server = serve(root, port);
   const browser = await launch(port + 100);
+  // Trang admin cần phiên chủ shop (xem thử). Bản cũ chưa có đăng nhập thì bỏ qua.
+  await previewOwner(browser, `http://127.0.0.1:${port}/`).catch(() => {});
   for (const i of pageIndexes) {
     const pg = PAGES[i];
     for (const [width, height, state] of RUNS) {

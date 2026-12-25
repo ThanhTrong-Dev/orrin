@@ -9,7 +9,9 @@ export function validate(part, schema) {
       const fields = {};
       for (const issue of result.error.issues) {
         const key = issue.path.join(".") || part;
-        fields[key] ??= issue.message;
+        // Không gửi body (hoặc gửi sai kiểu) thì báo dễ hiểu thay cho câu mặc định của zod
+        const message = issue.path.length || req[part] !== undefined ? issue.message : "Request body is missing.";
+        fields[key] ??= message;
       }
       return next(new HttpError(400, "VALIDATION_ERROR", Object.values(fields)[0], fields));
     }

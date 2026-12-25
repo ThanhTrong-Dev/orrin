@@ -4,36 +4,47 @@
      đang dùng (giá theo đô, ảnh img / alt...), nên module không phải sửa.
    - Đơn hàng, số liệu admin: vẫn đọc data/orders.js. API admin cần đăng nhập,
      làm ở Giai đoạn 9 và 11.
-   Mở bằng Live Server (cổng 5500) thì gọi server ở cổng 3000 (server cho phép khi chạy ở máy).
+   - Tài khoản: đăng nhập chủ shop, phiên xem thử, đăng xuất (cookie httpOnly do server giữ).
+   Mở bằng Live Server (cổng 5500) thì gọi server cổng 3000 cùng tên máy (127.0.0.1 → 127.0.0.1:3000),
+   để trình duyệt coi là cùng site và gửi kèm cookie đăng nhập.
    ========================================================== */
 import { ORDERS, HISTORY } from "../data/orders.js";
 
-const API = location.port === "5500" ? "http://localhost:3000/api" : "/api";
+const API = location.port === "5500" ? `${location.protocol}//${location.hostname}:3000/api` : "/api";
 
 // Tiến độ học là của từng học viên (lưu theo tài khoản ở giai đoạn sau). Bản demo cố định:
 const DEMO_PROGRESS = { completed: [1, 2, 3, 4], current: 5 };
 
-// Lỗi khi gọi API: status = mã HTTP (0 = không kết nối được server)
+// Lỗi khi gọi API: status = mã HTTP (0 = không kết nối được server), fields = lỗi từng ô
 export class ApiError extends Error {
-  constructor(status, code, message) {
+  constructor(status, code, message, fields) {
     super(message);
     this.status = status;
     this.code = code;
+    this.fields = fields;
   }
 }
 
-async function request(path) {
+// Gửi kèm cookie phiên; lệnh ghi luôn gửi JSON (server chặn kiểu khác)
+async function request(path, { method = "GET", body } = {}) {
+  const init = { method, credentials: "include", headers: { Accept: "application/json" } };
+  if (method !== "GET") {
+    init.headers["Content-Type"] = "application/json";
+    init.body = JSON.stringify(body ?? {});
+  }
   let res;
   try {
-    res = await fetch(API + path, { headers: { Accept: "application/json" } });
+    res = await fetch(API + path, init);
   } catch {
     throw new ApiError(0, "NETWORK", "Could not reach the server.");
   }
-  const body = await res.json().catch(() => null);
+  if (res.status === 204) return null;
+  const data = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new ApiError(res.status, body?.error?.code ?? "HTTP_ERROR", body?.error?.message ?? `Request failed (${res.status}).`);
+    const err = data?.error;
+    throw new ApiError(res.status, err?.code ?? "HTTP_ERROR", err?.message ?? `Request failed (${res.status}).`, err?.fields);
   }
-  return body;
+  return data;
 }
 
 // Bỏ trường rỗng (null) để module vẫn kiểm tra kiểu "if (product.pill)" như trước
@@ -100,4 +111,30 @@ export async function getOrders() {
 // Số liệu các tháng trước: biểu đồ doanh thu + so sánh với tháng 11
 export async function getSalesHistory() {
   return HISTORY;
+}
+
+/* --- Tài khoản ---
+   Phiên trả về: { mode: "owner" | "preview-owner" | "preview-student", canSave, user } */
+
+// Phiên hiện tại; chưa đăng nhập thì trả null (không coi là lỗi)
+export async function getSession() {
+  try {
+    return await request("/auth/me");
+  } catch (err) {
+    if (err.status === 401) return null;
+    throw err;
+  }
+}
+
+export function logIn(email, password) {
+  return request("/auth/login", { method: "POST", body: { email, password } });
+}
+
+// role: "owner" | "student" (nút xem thử ở trang Log in)
+export function startPreview(role) {
+  return request("/auth/preview", { method: "POST", body: { role } });
+}
+
+export function logOut() {
+  return request("/auth/logout", { method: "POST" });
 }

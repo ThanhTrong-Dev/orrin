@@ -7,7 +7,7 @@
 
 DROP TABLE IF EXISTS order_items, orders, discount_codes, monthly_sales,
   product_lessons, lessons, course_modules, courses, products,
-  free_lesson_signups, users CASCADE;
+  free_lesson_signups, users, session CASCADE;
 
 -- Tài khoản. Hiện chỉ có chủ shop (role 'admin'); học viên đăng ký để sau.
 CREATE TABLE users (
@@ -138,3 +138,12 @@ CREATE TABLE free_lesson_signups (
   email      TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Phiên đăng nhập (connect-pg-simple đọc / ghi). Lưu ở database để server khởi động lại
+-- (hoặc Render chạy nhiều máy) không làm mất phiên. sess = { mode, userId } (backend/src/config/session.js)
+CREATE TABLE IF NOT EXISTS session (
+  sid    VARCHAR PRIMARY KEY,
+  sess   JSON NOT NULL,
+  expire TIMESTAMP(6) NOT NULL
+);
+CREATE INDEX IF NOT EXISTS session_expire_idx ON session (expire);

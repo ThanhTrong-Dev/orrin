@@ -19,6 +19,7 @@ export function errorHandler(err, req, res, next) {
   if (err instanceof HttpError) {
     const body = { code: err.code, message: err.message };
     if (err.fields) body.fields = err.fields;
+    if (err.extra) Object.assign(body, err.extra);
     return res.status(err.status).json({ error: body });
   }
   // Lỗi không lường trước: ghi log ở server, không lộ chi tiết ra ngoài

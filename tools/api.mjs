@@ -1,7 +1,11 @@
 // Test API: gọi thẳng từng đường /api, kiểm tra mã trả về và nội dung.
 //   node tools/api.mjs
-// Dùng app Express thật + database trong backend/.env (chỉ đọc, không sửa dữ liệu).
+// Dùng app Express thật + database trong backend/.env. Chỉ đọc dữ liệu shop; phần đăng nhập
+// tạo 1 tài khoản tạm (mật khẩu ngẫu nhiên) rồi xoá ngay khi xong, kể cả khi test lỗi.
+import { randomBytes } from "node:crypto";
 import { serve } from "./lib/browser.mjs";
+import { pool } from "../backend/src/config/db.js";
+import bcrypt from "../backend/node_modules/bcryptjs/index.js";
 
 const port = 5597;
 const server = serve("frontend", port);
@@ -36,18 +40,73 @@ const CASES = [
   ["body quá 100KB → 413", "/products", 413, (b) => b.error.code === "PAYLOAD_TOO_LARGE", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "x".repeat(200_000) }) }],
 ];
 
-for (const [label, path, status, check, init] of CASES) {
+// Gọi 1 đường, kiểm tra mã + nội dung. cookie: "hũ" cookie dùng chung giữa các lần gọi (giả trình duyệt)
+async function run([label, path, status, check, init = {}], cookie) {
   let ok = false;
   let detail = "";
   try {
-    const res = await fetch(base + path, init);
-    const body = await res.json();
-    ok = res.status === status && (!check || check(body));
+    const headers = { ...init.headers };
+    if (cookie?.value) headers.Cookie = cookie.value;
+    const res = await fetch(base + path, { ...init, headers });
+    const setCookie = res.headers.get("set-cookie");
+    if (cookie && setCookie) {
+      cookie.raw = setCookie;
+      cookie.value = /Expires=Thu, 01 Jan 1970/.test(setCookie) ? "" : setCookie.split(";")[0];
+    }
+    const body = res.status === 204 ? null : await res.json();
+    ok = res.status === status && (!check || check(body, res));
     if (!ok) detail = ` (mã ${res.status}: ${JSON.stringify(body).slice(0, 160)})`;
     if (ok && res.headers.get("cache-control") !== "no-store") { ok = false; detail = " (thiếu Cache-Control: no-store)"; }
   } catch (e) { detail = ` (lỗi: ${e.message})`; }
   console.log(`  ${ok ? "✓" : "✗"} ${label}${detail}`);
   ok ? passed++ : failed++;
+}
+
+console.log("Sản phẩm, khoá học");
+for (const c of CASES) await run(c);
+
+// --- Đăng nhập ---
+const json = (body) => ({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const TEMP_EMAIL = `api-test-${randomBytes(4).toString("hex")}@example.com`;
+const TEMP_PASSWORD = randomBytes(18).toString("base64url");
+
+try {
+  await pool.query("INSERT INTO users (email, password_hash, name, role) VALUES ($1, $2, 'API test', 'admin')",
+    [TEMP_EMAIL, await bcrypt.hash(TEMP_PASSWORD, 4)]);
+
+  console.log("\nĐăng nhập, phiên xem thử, đăng xuất");
+  const jar = { value: "" };
+  for (const c of [
+    ["chưa đăng nhập: /auth/me → 401", "/auth/me", 401, (b) => b.error.code === "NOT_SIGNED_IN"],
+    ["gửi form (không phải JSON) → 415", "/auth/login", 415, (b) => b.error.code === "UNSUPPORTED_MEDIA_TYPE",
+      { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "email=a%40b.co&password=x" }],
+    ["body trống → 400 báo từng ô", "/auth/login", 400, (b) => b.error.code === "VALIDATION_ERROR" && (b.error.message === "Request body is missing." || (!!b.error.fields.email && !!b.error.fields.password)), { method: "POST", headers: { "Content-Type": "application/json" } }],
+    ["email sai dạng → 400 lỗi ô email", "/auth/login", 400, (b) => !!b.error.fields.email, json({ email: "abc", password: "x" })],
+    ["email không có tài khoản → 401 câu chung", "/auth/login", 401, (b) => b.error.message === "Email or password is incorrect.", json({ email: "nobody@example.com", password: "whatever" })],
+    ["sai mật khẩu → 401 cùng câu (không lộ email có tồn tại)", "/auth/login", 401, (b) => b.error.message === "Email or password is incorrect.", json({ email: TEMP_EMAIL, password: "wrong" })],
+    ["xem thử: role lạ → 400", "/auth/preview", 400, (b) => !!b.error.fields.role, json({ role: "admin" })],
+  ]) await run(c, jar);
+
+  for (const c of [
+    ["View as store owner → phiên xem thử, không được lưu", "/auth/preview", 200, (b) => b.mode === "preview-owner" && b.canSave === false && b.user === null, json({ role: "owner" })],
+    ["/auth/me nhận phiên xem thử", "/auth/me", 200, (b) => b.mode === "preview-owner"],
+    ["đăng nhập đúng → chủ shop, được lưu", "/auth/login", 200, (b) => b.mode === "owner" && b.canSave === true && b.user.email === TEMP_EMAIL && !("password_hash" in b.user), json({ email: TEMP_EMAIL.toUpperCase(), password: TEMP_PASSWORD })],
+    ["cookie: HttpOnly + SameSite=Lax", "/auth/me", 200, () => /HttpOnly/i.test(jar.raw) && /SameSite=Lax/i.test(jar.raw)],
+    ["/auth/me nhận chủ shop", "/auth/me", 200, (b) => b.mode === "owner" && b.user.email === TEMP_EMAIL],
+    ["đăng xuất → 204", "/auth/logout", 204, null, json({})],
+    ["sau đăng xuất: /auth/me → 401", "/auth/me", 401],
+  ]) await run(c, jar);
+
+  // Tài khoản bị xoá khi đang đăng nhập → phiên hết hiệu lực
+  await run(["đăng nhập lại", "/auth/login", 200, (b) => b.mode === "owner", json({ email: TEMP_EMAIL, password: TEMP_PASSWORD })], jar);
+  await pool.query("DELETE FROM users WHERE email = $1", [TEMP_EMAIL]);
+  await run(["tài khoản bị xoá → phiên hết hiệu lực (401)", "/auth/me", 401], jar);
+
+  // Giới hạn đăng nhập sai: 5 lần / 15 phút. Ở trên đã sai 4 lần (2 lỗi 400 + 2 lỗi 401)
+  await run(["sai lần thứ 5 → vẫn 401", "/auth/login", 401, null, json({ email: "nobody@example.com", password: "x" })]);
+  await run(["sai lần thứ 6 → 429 khoá tạm", "/auth/login", 429, (b) => b.error.code === "TOO_MANY_REQUESTS", json({ email: "nobody@example.com", password: "x" })]);
+} finally {
+  await pool.query("DELETE FROM users WHERE email = $1", [TEMP_EMAIL]);
 }
 
 server.close();

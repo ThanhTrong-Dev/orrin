@@ -120,9 +120,10 @@ await scenario("Checkout điện thoại: chia 2 bước", { url: "checkout.html
   ["Edit → về bước 1", `${click(".checkout__edit button")} return !${$(".checkout__form")}.classList.contains("is-step-2")`],
 ]);
 
-await scenario("Log in: báo lỗi, lời nhắn demo", { url: "login.html" }, [
+await scenario("Log in: báo lỗi, server từ chối mật khẩu sai", { url: "login.html" }, [
   ["gửi form trống → viền lỗi ô email", `${$("#login-form")}.requestSubmit(); return ${$("#login-email")}.getAttribute("aria-invalid") === "true" && document.activeElement === ${$("#login-email")}`],
-  ["điền đủ → lời nhắn bản demo", `const f = ${$("#login-form")}; f.elements.email.value = "an@mail.com"; f.elements.password.value = "x"; f.requestSubmit(); return f.querySelector(".login__message").textContent.includes("View as student") && !f.querySelector(".is-error")`],
+  ["sai mật khẩu → server báo, xoá ô mật khẩu", `const f = ${$("#login-form")}; f.elements.email.value = "nobody@example.com"; f.elements.password.value = "wrong-password"; f.requestSubmit(); return true`, 2000],
+  ["câu báo chung, không lộ email có tồn tại không", `const f = ${$("#login-form")}; return f.querySelector(".login__message").textContent === "Email or password is incorrect." && f.querySelector(".login__message").classList.contains("is-error") && f.elements.password.value === "" && !f.querySelector(".login__submit").disabled`],
   ["View as student → lesson.html, store owner → admin.html", `const b = document.querySelectorAll(".login__demo-btn"); return b[0].getAttribute("href") === "lesson.html" && b[1].getAttribute("href") === "admin.html"`],
 ]);
 
@@ -136,6 +137,33 @@ await scenario("Lesson Player: đổi bài, xong bài, tab", { url: "lesson.html
 
 await scenario("Lesson Player điện thoại: chỉ mở chương đang học", { url: "lesson.html?lesson=2", width: 375, height: 800 }, [
   ["chương 1 mở, chương 2–3 gập", `return [...document.querySelectorAll(".lp-module")].map((m) => m.classList.contains("is-open")).join() === "true,false,false"`],
+]);
+
+await scenario("Admin chưa đăng nhập → chuyển sang Log in", { url: "admin-orders.html?order=1047" }, [
+  ["về login.html, nhớ trang đang mở", `return location.pathname.endsWith("/login.html") && new URLSearchParams(location.search).get("next") === "admin-orders.html?order=1047"`],
+]);
+
+await scenario("View as student → phiên học viên, không vào được admin", { url: "login.html" }, [
+  ["bấm View as student → mở khoá học", `${click('[data-preview="student"]')} return true`, 2500],
+  ["đang ở lesson.html", `return location.pathname.endsWith("/lesson.html")`],
+  ["phiên học viên mở admin → bị chuyển về Log in", `location.assign("admin.html"); return true`, 2500],
+  ["đã về login.html", `return location.pathname.endsWith("/login.html")`],
+]);
+
+await scenario("Bị chuyển về Log in → View as store owner về đúng trang admin đang mở", { url: "login.html?next=admin-orders.html%3Forder%3D1046" }, [
+  ["bấm View as store owner", `${click('[data-preview="owner"]')} return true`, 3000],
+  ["về admin-orders.html?order=1046", `return location.pathname.endsWith("/admin-orders.html") && location.search === "?order=1046"`],
+]);
+
+await scenario("?next= trỏ ra trang lạ → bỏ qua, vào admin.html", { url: "login.html?next=https%3A%2F%2Fevil.example%2F" }, [
+  ["bấm View as store owner", `${click('[data-preview="owner"]')} return true`, 3000],
+  ["vẫn ở web của mình", `return location.origin === "${base.slice(0, -1)}" && location.pathname.endsWith("/admin.html")`],
+]);
+
+await scenario("View as store owner → admin xem thử", { url: "login.html" }, [
+  ["bấm View as store owner", `${click('[data-preview="owner"]')} return true`, 3000],
+  ["vào admin.html, hiện dải Preview mode, nội dung hiện ra", `return location.pathname.endsWith("/admin.html") && ${$(".admin-preview")}?.textContent.startsWith("Preview mode:") && !document.documentElement.classList.contains("page-loading") && document.querySelectorAll("[data-latest-rows] tr, .admin-table tbody tr").length > 0`],
+  ["server xác nhận phiên xem thử, không được lưu", `const r = await fetch("/api/auth/me", { credentials: "include" }); const b = await r.json(); return b.mode === "preview-owner" && b.canSave === false`],
 ]);
 
 await scenario("Admin Overview: số liệu, biểu đồ, bán chạy", { url: "admin.html" }, [
@@ -176,6 +204,11 @@ await scenario("Admin Orders: lọc, chọn đơn", { url: "admin-orders.html?or
   ["đơn đã giao: ẩn nút đổi trạng thái + huỷ", `return ${$("[data-order-next]")}.hidden && ${$("[data-order-cancel]")}.hidden`],
 ]);
 
+await scenario("Log out: huỷ phiên ở server", { url: "admin.html" }, [
+  ["bấm Log out", `${click("[data-admin-logout]")} return true`, 2000],
+  ["về login.html, server báo chưa đăng nhập", `const r = await fetch("/api/auth/me", { credentials: "include" }); return location.pathname.endsWith("/login.html") && r.status === 401`],
+]);
+
 // Giả lập mất kết nối tới server: mọi fetch đều hỏng
 const API_DOWN = `window.fetch = () => Promise.reject(new TypeError("Failed to fetch"));`;
 
@@ -187,7 +220,7 @@ await scenario("Server lỗi: trang chi tiết sản phẩm", { url: "kit-detail
 
 await scenario("Server lỗi: Admin Products", { url: "admin-products.html", beforeLoad: API_DOWN, allowErrors: true }, [
   ["hiện khung báo lỗi đúng 1 lần", `return document.querySelectorAll(".load-error").length === 1`],
-  ["phần không cần server vẫn chạy (số đơn mới)", `return ${$("[data-admin-new]")}.textContent === "2"`],
+  ["chưa xác nhận được đăng nhập → nội dung admin vẫn ẩn", `return getComputedStyle(${$("main")}).visibility === "hidden" && location.pathname.endsWith("/admin-products.html")`],
 ]);
 
 await scenario("Lesson Player: mở bài theo ?lesson= từ database", { url: "lesson.html?lesson=3" }, [

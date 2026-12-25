@@ -38,7 +38,7 @@
         <p class="login__text">Bought a set? Use the email from your order to open the course.</p>
       </div>
 
-      <!-- Bản demo chưa có tài khoản thật: gửi form chỉ báo lời nhắn (login-form.js) -->
+      <!-- Đăng nhập chủ shop thật: server kiểm tra mật khẩu (login-form.js) -->
       <form class="login__form" id="login-form" novalidate>
         <div class="field">
           <label class="field__label" for="login-email">Email</label>
@@ -56,9 +56,9 @@
       <div class="login__demo">
         <p class="login__demo-text">Just looking around? Step into the demo.</p>
         <div class="login__demo-actions">
-          <a href="lesson.html" class="btn-line login__demo-btn">View as student</a>
+          <a href="lesson.html" class="btn-line login__demo-btn" data-preview="student">View as student</a>
           <!-- Trang quản lý ở chế độ xem thử: bấm được hết, lưu / xoá không ghi lại -->
-          <a href="admin.html" class="btn-line login__demo-btn">View as store owner</a>
+          <a href="admin.html" class="btn-line login__demo-btn" data-preview="owner">View as store owner</a>
         </div>
         <p class="login__note">Demo store: no account needed, nothing is saved.</p>
       </div>

@@ -147,3 +147,14 @@ export async function openTab(browser, { width = 1440, height = 900, beforeLoad 
   const close = async () => { off(); await send("Target.closeTarget", { targetId }); };
   return { send: (m, p) => send(m, p, sessionId), evaluate, goto, errors, close };
 }
+
+// Vào phiên xem thử chủ shop (như bấm "View as store owner") để mở được trang admin.
+// Cookie lưu chung cho mọi tab của trình duyệt này.
+export async function previewOwner(browser, base) {
+  const tab = await openTab(browser);
+  await tab.goto(base + "login.html", 300);
+  const mode = await tab.evaluate(`fetch("/api/auth/preview", { method: "POST", credentials: "include",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: "owner" }) }).then(r => r.json()).then(b => b.mode)`);
+  await tab.close();
+  if (mode !== "preview-owner") throw new Error("Không vào được phiên xem thử chủ shop: " + mode);
+}

@@ -63,7 +63,12 @@ initCheckout();
 initGallery();
 initLoginForm();
 await loadSafely(initLessonPlayer);
-await Promise.all([initAdminShell, initAdminOverview, initAdminProducts, initProductForm, initAdminOrders].map(loadSafely));
+// Trang admin: kiểm tra phiên trước (chưa đăng nhập thì admin-shell chuyển sang Log in, trả false)
+const adminSession = await loadSafely(initAdminShell);
+if (adminSession) {
+  await Promise.all([initAdminOverview, initAdminProducts, initProductForm, initAdminOrders].map(loadSafely));
+  document.documentElement.classList.remove("page-loading"); // được phép xem → hiện trang
+}
 
 // Mọi module đã chạy xong (công cụ kiểm tra trong tools/ chờ dấu hiệu này)
 document.documentElement.dataset.ready = "";

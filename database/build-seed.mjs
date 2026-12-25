@@ -82,8 +82,8 @@ for (const o of [...ORDERS].reverse()) {
   const subtotal = items.reduce((sum, it) => sum + it.price * it.qty, 0);
   const shipping = subtotal >= FREE_SHIP_FROM ? 0 : SHIP_FEE;
   out.push(
-    "INSERT INTO orders (id, status, customer_name, email, address_line, city, region, zip, country, subtotal_cents, shipping_cents, total_cents, created_at) VALUES (" +
-      [o.id, s(o.status), s(o.name), s(o.email), s(line), s(city), s(region), s(zip), "'United States'", subtotal, shipping, subtotal + shipping, s(o.date.replace("T", " "))].join(", ") +
+    "INSERT INTO orders (id, status, customer_name, email, address_line, city, region, zip, country, subtotal_cents, shipping_cents, total_cents, is_sample, created_at) VALUES (" +
+      [o.id, s(o.status), s(o.name), s(o.email), s(line), s(city), s(region), s(zip), "'United States'", subtotal, shipping, subtotal + shipping, "true", s(o.date.replace("T", " "))].join(", ") +
       ");",
   );
   for (const it of items) {

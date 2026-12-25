@@ -159,8 +159,8 @@ try {
     ["ảnh > 2 MB → 400", "/admin/products", 400, (b) => b.error.fields.image === "Image is larger than 2 MB.", send("POST", { ...good, image: { type: "image/png", data: "A".repeat(2_850_000) } })],
     ["trùng tên món khác (không phân biệt hoa thường) → 409 ô name", "/admin/products", 409, (b) => b.error.code === "NAME_TAKEN" && !!b.error.fields.name, send("POST", { ...good, name: "expert set" })],
     ["sửa món không có → 404", "/admin/products/no-such-thing", 404, null, send("PATCH", expertEdit)],
-    ["đơn hàng: 23 đơn mẫu, mới nhất trước, giá lúc mua", "/admin/orders", 200, (b) => b.items.length >= 23 && b.items[0].id >= b.items[1].id && b.items.find((o) => o.id === 1047)?.items[0].unitPriceCents === 11900 && b.items.find((o) => o.id === 1047).totalCents === 17800 && b.items.find((o) => o.id === 1048).customer.address === "12 Elm Road, Austin, TX 78701"],
-    ["số liệu: 5 tháng trước, tháng 11 có 19 đơn", "/admin/stats", 200, (b) => b.months.length === 5 && b.months[0].label === "Jul" && b.months[4].name === "November 2026" && b.months[4].orders === 19],
+    ["đơn hàng: đúng 23 đơn mẫu (không có đơn thật), tháng mẫu 12/2026, mới nhất trước, giá lúc mua", "/admin/orders", 200, (b) => b.items.length === 23 && b.period.name === "December 2026" && b.items[0].id >= b.items[1].id && b.items.find((o) => o.id === 1047)?.items[0].unitPriceCents === 11900 && b.items.find((o) => o.id === 1047).totalCents === 17800 && b.items.find((o) => o.id === 1048).customer.address === "12 Elm Road, Austin, TX 78701"],
+    ["số liệu: 5 tháng trước, tháng 11 có 19 đơn", "/admin/stats", 200, (b) => b.months.length === 5 && b.months[0].label === "Jul" && b.months[4].name === "November 2026" && b.months[4].orders === 19 && b.signups === 148],
     ["xem thử: New → Shipping hợp lệ → 403 PREVIEW_READ_ONLY", "/admin/orders/1048", 403, (b) => b.error.code === "PREVIEW_READ_ONLY" && b.error.wouldSave.from === "new" && b.error.wouldSave.status === "shipping", send("PATCH", { status: "shipping" })],
     ["New → Delivered (nhảy bước) → 422", "/admin/orders/1048", 422, (b) => b.error.code === "INVALID_STATUS_TRANSITION" && b.error.allowed.join() === "shipping,cancelled", send("PATCH", { status: "delivered" })],
     ["đơn đã giao không đổi được → 422", "/admin/orders/1045", 422, (b) => b.error.current === "delivered" && b.error.allowed.length === 0, send("PATCH", { status: "cancelled" })],
@@ -213,7 +213,14 @@ try {
     ["chủ shop: Shipping → New (lùi) → 422", `/admin/orders/${tempOrderId}`, 422, (b) => b.error.current === "shipping", send("PATCH", { status: "new" })],
     ["chủ shop: Shipping → Delivered → 200", `/admin/orders/${tempOrderId}`, 200, (b) => b.status === "delivered", send("PATCH", { status: "delivered" })],
     ["đơn đã giao: huỷ → 422", `/admin/orders/${tempOrderId}`, 422, null, send("PATCH", { status: "cancelled" })],
+    ["chủ shop: chỉ thấy đơn thật (có đơn tạm, không có đơn mẫu)", "/admin/orders", 200, (b) => b.items.some((o) => o.id === tempOrderId) && b.items.every((o) => o.id < 1026 || o.id > 1048)],
+    ["chủ shop: đổi đơn mẫu → 404", "/admin/orders/1048", 404, null, send("PATCH", { status: "shipping" })],
+    ["chủ shop: số liệu 5 tháng trước tính từ đơn thật", "/admin/stats", 200, (b) => b.months.length === 5 && typeof b.signups === "number" && b.months.every((m) => Number.isInteger(m.kitsCents))],
   ]) await run(c, owner);
+  for (const c of [
+    ["xem thử: không thấy đơn thật (tên / email khách)", "/admin/orders", 200, (b) => b.items.length === 23 && !b.items.some((o) => o.id === tempOrderId)],
+    ["xem thử: đổi đơn thật → 404", `/admin/orders/${tempOrderId}`, 404, null, send("PATCH", { status: "cancelled" })],
+  ]) await run(c, preview);
 
   // Tài khoản bị xoá khi đang đăng nhập → phiên hết hiệu lực
   await run(["đăng nhập lại", "/auth/login", 200, (b) => b.mode === "owner", json({ email: TEMP_EMAIL, password: TEMP_PASSWORD })], jar);

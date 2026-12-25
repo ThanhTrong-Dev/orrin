@@ -116,6 +116,8 @@ CREATE TABLE orders (
   shipping_cents INTEGER NOT NULL CHECK (shipping_cents >= 0),
   total_cents    INTEGER NOT NULL CHECK (total_cents >= 0),
   discount_code  TEXT REFERENCES discount_codes,
+  -- Đơn mẫu (dữ liệu Figma) chỉ hiện ở chế độ xem thử; chủ shop chỉ thấy đơn khách đặt thật
+  is_sample      BOOLEAN NOT NULL DEFAULT false,
   created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK (total_cents = subtotal_cents - discount_cents + shipping_cents)
 );

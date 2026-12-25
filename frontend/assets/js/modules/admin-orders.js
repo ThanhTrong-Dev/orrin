@@ -5,7 +5,7 @@
    - Nút theo trạng thái: New → "Mark as shipping", Shipping → "Mark as delivered", Cancel order.
      Chủ shop thật: lưu vào database (huỷ đơn hỏi xác nhận). Xem thử: server kiểm tra luật rồi báo không lưu
    ========================================================== */
-import { getOrders, setOrderStatus } from "../services/api.js";
+import { getOrderPeriod, getOrders, setOrderStatus } from "../services/api.js";
 import { el } from "../utils/dom.js";
 import { ORDER_STATUS, PREVIEW_NOTE, isOwner, longDate, orderNames, orderTotals, shortDate, tag, toast, usd } from "../utils/admin.js";
 
@@ -16,7 +16,7 @@ export async function initAdminOrders() {
   const body = document.querySelector("[data-orders-rows]");
   if (!body) return;
 
-  const orders = await getOrders();
+  const [orders, period] = await Promise.all([getOrders(), getOrderPeriod()]);
   const chips = document.querySelector("[data-orders-chips]");
   const empty = document.querySelector("[data-orders-empty]");
   const panel = document.querySelector("[data-order]");
@@ -29,8 +29,10 @@ export async function initAdminOrders() {
   // Dòng tóm tắt, số trên chip, số đơn mới ở menu (vẽ lại sau khi đổi trạng thái)
   function renderCounts() {
     const fresh = orders.filter((order) => order.status === "new").length;
-    document.querySelector("[data-orders-sub]").textContent =
-      `${orders.length} orders in December, ${fresh} waiting to be shipped`;
+    const inMonth = orders.filter((order) => { const d = new Date(order.date); return d >= period.start && d < period.end; }).length;
+    document.querySelector("[data-orders-sub]").textContent = orders.length
+      ? `${inMonth} ${inMonth === 1 ? "order" : "orders"} in ${period.month}, ${fresh} waiting to be shipped`
+      : "No orders yet. Orders placed in the shop show up here.";
     const count = (key) => orders.filter((order) => key === "all" || order.status === key).length;
     chipBtns.forEach((btn) => { btn.textContent = `${btn.dataset.label} (${count(btn.dataset.status)})`; });
     document.querySelectorAll("[data-admin-new]").forEach((badge) => {
@@ -67,6 +69,7 @@ export async function initAdminOrders() {
       });
     body.replaceChildren(...rows);
     empty.hidden = rows.length > 0;
+    empty.textContent = orders.length ? "No orders with this status." : "No orders yet.";
   }
 
   function select(order, fromClick = false) {
@@ -133,5 +136,7 @@ export async function initAdminOrders() {
   });
 
   renderList();
-  select(selected);
+  // Chưa có đơn nào (chủ shop, shop chưa bán được): ẩn khung chi tiết
+  panel.hidden = !selected;
+  if (selected) select(selected);
 }

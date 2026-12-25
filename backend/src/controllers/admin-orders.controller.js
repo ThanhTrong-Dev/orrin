@@ -2,7 +2,9 @@
 // zod → luật cần database (đơn có không, đổi đúng chiều không) → wouldSave → previewGuard → ownerTransaction
 import { previewGuard } from "../middleware/auth.js";
 import { ownerTransaction } from "../repositories/write-guard.js";
-import { listOrders, findOrderStatus, updateOrderStatus, listMonthlySales } from "../repositories/admin-orders.repository.js";
+import {
+  listOrders, findOrderStatus, updateOrderStatus, listMonthlySales, listRealMonthlySales, currentPeriod, countSignupsThisMonth,
+} from "../repositories/admin-orders.repository.js";
 import { NEXT_STATUS } from "../validators/admin-orders.js";
 import { HttpError, notFound } from "../utils/http-error.js";
 
@@ -26,23 +28,36 @@ const toOrder = (row) => ({
   totalCents: row.total_cents,
 });
 
+// Chủ shop chỉ thấy đơn khách đặt thật. Xem thử (ai cũng vào được) chỉ thấy đơn mẫu,
+// để không lộ tên / email / địa chỉ khách thật cho người lạ
+const sampleFor = (req) => req.session.mode !== "owner";
+
+// Lượt đăng ký học thử tháng mẫu: form Free lesson chưa lưu thật (Giai đoạn 12), dùng số Figma
+const SAMPLE_SIGNUPS = 148;
+
 export async function getOrders(req, res) {
-  res.json({ items: (await listOrders()).map(toOrder) });
+  const sample = sampleFor(req);
+  const [rows, period] = await Promise.all([listOrders(sample), currentPeriod(sample)]);
+  res.json({ items: rows.map(toOrder), period });
 }
 
 export async function getStats(req, res) {
-  const months = await listMonthlySales();
+  const sample = sampleFor(req);
+  const [months, signups] = await Promise.all(sample
+    ? [listMonthlySales(), SAMPLE_SIGNUPS]
+    : [listRealMonthlySales(), countSignupsThisMonth()]);
   res.json({
     months: months.map((m) => ({
       label: m.label, name: m.name, kitsCents: m.kits_cents, toolsCents: m.tools_cents, orders: m.orders, signups: m.signups,
     })),
+    signups,
   });
 }
 
 export async function changeOrderStatus(req, res) {
   const { id } = req.valid.params;
   const { status } = req.valid.body;
-  const order = await findOrderStatus(id);
+  const order = await findOrderStatus(id, sampleFor(req));
   if (!order) throw notFound("This order does not exist.");
   const allowed = NEXT_STATUS[order.status];
   if (!allowed.includes(status)) {

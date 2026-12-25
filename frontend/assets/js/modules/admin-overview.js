@@ -1,14 +1,15 @@
 /* ==========================================================
    ADMIN OVERVIEW (admin.html)
-   - 4 ô số liệu tháng 12: tính từ đơn hàng, so với tháng 11
-   - Biểu đồ "Revenue by month" (SVG): 5 tháng trước + tháng 12 từ đơn hàng.
+   - 4 ô số liệu "tháng này": tính từ đơn hàng, so với tháng trước
+     (chủ shop: tháng hiện tại, đơn thật; xem thử: tháng 12/2026, đơn mẫu)
+   - Biểu đồ "Revenue by month" (SVG): 5 tháng trước + tháng này.
      Rê chuột hoặc dùng phím ← → để xem số từng tháng
-   - Best sellers: 4 món bán nhiều cái nhất tháng 12, xếp theo doanh thu
+   - Best sellers: 4 món bán nhiều cái nhất tháng này, xếp theo doanh thu
    - Latest orders: 4 đơn mới nhất
    Doanh thu = tiền hàng theo giá lúc mua (không tính phí ship), bỏ đơn đã huỷ.
    Dữ liệu: /api/admin/orders + /api/admin/stats (các tháng trước).
    ========================================================== */
-import { getOrders, getSalesHistory } from "../services/api.js";
+import { getOrderPeriod, getOrders, getSalesHistory } from "../services/api.js";
 import { el, svgEl } from "../utils/dom.js";
 import { ORDER_STATUS, orderNames, orderTotals, shortDate, tag, usd } from "../utils/admin.js";
 
@@ -16,7 +17,8 @@ export async function initAdminOverview() {
   const page = document.querySelector("[data-overview-stats]");
   if (!page) return;
 
-  const [orders, history] = await Promise.all([getOrders(), getSalesHistory()]);
+  const [all, period, history] = await Promise.all([getOrders(), getOrderPeriod(), getSalesHistory()]);
+  const orders = all.filter((order) => { const d = new Date(order.date); return d >= period.start && d < period.end; });
   const live = orders.filter((order) => order.status !== "cancelled");
 
   // Cộng tiền hàng theo bộ kit / món lẻ + đếm từng món
@@ -35,27 +37,34 @@ export async function initAdminOverview() {
   });
 
   renderStats(orders, kits + tools, history);
-  renderChart([...history.months, { label: "Dec", name: "December 2026", kits, tools }]);
+  renderChart([...history.months, { label: period.label, name: period.name, kits, tools }]);
   // Best sellers: 4 món bán nhiều cái nhất, xếp theo doanh thu (như Figma)
   renderBest([...sold.values()].sort((a, b) => b.qty - a.qty).slice(0, 4).sort((a, b) => b.amount - a.amount));
-  renderLatest(orders.slice(0, 4));
+  renderLatest(all.slice(0, 4));
 
-  const fresh = orders.filter((order) => order.status === "new").length;
-  document.querySelector("[data-overview-sub]").textContent =
-    `${fresh} new ${fresh === 1 ? "order is" : "orders are"} waiting to be shipped.`;
+  const fresh = all.filter((order) => order.status === "new").length;
+  document.querySelector("[data-overview-sub]").textContent = fresh
+    ? `${fresh} new ${fresh === 1 ? "order is" : "orders are"} waiting to be shipped.`
+    : "No new orders waiting to be shipped.";
 }
 
 // "+13%", "−$15": dấu trừ thật (−) như Figma
 const signed = (n, format = String) => (n < 0 ? "−" : "+") + format(Math.abs(n));
 
 function renderStats(orders, revenue, history) {
-  const nov = history.november;
-  const average = Math.round(revenue / orders.length);
+  const prev = history.previous;
+  const vs = ` vs ${prev.month}`;
+  // Chia cho 0 (tháng chưa có đơn) thì coi như 0, không hiện NaN
+  const avg = (total, count) => (count ? Math.round(total / count) : 0);
+  const average = avg(revenue, orders.length);
   const values = {
-    revenue: [usd(revenue), `${signed(Math.round(((revenue - nov.revenue) / nov.revenue) * 100))}% vs November`],
-    orders: [String(orders.length), `${signed(orders.length - nov.orders)} vs November`],
-    average: [usd(average), `${signed(average - Math.round(nov.revenue / nov.orders), usd)} vs November`],
-    signups: [String(history.signups), `${signed(history.signups - nov.signups)} vs November`],
+    // Tháng trước chưa có doanh thu thì không tính được %, chỉ ghi số tiền tăng
+    revenue: [usd(revenue), prev.revenue
+      ? `${signed(Math.round(((revenue - prev.revenue) / prev.revenue) * 100))}%${vs}`
+      : `${signed(revenue, usd)}${vs}`],
+    orders: [String(orders.length), `${signed(orders.length - (prev.orders ?? 0))}${vs}`],
+    average: [usd(average), `${signed(average - avg(prev.revenue, prev.orders ?? 0), usd)}${vs}`],
+    signups: [String(history.signups), `${signed(history.signups - (prev.signups ?? 0))}${vs}`],
   };
   for (const [key, [value, delta]] of Object.entries(values)) {
     document.querySelector(`[data-stat="${key}"]`).textContent = value;
@@ -204,6 +213,10 @@ function smooth(points) {
 }
 
 function renderBest(rows) {
+  if (!rows.length) {
+    document.querySelector("[data-best]").replaceChildren(el("li", { class: "admin-empty" }, "No sales this month yet."));
+    return;
+  }
   document.querySelector("[data-best]").replaceChildren(...rows.map(({ product, qty, amount }) =>
     el("li", { class: "admin-best__item" },
       el("img", { class: "admin-thumb", src: product.img, alt: "", width: 44, height: 44, loading: "lazy" }),
@@ -214,6 +227,11 @@ function renderBest(rows) {
 }
 
 function renderLatest(orders) {
+  if (!orders.length) {
+    document.querySelector("[data-latest]").replaceChildren(
+      el("tr", {}, el("td", { class: "admin-empty", colspan: 6 }, "No orders yet. Orders placed in the shop show up here.")));
+    return;
+  }
   document.querySelector("[data-latest]").replaceChildren(...orders.map((order) =>
     el("tr", {},
       el("td", {}, el("a", { href: `admin-orders.html?order=${order.id}` }, `#${order.id}`)),

@@ -110,11 +110,24 @@ export async function getCourse() {
 const dollars = (cents) => cents / 100;
 
 // Đơn hàng (trang admin), mới nhất trước. items: tên + giá lúc mua.
+// Chủ shop: đơn khách đặt thật; xem thử: đơn mẫu. Kèm "tháng này" (period) để Overview / Orders đếm đơn trong tháng.
 // Mỗi trang chỉ gọi 1 lần (khung admin đếm đơn mới + trang Orders / Overview dùng chung)
 let ordersPromise;
-export function getOrders() {
-  ordersPromise ??= request("/admin/orders").then(({ items }) => items.map(toOrder));
+function loadOrders() {
+  ordersPromise ??= request("/admin/orders").then(({ items, period }) => ({
+    orders: items.map(toOrder),
+    period: { ...period, start: new Date(period.start), end: new Date(period.end) },
+  }));
   return ordersPromise;
+}
+
+export async function getOrders() {
+  return (await loadOrders()).orders;
+}
+
+// { label: "Dec", month: "December", name: "December 2026", start, end }
+export async function getOrderPeriod() {
+  return (await loadOrders()).period;
 }
 
 function toOrder(o) {
@@ -141,17 +154,20 @@ function toOrder(o) {
   };
 }
 
-// Lượt đăng ký học thử tháng này: form Free lesson chưa lưu thật (Giai đoạn 12), tạm dùng số Figma
-const DEMO_SIGNUPS = 148;
-
-// Số liệu các tháng trước: biểu đồ doanh thu + so sánh với tháng trước
+// 5 tháng trước "tháng này" + số đăng ký học thử tháng này.
+// previous = tháng ngay trước, để so sánh ("+13% vs November")
 export async function getSalesHistory() {
-  const { months } = await request("/admin/stats");
+  const { months, signups } = await request("/admin/stats");
   const last = months.at(-1);
   return {
     months: months.map((m) => ({ label: m.label, name: m.name, kits: dollars(m.kitsCents), tools: dollars(m.toolsCents) })),
-    november: { revenue: dollars(last.kitsCents + last.toolsCents), orders: last.orders, signups: last.signups },
-    signups: DEMO_SIGNUPS,
+    previous: {
+      month: last.name.split(" ")[0],
+      revenue: dollars(last.kitsCents + last.toolsCents),
+      orders: last.orders,
+      signups: last.signups,
+    },
+    signups,
   };
 }
 

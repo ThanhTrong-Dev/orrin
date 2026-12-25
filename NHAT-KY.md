@@ -7,13 +7,12 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ## 2026-12-26
 
-**Giai đoạn 11, phần sản phẩm: chủ shop thêm / sửa / xoá thật (chưa commit)**
+**Giai đoạn 11, phần sản phẩm: chủ shop thêm / sửa / xoá thật (đã commit)**
 - Đăng nhập bằng tài khoản chủ shop thì nút Save, Delete trong admin lưu thật vào database: thêm món mới (có ảnh), sửa giá, kho, tên..., xoá.
 - Xoá thì món bị ẩn khỏi cửa hàng chứ không mất hẳn, để đơn hàng cũ vẫn còn tên món. Trước khi xoá có hỏi lại.
 - Ảnh tải lên lưu ngay trong database (tối đa 2 MB, JPG/PNG, ít nhất 800 × 800). Server tự đọc file để chắc đó là ảnh thật, không chỉ tin đuôi file.
 - "View as store owner": vẫn bấm được mọi nút. Server kiểm tra đủ mọi luật như chủ shop thật, nhập sai thì báo lỗi đúng ô, nhập đúng thì báo "everything checks out, but changes are not saved". Có 2 lớp chặn ghi, test đã so database trước và sau: không đổi gì.
 - Sửa thêm 1 lỗi cũ: chạy qua server thì khung xem trước ảnh vừa chọn không hiện (bị lớp bảo mật chặn). Giờ đã hiện.
-- Chưa làm: phần đơn hàng của admin.
 
 **Giai đoạn 11, phần đơn hàng (xong, đã commit)**
 - Trang Orders: chủ shop bấm "Mark as shipping / delivered", "Cancel order" là lưu thật. Đổi sai thứ tự (vd đơn đã giao mà huỷ) server không cho.
@@ -26,6 +25,48 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 - Nút View store trong admin giờ mở trang Shaving Kits.
 - Đăng nhập chủ shop được nhớ 30 ngày. Chữ "Log in" trên nav đổi thành tên tài khoản, bấm vào là vào admin luôn; mở trang Log in khi đã đăng nhập cũng vào thẳng admin.
 - Giá lẻ hiện đủ 2 số ($36.50 thay vì $36.5).
+
+**Kiểm tra toàn site lúc ông ngủ (đã commit `cf9760d`)**
+Mình và một agent đóng vai khách và chủ shop, tìm được rồi sửa:
+- Gợi ý "Popular" trong giỏ hàng luôn hiện $119 → giờ lấy giá thật, món đã xoá hoặc hết hàng thì ẩn.
+- Có hơn 27 món thì trang 4 không có nút → giờ tự thêm nút trang.
+- Món hết hàng vẫn bấm mua được → nút thành "Sold out", không bấm được.
+- Trang bộ kit lỗi trắng khi một món trong bộ bị xoá; link `?item=` sai không báo gì → giờ bỏ món thiếu, link sai thì quay về Shaving Kits.
+- Lọc giá bỏ sót giá có số lẻ (vd $49.50) → đã sửa.
+- Tên tài khoản dài đè lên nav → cắt bằng dấu "…".
+- Bảng sản phẩm admin trên tablet 768px bị chật → cho cuộn ngang.
+- Tài khoản chủ shop bị xoá thì phiên đăng nhập cũ mất quyền ngay.
+
+**Việc ông cần check (mai mình hỏi lại)**
+- [ ] Sửa giá / thêm / xoá ở admin → Shaving Kits đổi theo.
+- [ ] Ảnh tải lên hiện cả khi mở bằng Live Server (5500) lẫn server (3000).
+- [ ] Nav hiện tên tài khoản; tắt trình duyệt mở lại vẫn còn đăng nhập.
+- [ ] View store mở Shaving Kits.
+- [ ] Orders: Mark as shipping → delivered; đơn đã giao không huỷ được.
+- [ ] Đặt kho một món = 0 → cửa hàng hiện "Sold out".
+- [ ] Bảng admin trên tablet.
+
+**Câu hỏi cho ông**
+1. Trả database về dữ liệu gốc? (Straight Razor về $119, xoá 2 món thử "Trọng" và "Trong"). Hiện 4 test e2e + 4 test api báo sai chỉ vì dữ liệu ông sửa tay, code không lỗi.
+2. Đổi tên tài khoản chủ shop từ "Store owner" sang tên ông?
+3. Duyệt các đề xuất giao diện bên dưới không?
+4. Làm Giai đoạn 12 (form học thử lưu thật, thay số 148)?
+5. Lưu ý khi lên Render: phải đặt `NODE_ENV=production`.
+6. Chưa sửa: bảng lọc trên mobile chưa giữ phím Tab bên trong (focus trap), mức nhỏ.
+
+**Lướt web thấy gì (chưa sửa, chờ ông duyệt)**
+- Không có trang nào bị giật bố cục (CLS gần 0).
+- Bấm link trong trang (vd "#pricing") thì nhảy cái rụp, chưa cuộn mượt.
+- Hiệu ứng hiện dần khi cuộn chỉ có ở Home và About, các trang khác hiện cứng.
+- Shaving Kits và trang bộ kit trống khoảng 0,2–0,35 giây lúc chờ dữ liệu. Có thể giữ như cũ hoặc làm khung xám (skeleton).
+
+**Nghiên cứu: chuyển trang mượt (View Transitions)**
+- Trình duyệt giờ tự làm hiệu ứng chuyển giữa 2 trang HTML thường, chỉ cần vài dòng CSS (`@view-transition { navigation: auto; }`), không cần JS hay framework. Hợp với site mình.
+- Chạy trên Chrome / Edge 126+, Safari 18.2+. Firefox chưa có, khi đó trang tải như bình thường, không lỗi.
+- Người bật "giảm chuyển động" trong máy thì tắt hiệu ứng.
+- Mình làm bản thử trên nhánh riêng `try/page-transitions`, chưa đụng `main`: trang cũ mờ đi, trang mới hiện lên và trượt nhẹ; thanh nav và menu admin đứng yên; bấm link trong trang thì cuộn mượt. Đã chạy smoke test, không lỗi.
+- Cách xem: `git switch try/page-transitions`, mở web bằng Chrome, bấm qua lại các trang. Quay lại: `git switch main`. Thích thì mình gộp vào.
+- Nguồn: css-tricks.com/cross-document-view-transitions-part-1, webperfclinic.com/article/cross-document-view-transitions-mpa-2026, motionlab.one/journal/page-transitions-with-the-view-transitions-api, xictron.com/en/blog/view-transitions-api-page-transitions-shop-2026
 
 ---
 

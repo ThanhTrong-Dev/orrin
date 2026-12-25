@@ -917,6 +917,9 @@ Vai trò từng phần:
 >   - Giá lẻ hiện đủ 2 số: admin `usd()` ("$36.50"), trang chi tiết dùng `money()`.
 > - **Lưu ý test:** e2e / api so số liệu Figma của dữ liệu mẫu (30 món, giá $119...). Database hiện có dữ liệu ông sửa tay (giá Straight Razor $29, 2 món "Trọng"/"Trong") nên 9 bài e2e + 4 bài api lệch số; trả dữ liệu về mẫu thì đạt lại.
 > - **Còn lại:** phần đơn hàng (đổi trạng thái, số liệu Overview đọc từ database; đơn cũ phải giữ giá lúc mua, hiện Overview tính theo giá hiện tại nên đổi giá làm đổi doanh thu cũ).
+> - **Kiểm tra toàn site (2026-12-26, commit `cf9760d`):** giỏ hàng "Popular" lấy giá DB và ẩn món xoá/hết hàng; tự thêm nút trang khi >27 món; hết hàng → nút "Sold out" (thẻ shop, trang bộ kit); trang bộ kit bỏ món thiếu, slug sai → `shaving-kits.html#tools`; lọc giá `under-50` / `50-100` / `over-100` đúng với giá lẻ; tên tài khoản dài cắt "…"; bảng admin ≤1024px cuộn ngang (min-width 1040px); `requireAdmin` kiểm tra lại user mỗi request. Chưa làm: focus trap của bảng lọc mobile.
+> - **Lướt thử (UX, chưa sửa, chờ duyệt):** CLS ≈ 0 mọi trang; chưa có cuộn mượt cho link `#`; `data-reveal` chỉ ở Home / About; `<main>` ẩn 0,2–0,35s lúc chờ dữ liệu ở Shaving Kits / bộ kit.
+> - **Bản thử chuyển trang:** nhánh `try/page-transitions` (commit `499e094`): `@view-transition { navigation: auto; }` trong `base/reset.css`, mờ ra / hiện vào + trượt 12px, `.nav` và `.admin-side` có `view-transition-name` riêng nên đứng yên, tắt khi `prefers-reduced-motion`, kèm `scroll-behavior: smooth`. Chưa gộp vào `main`.
 
 - **Việc làm:** viết endpoint 3.6; làm `admin.html` theo 4 màn hình Figma đã thiết kế.
 - **Định nghĩa hoàn thành:**

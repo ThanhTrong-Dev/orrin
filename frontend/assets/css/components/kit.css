@@ -7,17 +7,24 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* Khung ảnh vừa 1 màn hình: ảnh chính + hàng ảnh nhỏ + đệm = chiều cao màn hình trừ header (75px).
+   Cuộn đọc phần thông tin bên phải thì khung ảnh dính lại (sticky), cột trái không bị trống. */
 .kit__gallery {
+  position: sticky;
+  top: 0;
+  align-self: start;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 24px;
-  border-right: 1px solid var(--line);
 }
 
+/* Ảnh vuông, nhưng màn thấp thì khung thấp lại (giữ bề ngang, ảnh nằm giữa nền trắng).
+   255px = header 75 + đệm 48 + khoảng cách 12 + hàng ảnh nhỏ 120 */
 .kit__main {
   position: relative;
   aspect-ratio: 1;
+  max-height: max(320px, calc(100svh - 255px));
   background: var(--white);
 }
 
@@ -56,6 +63,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 1;
+  max-height: 120px;
   padding: 0;
   border: 1px solid transparent;
   background: var(--white);
@@ -71,11 +79,13 @@
   border-color: var(--dark);
 }
 
+/* Đường kẻ dọc giữa 2 cột nằm ở cột thông tin (cột cao hơn, khung ảnh dính thì ngắn), để kẻ hết chiều cao khối */
 .kit__info {
   display: flex;
   flex-direction: column;
   gap: 32px;
   padding: 48px 48px 64px;
+  border-left: 1px solid var(--line);
 }
 
 .kit__intro {
@@ -207,9 +217,29 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Xếp dọc: không dính. Ảnh vuông đặt giữa, cạnh = 45% chiều cao màn hình (không quá bề ngang),
+     để tên + giá lộ ra ngay màn đầu. Hàng ảnh nhỏ rộng bằng ảnh chính. */
   .kit__gallery {
-    border-right: 0;
+    position: static;
+    align-items: center;
     border-bottom: 1px solid var(--line);
+  }
+
+  .kit__info {
+    border-left: 0;
+  }
+
+  .kit__main,
+  .kit__thumbs {
+    width: min(100%, 45svh);
+  }
+
+  .kit__main {
+    max-height: none;
+  }
+
+  .kit__thumb {
+    max-height: none;
   }
 
   .kit__info {

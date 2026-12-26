@@ -60,6 +60,9 @@
   overflow: hidden;
   margin-bottom: 40px; /* → hàng số liệu */
   background: var(--dark);
+  /* Màn lớn: không cao quá màn hình (ảnh cắt bớt trên/dưới, bề ngang giữ nguyên) */
+  width: 100%;
+  max-height: max(480px, calc(100svh - 120px));
 }
 
 .course-hero__media > img {
@@ -136,6 +139,7 @@
 
   .course-hero__media {
     margin-bottom: 24px;
+    max-height: none; /* mobile giữ tỉ lệ Figma */
   }
 }
 

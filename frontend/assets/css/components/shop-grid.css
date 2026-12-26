@@ -183,6 +183,13 @@
     aspect-ratio: 672 / 637; /* dao cạo lớn */
   }
 
+  /* Ảnh lớn 1 cột (768–1024) không cao quá màn hình */
+  .shop__hero-img .shop__img,
+  .shop__master-img .shop__img {
+    width: 100%;
+    max-height: max(400px, calc(100svh - 120px));
+  }
+
   .shop__master-img .shop__img {
     aspect-ratio: 674 / 739; /* bộ Master lớn */
   }
@@ -272,6 +279,11 @@
   .shop__hero-img .shop__img,
   .shop__master-img .shop__img {
     aspect-ratio: 1 / 1;
+  }
+
+  .shop__hero-img .shop__img,
+  .shop__master-img .shop__img {
+    max-height: none; /* mobile giữ tỉ lệ Figma */
   }
 
   .shop__span-2 .shop__img {

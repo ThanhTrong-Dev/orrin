@@ -7,6 +7,15 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ## 2026-12-26
 
+**Sửa lỗi bố cục agent tìm ra (tối 26/12, mỗi phần 1 commit)**
+- Admin ở tablet / điện thoại: cả trang không còn trượt ngang, chỉ bảng tự cuộn trong khung (có bóng mờ ở mép báo còn cột). Tên sản phẩm ở "Latest orders" không bị cắt nữa.
+- Dải "Preview mode" thẳng lề với tiêu đề ở màn 768–1024 và điện thoại.
+- Form sửa sản phẩm trên điện thoại: 2 ô "In stock / Sold out" về đúng cao 52px (trước bị bóp còn 26px).
+- Lesson trên điện thoại: hàng tab có bóng mờ ở mép phải để biết còn tab khuất.
+- Ảnh Course hero (màn lớn) và ảnh lớn ở "Ritual Essentials" (màn 768–1024) không cao quá màn hình nữa; điện thoại giữ như Figma.
+- Log in trên laptop màn thấp (1280×720, 1024×768): 2 nút "View as…" nằm trong màn đầu.
+- Đã chạy lại: smoke không lỗi, e2e 112/112, api 114/114.
+
 **Sửa theo góp ý lần 2 (tối 26/12, mỗi phần 1 commit)**
 - Link chưa có trang (Contact, mạng xã hội, Privacy, Terms, "Contact us" ở FAQ): vẫn có hover, bấm vào không làm gì (trước đây cuộn ngược lên đầu trang).
 - Trang chi tiết sản phẩm: màn lớn thì khung ảnh vừa 1 màn hình và dính lại khi cuộn đọc thông tin; màn 1024 trở xuống ảnh vuông đặt giữa, tên sản phẩm hiện ngay màn đầu. Điện thoại giữ như Figma.

@@ -7,7 +7,13 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ## 2026-12-26
 
-**Sửa theo góp ý sau khi ông check (chiều 26/12)**
+**Sửa theo góp ý lần 2 (tối 26/12, mỗi phần 1 commit)**
+- Link chưa có trang (Contact, mạng xã hội, Privacy, Terms, "Contact us" ở FAQ): vẫn có hover, bấm vào không làm gì (trước đây cuộn ngược lên đầu trang).
+- Trang chi tiết sản phẩm: màn lớn thì khung ảnh vừa 1 màn hình và dính lại khi cuộn đọc thông tin; màn 1024 trở xuống ảnh vuông đặt giữa, tên sản phẩm hiện ngay màn đầu. Điện thoại giữ như Figma.
+- Admin ở tablet / điện thoại: thanh trên cùng có logo, số đơn mới và nút menu 2 gạch; bấm mở menu phủ kín có đủ các mục, View store, Log out.
+- Thẻ mentor và ảnh Stats (Home + About) vừa 1 màn hình ở màn từ 768px; điện thoại giữ như Figma. Ô trống trong lưới mentor là bố cục Figma, chưa đổi (đang hỏi ông).
+- Câu 4 (nút nhỏ trên điện thoại): giữ nguyên theo ý ông.
+
 - Overview: vạch dọc giữa ô "Free lesson sign-ups" và khối "Best sellers" giờ thẳng hàng ở mọi cỡ màn hình (ô số liệu thứ 4 rộng đúng bằng khối Best sellers).
 - Hiệu ứng cuộn: không trượt cả section nữa mà trượt từng item bên trong (nhãn, heading, đoạn văn, nút, thẻ). Trong mỗi section item hiện lần lượt cách nhau 0,09 giây, mỗi item 0,7 giây, kiểu ease-in-out. Đã sửa: thẻ đầu từng trượt cùng lúc với heading; item từng mờ dần đi lúc mở trang.
 - Shaving Kits, "Start With A Set": set mới thêm trong admin tự hiện. Hơn 3 set thì máy tính / tablet thành slider (nút ← → cạnh "Compare sets", kéo chuột / vuốt trackpad); điện thoại vẫn xếp dọc như Figma. Ảnh thẻ set thấp lại theo màn hình để cả thẻ nằm gọn trong 1 màn hình. Admin đếm cả set là đúng (admin quản lý mọi sản phẩm).

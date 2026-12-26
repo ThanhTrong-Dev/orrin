@@ -145,10 +145,13 @@
   }
 }
 
-/* Ảnh mentor: tỉ lệ Figma 431 × 540, ảnh lớn 912 × 600 */
+/* Ảnh mentor: tỉ lệ Figma 431 × 540, ảnh lớn 912 × 600.
+   Màn thấp thì ảnh thấp lại (cắt bớt, giữ bề ngang) để cả thẻ, gồm chú thích, vừa 1 màn hình:
+   320px = header 75 + đệm thẻ + chú thích */
 .mentor__img {
   width: 100%;
   aspect-ratio: 431 / 540;
+  max-height: max(300px, calc(100svh - 320px));
   object-fit: cover;
 }
 
@@ -216,6 +219,7 @@
   .mentor__img,
   .mentor__img--wide {
     aspect-ratio: 335 / 360;
+    max-height: none; /* điện thoại theo Figma */
   }
 
   .mentor__caption {

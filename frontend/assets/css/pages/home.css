@@ -527,9 +527,11 @@
 
 /* aspect-ratio: chiều cao luôn tính theo chiều rộng (Figma 1344 × 754),
    màn hình rộng bao nhiêu thì ảnh vẫn giữ đúng tỉ lệ, không bị bẹt */
+/* Màn thấp thì khung ảnh thấp lại (cắt giữa, giữ bề ngang) để ảnh vừa 1 màn hình */
 .stats__img {
   position: relative;
   aspect-ratio: 1344 / 754;
+  max-height: max(320px, calc(100svh - 140px));
   overflow: hidden;
   background: var(--dark);
 }
@@ -619,6 +621,7 @@
 
   .stats__img {
     aspect-ratio: 335 / 240;
+    max-height: none; /* điện thoại theo Figma */
   }
 
   .stat {

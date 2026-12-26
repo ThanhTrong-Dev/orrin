@@ -275,9 +275,11 @@
   line-height: 1.5;
 }
 
+/* Giống ảnh Stats trang chủ: màn thấp thì ảnh thấp lại (cắt giữa) để vừa 1 màn hình */
 .about-stats__img {
   width: 100%;
   aspect-ratio: 1344 / 754;
+  max-height: max(320px, calc(100svh - 140px));
   object-fit: cover;
 }
 
@@ -339,6 +341,7 @@
 
   .about-stats__img {
     aspect-ratio: 335 / 240;
+    max-height: none; /* điện thoại theo Figma */
   }
 }
 

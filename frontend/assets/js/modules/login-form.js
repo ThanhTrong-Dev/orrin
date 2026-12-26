@@ -7,6 +7,7 @@
      ("View as store owner" → admin chỉ đọc, "View as student" → khoá học).
    ========================================================== */
 import { getSession, logIn, maybeSignedIn, startPreview } from "../services/api.js";
+import { forgetNewOrders } from "../utils/admin.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Chỉ cho quay về trang admin của chính web (chặn ?next= trỏ ra trang lạ)
@@ -71,6 +72,7 @@ export async function initLoginForm() {
     say("Logging in…");
     try {
       await logIn(email.value.trim(), password.value);
+      forgetNewOrders(); // đổi tài khoản → số đơn mới đã nhớ không còn đúng
       location.assign(target);
     } catch (err) {
       say(explain(err), true);
@@ -89,6 +91,7 @@ export async function initLoginForm() {
       event.preventDefault();
       try {
         const role = link.dataset.preview;
+        forgetNewOrders();
         await startPreview(role);
         // Xem thử chủ shop: về đúng trang admin đang mở dở (nếu có ?next=)
         location.assign(role === "owner" ? target : link.getAttribute("href"));

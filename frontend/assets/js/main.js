@@ -23,6 +23,7 @@ import { initProductDetail } from "./modules/product-detail.js";
 import { initCart } from "./modules/cart.js";
 import { initFilterSort } from "./modules/filter-sort.js";
 import { initCatalogSync } from "./modules/catalog-sync.js";
+import { initSetsSlider } from "./modules/sets-slider.js";
 import { initAccountLink } from "./modules/account-link.js";
 import { initCheckout } from "./modules/checkout.js";
 import { initGallery } from "./modules/gallery.js";
@@ -62,6 +63,7 @@ initAccountLink(); // không chờ: chỉ đổi chữ "Log in" khi chủ shop �
 
 const pageProduct = await loadSafely(initProductDetail);
 await loadSafely(initCatalogSync); // tên, giá, kho trên thẻ khớp database, trước khi giỏ hàng / bộ lọc đọc thẻ
+initSetsSlider(); // hơn 3 bộ kit thì thành slider (cần lưới đã đủ bộ từ database)
 initCart(pageProduct);
 initFilterSort();
 initCheckout();

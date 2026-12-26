@@ -132,11 +132,21 @@ export function initFilterSort() {
   const toggle = tools.querySelector(".filters-toggle");
   const isSheetOpen = () => filters.classList.contains("is-open");
 
+  // Khoá (inert) mọi thứ ngoài khung lọc để phím Tab không chạy ra sản phẩm phía sau
+  function lockOutside(lock) {
+    for (let node = filters; node.parentElement && node !== document.body; node = node.parentElement) {
+      [...node.parentElement.children].forEach((sibling) => {
+        if (sibling !== node && sibling.tagName !== "SCRIPT") sibling.inert = lock;
+      });
+    }
+  }
+
   function setSheet(open) {
     if (!toggle) return;
     toggle.setAttribute("aria-expanded", String(open));
     filters.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
+    lockOutside(open);
     if (open) filters.querySelector(".filters__close").focus();
   }
 

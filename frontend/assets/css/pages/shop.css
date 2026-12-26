@@ -73,10 +73,12 @@
   border-left: 1px solid var(--line);
 }
 
-/* Khung ảnh vuông nền trắng, ảnh nằm trọn bên trong */
+/* Khung ảnh vuông nền trắng, ảnh nằm trọn bên trong.
+   Màn hình thấp thì khung thấp lại (không hẹp đi), để cả thẻ, gồm nút, nằm gọn trong 1 màn hình */
 .set-card__img {
   position: relative;
   aspect-ratio: 1;
+  max-height: max(280px, calc(100svh - 420px));
   background: var(--white);
 }
 
@@ -175,6 +177,59 @@ a.set-card__img {
   .set-card__info {
     margin-bottom: 8px;
   }
+}
+
+/* Đầu section: link "Compare sets" + nút trượt (khi có hơn 3 bộ) */
+.sets__nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.sets__arrows {
+  display: flex;
+  gap: 6px;
+}
+
+.sets__arrows[hidden] {
+  display: none;
+}
+
+.sets__arrows .arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Hơn 3 bộ: dải trượt ngang, thấy 3 thẻ, thẻ dừng đúng mép (sets-slider.js) */
+.sets__grid.is-slider {
+  grid-template-columns: none;
+  grid-auto-columns: calc(100% / 3);
+  grid-auto-flow: column;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.sets__grid.is-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.sets__grid.is-slider > .set-card {
+  scroll-snap-align: start;
+}
+
+.sets__grid.is-slider:focus-visible {
+  outline: 2px solid var(--gray-800);
+  outline-offset: -2px;
+}
+
+/* Đang nắm kéo: tắt snap để thẻ bám theo chuột, không bôi đen chữ */
+.sets__grid.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
 }
 
 /* BENEFITS: 3 cột */
@@ -349,9 +404,28 @@ a.set-card__img {
     display: none;
   }
 
+  /* Điện thoại xếp dọc → không cần nút trượt */
+  .page-kits .sets__nav {
+    display: none;
+  }
+
   .page-kits .sets__grid {
     gap: 40px;
     padding: 0 var(--pad-x) 64px;
+  }
+
+  /* Điện thoại theo Figma: các bộ xếp dọc, lướt xuống là thấy hết (không làm slider) */
+  .page-kits .sets__grid.is-slider {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    cursor: auto;
+  }
+
+  /* Ảnh vuông kín bề ngang như Figma (bỏ giới hạn chiều cao của màn lớn) */
+  .page-kits .set-card__img {
+    max-height: none;
   }
 
   .page-kits .set-card {

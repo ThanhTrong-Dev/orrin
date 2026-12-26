@@ -7,7 +7,7 @@
    ========================================================== */
 import { getOrderPeriod, getOrders, setOrderStatus } from "../services/api.js";
 import { el } from "../utils/dom.js";
-import { ORDER_STATUS, PREVIEW_NOTE, isOwner, longDate, orderNames, orderTotals, shortDate, tag, toast, usd } from "../utils/admin.js";
+import { ORDER_STATUS, PREVIEW_NOTE, isOwner, longDate, orderNames, orderTotals, shortDate, showNewOrders, tag, toast, usd } from "../utils/admin.js";
 
 const NEXT_STEP = { new: "Mark as shipping", shipping: "Mark as delivered" };
 const NEXT_STATUS = { new: "shipping", shipping: "delivered" };
@@ -35,10 +35,7 @@ export async function initAdminOrders() {
       : "No orders yet. Orders placed in the shop show up here.";
     const count = (key) => orders.filter((order) => key === "all" || order.status === key).length;
     chipBtns.forEach((btn) => { btn.textContent = `${btn.dataset.label} (${count(btn.dataset.status)})`; });
-    document.querySelectorAll("[data-admin-new]").forEach((badge) => {
-      badge.textContent = fresh || "";
-      badge.setAttribute("aria-label", `${fresh} new orders`);
-    });
+    showNewOrders(fresh);
   }
 
   // Chip: All + từng trạng thái, kèm số đơn

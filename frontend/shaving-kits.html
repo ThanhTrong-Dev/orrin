@@ -110,7 +110,14 @@
           <p class="section-label">[course + kit]</p>
           <h2 class="store-head__title" id="sets-title">Start With A Set</h2>
         </div>
-        <a href="course.html#pricing" class="section-label store-head__link">Compare sets →</a>
+        <div class="sets__nav">
+          <a href="course.html#pricing" class="section-label store-head__link">Compare sets →</a>
+          <!-- Nút trượt: chỉ hiện khi có hơn 3 bộ (sets-slider.js) -->
+          <div class="sets__arrows" hidden>
+            <button class="arrow-btn arrow-btn--prev" type="button" aria-label="Previous sets" data-sets-prev><span class="arrow-btn__icon" aria-hidden="true"><span class="icon__part" style="inset: 30.53% 9.13% 28.6% 9.13%"><span class="icon__fill" style="inset: -18.02% -4.51% -9.01% -4.51%"><img src="assets/images/icons/arrow.svg" alt=""></span></span></span></button>
+            <button class="arrow-btn" type="button" aria-label="Next sets" data-sets-next><span class="arrow-btn__icon" aria-hidden="true"><span class="icon__part" style="inset: 30.53% 9.13% 28.6% 9.13%"><span class="icon__fill" style="inset: -18.02% -4.51% -9.01% -4.51%"><img src="assets/images/icons/arrow.svg" alt=""></span></span></span></button>
+          </div>
+        </div>
       </div>
 
       <div class="sets__grid">

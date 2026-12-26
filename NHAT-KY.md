@@ -9,7 +9,11 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 **Sửa theo góp ý sau khi ông check (chiều 26/12)**
 - Overview: vạch dọc giữa ô "Free lesson sign-ups" và khối "Best sellers" giờ thẳng hàng ở mọi cỡ màn hình (ô số liệu thứ 4 rộng đúng bằng khối Best sellers).
-- Hiệu ứng cuộn: không trượt cả section nữa mà trượt từng item bên trong (nhãn, heading, đoạn văn, nút, thẻ). Item vào màn hình cùng lúc thì lần lượt cách nhau 0,09 giây, mỗi item 0,8 giây, kiểu ease-in-out. Ông xem thử có cần nhanh / chậm hơn không.
+- Hiệu ứng cuộn: không trượt cả section nữa mà trượt từng item bên trong (nhãn, heading, đoạn văn, nút, thẻ). Trong mỗi section item hiện lần lượt cách nhau 0,09 giây, mỗi item 0,7 giây, kiểu ease-in-out. Đã sửa: thẻ đầu từng trượt cùng lúc với heading; item từng mờ dần đi lúc mở trang.
+- Shaving Kits, "Start With A Set": set mới thêm trong admin tự hiện. Hơn 3 set thì máy tính / tablet thành slider (nút ← → cạnh "Compare sets", kéo chuột / vuốt trackpad); điện thoại vẫn xếp dọc như Figma. Ảnh thẻ set thấp lại theo màn hình để cả thẻ nằm gọn trong 1 màn hình. Admin đếm cả set là đúng (admin quản lý mọi sản phẩm).
+- Badge số đơn mới cạnh "Orders" bị chớp: do số "2" viết cứng trong HTML (trùng số đơn mẫu của chế độ xem thử), chủ shop thật có 0 đơn mới nên mỗi lần mở trang admin hiện "2" rồi mới ẩn. Đã bỏ số cứng, nhớ số gần nhất trong tab và điền trước khi trang hiện. Lỗi này có từ lúc làm trang admin, mình đã không thử chuyển trang bằng tài khoản chủ shop thật.
+- Agent rà UX, đã sửa: nút "View as…" trang Log in bị bẹp 26px ở màn 768–1024; bấm Tab trong bộ lọc điện thoại lọt ra sản phẩm phía sau; logo dính chữ ADMIN ở màn 1024.
+- Agent rà UX, chưa sửa (cần ông chọn vì đụng tới thiết kế Figma): ảnh chính trang chi tiết quá to ở màn 1024 (nút mua tụt xuống ~1940px); thanh menu admin ở màn 768–1024 / điện thoại bị cắt mất "View store / Log out"; link "#" ở footer bấm vào thì cuộn lên đầu trang; nút nhỏ trên điện thoại (giỏ hàng 22px, phân trang 21px); thẻ mentor cao bằng màn hình; ảnh stats trang About cao hơn màn hình.
 
 **Làm nốt các giai đoạn (tối 26/12)**
 - Giá Straight Razor đã về $119.

@@ -8,7 +8,7 @@
    ========================================================== */
 import { getOrders, getSession, logOut } from "../services/api.js";
 import { el } from "../utils/dom.js";
-import { toast } from "../utils/admin.js";
+import { forgetNewOrders, showNewOrders, toast } from "../utils/admin.js";
 
 const ADMIN_MODES = ["owner", "preview-owner"];
 
@@ -18,6 +18,7 @@ export async function initAdminShell() {
 
   const session = await getSession();
   if (!session || !ADMIN_MODES.includes(session.mode)) {
+    forgetNewOrders();
     const here = location.pathname.split("/").pop() + location.search;
     location.replace(`login.html?next=${encodeURIComponent(here)}`);
     return false;
@@ -46,6 +47,7 @@ export async function initAdminShell() {
   side.querySelectorAll("[data-admin-logout]").forEach((link) => {
     link.addEventListener("click", async (event) => {
       event.preventDefault();
+      forgetNewOrders();
       try {
         await logOut();
       } finally {
@@ -56,10 +58,7 @@ export async function initAdminShell() {
 
   const orders = await getOrders();
   const fresh = orders.filter((order) => order.status === "new").length;
-  side.querySelectorAll("[data-admin-new]").forEach((badge) => {
-    badge.textContent = fresh || "";
-    badge.setAttribute("aria-label", `${fresh} new orders`);
-  });
+  showNewOrders(fresh);
 
   side.querySelectorAll("[data-admin-soon]").forEach((btn) => {
     btn.addEventListener("click", () => toast("Coming soon: this page isn't part of the demo yet."));

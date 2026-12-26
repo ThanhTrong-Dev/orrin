@@ -1,19 +1,20 @@
 /* components/scroll-fade.css: các item trong section trượt lên khi cuộn tới (scroll-fade.js).
-   Dùng `translate` (không dùng `transform`) để không đè lên transform riêng của item. */
-.reveal {
-  transition:
-    opacity 0.8s cubic-bezier(0.45, 0, 0.25, 1),
-    translate 0.8s cubic-bezier(0.45, 0, 0.25, 1);
+   Dùng `translate` (không dùng `transform`) để không đè lên transform riêng của item.
+   .reveal--wait = đang ẩn chờ cuộn tới; .reveal = có hiệu ứng (gắn sau 1 khung hình). */
+.reveal--wait {
+  opacity: 0;
+  translate: 0 24px;
 }
 
-.reveal.reveal--wait {
-  opacity: 0;
-  translate: 0 32px;
+.reveal {
+  transition:
+    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    translate 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* In trang: item chưa cuộn tới vẫn phải in ra */
 @media print {
-  .reveal.reveal--wait {
+  .reveal--wait {
     opacity: 1;
     translate: none;
     transition: none;

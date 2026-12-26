@@ -76,3 +76,19 @@ export function toast(message) {
   box.textContent = message;
   toastTimer = setTimeout(() => { box.textContent = ""; }, 3500);
 }
+
+// Số đơn mới cạnh "Orders" ở menu admin. Nhớ số gần nhất trong tab (sessionStorage);
+// assets/js/admin-badge.js đọc lại số này ngay khi trang admin sau đang dựng, nên không chớp.
+const NEW_ORDERS_KEY = "orrin-admin-new";
+
+export function showNewOrders(count) {
+  document.querySelectorAll("[data-admin-new]").forEach((badge) => {
+    badge.textContent = count || "";
+    badge.setAttribute("aria-label", `${count} new orders`);
+  });
+  try { sessionStorage.setItem(NEW_ORDERS_KEY, String(count)); } catch { /* chế độ riêng tư: bỏ qua */ }
+}
+
+export function forgetNewOrders() {
+  try { sessionStorage.removeItem(NEW_ORDERS_KEY); } catch { /* bỏ qua */ }
+}

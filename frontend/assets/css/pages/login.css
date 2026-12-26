@@ -167,6 +167,11 @@
   .login__demo-actions {
     flex-direction: column;
   }
+
+  /* Xếp dọc thì flex: 1 (gốc 0) bóp nút còn 26px → giữ đúng chiều cao nút */
+  .login .login__demo-btn {
+    flex: none;
+  }
 }
 
 @media (max-width: 767px) {

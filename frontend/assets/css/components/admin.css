@@ -47,6 +47,51 @@
   text-transform: uppercase;
 }
 
+/* Nút mở menu (2 gạch → dấu X) + số đơn mới cạnh nút: chỉ tablet / điện thoại mới hiện.
+   Nút 44 × 44 cho dễ bấm, 2 gạch 18px như nút menu trang khách. */
+.admin-side__toggle,
+.admin-side__badge {
+  display: none;
+}
+
+.admin-side__toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px; /* gạch thẳng mép phải với nội dung, vùng bấm vẫn đủ 44px */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.admin-side__toggle-bar {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.4s ease-in-out;
+}
+
+.admin-side__toggle-bar:first-child {
+  top: 17.25px;
+}
+
+.admin-side__toggle-bar:last-child {
+  top: 25.25px;
+}
+
+.admin-side.is-open .admin-side__toggle-bar:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.admin-side.is-open .admin-side__toggle-bar:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
 .admin-nav,
 .admin-side__bottom {
   display: flex;
@@ -480,42 +525,78 @@
 }
 
 @media (max-width: 1024px) {
-  /* Menu trái thành thanh ngang trên cùng, cuộn ngang được */
+  /* Menu trái thành thanh trên cùng 60px: logo + ADMIN, bên phải số đơn mới + nút 2 gạch.
+     Bấm nút → menu phủ kín màn hình (như menu trang khách), xếp dọc đủ các mục. */
   .admin {
     flex-direction: column;
   }
 
   .admin-side {
-    position: static;
-    flex-direction: row;
+    position: sticky;
+    top: 0;
+    z-index: 20;
     align-self: stretch;
     width: 100%;
     height: auto;
     border-bottom: 1px solid var(--line);
-    overflow-x: auto;
-  }
-
-  .admin-side__top {
-    display: flex;
+    background: var(--cream);
   }
 
   .admin-side__brand {
-    height: auto;
+    justify-content: flex-start;
+    height: 60px;
     border-bottom: 0;
+  }
+
+  .admin-side__toggle {
+    display: block;
+  }
+
+  /* Số đơn mới nằm sát nút menu; trống (0 đơn) thì :empty ẩn như ở menu */
+  .admin-side__badge {
+    display: block;
+    margin-left: auto;
+    color: var(--dark);
+  }
+
+  .admin-side__badge:empty {
+    display: none;
+  }
+
+  .admin-side__badge:empty + .admin-side__toggle {
+    margin-left: auto;
   }
 
   .admin-nav,
   .admin-side__bottom {
-    flex-direction: row;
-    padding: 12px;
+    display: none;
   }
 
-  .admin-side__bottom {
-    border-top: 0;
+  /* Menu mở: phủ kín màn hình, cuộn được nếu màn thấp */
+  .admin-side.is-open {
+    position: fixed;
+    inset: 0;
+    height: 100svh;
+    overflow-y: auto;
+    border-bottom: 0;
   }
 
-  .admin-nav__item {
-    width: auto;
+  .admin-side.is-open .admin-side__brand {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .admin-side.is-open .admin-side__badge {
+    visibility: hidden; /* số đã hiện ngay cạnh mục Orders */
+  }
+
+  .admin-side.is-open .admin-nav,
+  .admin-side.is-open .admin-side__bottom {
+    display: flex;
+  }
+
+  .admin-side.is-open .admin-nav__item {
+    min-height: 52px;
+    font-size: 18px;
   }
 
   .admin-top {
@@ -539,7 +620,7 @@
 
 @media (max-width: 767px) {
   .admin-side__brand {
-    display: none;
+    padding: 0 20px;
   }
 
   .admin-head,

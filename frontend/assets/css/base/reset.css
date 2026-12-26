@@ -57,6 +57,11 @@ body.page-light {
   view-transition-name: admin-side;
 }
 
+/* Menu admin (tablet / điện thoại) đang mở: cũng không giữ riêng */
+.admin-side.is-open {
+  view-transition-name: none;
+}
+
 /* Trang cũ mờ đi nhanh, trang mới hiện lên + trượt nhẹ từ dưới */
 ::view-transition-old(root) {
   animation: 180ms ease-out both vt-fade-out;

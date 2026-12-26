@@ -5,6 +5,7 @@
    - Phiên xem thử chủ shop: hiện dải "Preview mode" trên đầu trang.
    - "Log out": huỷ phiên ở server rồi về trang Log in.
    - Số đơn mới cạnh "Orders"; Customers / Free lesson emails chưa có trang thì báo "sắp có".
+   - Tablet / điện thoại (≤1024px): nút 2 gạch mở menu phủ kín màn hình (setupMenu).
    ========================================================== */
 import { getOrders, getSession, logOut } from "../services/api.js";
 import { el } from "../utils/dom.js";
@@ -12,9 +13,48 @@ import { forgetNewOrders, showNewOrders, toast } from "../utils/admin.js";
 
 const ADMIN_MODES = ["owner", "preview-owner"];
 
+// Menu tablet / điện thoại: bấm nút 2 gạch → menu phủ kín (CSS .admin-side.is-open).
+// Đóng khi: bấm lại nút, bấm 1 mục, phím Esc, hoặc màn hình nới rộng về desktop.
+function setupMenu(side) {
+  const toggle = side.querySelector(".admin-side__toggle");
+  if (!toggle) return;
+
+  // Khoá (inert) mọi thứ ngoài menu để phím Tab không chạy ra trang phía sau
+  function lockOutside(lock) {
+    for (let node = side; node.parentElement && node !== document.body; node = node.parentElement) {
+      [...node.parentElement.children].forEach((sibling) => {
+        if (sibling !== node && sibling.tagName !== "SCRIPT") sibling.inert = lock;
+      });
+    }
+  }
+
+  function setMenu(open) {
+    lockOutside(open);
+    side.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open); // khoá cuộn trang
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  toggle.addEventListener("click", () => setMenu(!side.classList.contains("is-open")));
+  side.querySelectorAll(".admin-nav__item").forEach((item) => {
+    item.addEventListener("click", () => setMenu(false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && side.classList.contains("is-open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia("(min-width: 1025px)").addEventListener("change", (event) => {
+    if (event.matches) setMenu(false);
+  });
+}
+
 export async function initAdminShell() {
   const side = document.querySelector(".admin-side");
   if (!side) return null;
+  setupMenu(side); // trước khi chờ server, để nút bấm được ngay
 
   const session = await getSession();
   if (!session || !ADMIN_MODES.includes(session.mode)) {

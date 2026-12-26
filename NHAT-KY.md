@@ -7,6 +7,10 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ## 2026-12-26
 
+**Sửa theo góp ý sau khi ông check (chiều 26/12)**
+- Overview: vạch dọc giữa ô "Free lesson sign-ups" và khối "Best sellers" giờ thẳng hàng ở mọi cỡ màn hình (ô số liệu thứ 4 rộng đúng bằng khối Best sellers).
+- Hiệu ứng cuộn: không trượt cả section nữa mà trượt từng item bên trong (nhãn, heading, đoạn văn, nút, thẻ). Item vào màn hình cùng lúc thì lần lượt cách nhau 0,09 giây, mỗi item 0,8 giây, kiểu ease-in-out. Ông xem thử có cần nhanh / chậm hơn không.
+
 **Làm nốt các giai đoạn (tối 26/12)**
 - Giá Straight Razor đã về $119.
 - Giỏ hàng: đóng tab mở lại vẫn còn; mở 2 tab thì dùng chung 1 giỏ. Giá trong giỏ tự cập nhật theo database khi mở giỏ / vào checkout; món đã xoá hoặc hết hàng tự bị bỏ và có báo.

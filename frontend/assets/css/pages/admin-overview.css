@@ -1,10 +1,15 @@
 /* pages/admin-overview.css: Trang Overview (Figma 4217:1688):
    4 ô số liệu, biểu đồ doanh thu, bán chạy, 4 đơn mới nhất */
 
+/* Bề ngang cột Bán chạy, dùng chung để ô số liệu thứ 4 thẳng hàng với nó */
+.admin-main {
+  --admin-best-w: 400px;
+}
+
 /* ---------- Ô SỐ LIỆU ---------- */
 .admin-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr)) var(--admin-best-w);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -209,7 +214,7 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 400px;
+  width: var(--admin-best-w);
   padding: 32px 40px 24px 32px;
 }
 
@@ -275,8 +280,11 @@
     padding-left: 24px;
   }
 
+  .admin-main {
+    --admin-best-w: 340px;
+  }
+
   .admin-best {
-    width: 340px;
     padding-right: 24px;
   }
 

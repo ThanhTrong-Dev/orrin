@@ -1,21 +1,21 @@
-/* components/scroll-fade.css: các phần trong trang hiện dần khi cuộn tới (scroll-fade.js) */
-.fade-up {
+/* components/scroll-fade.css: các item trong section trượt lên khi cuộn tới (scroll-fade.js).
+   Dùng `translate` (không dùng `transform`) để không đè lên transform riêng của item. */
+.reveal {
+  transition:
+    opacity 0.8s cubic-bezier(0.45, 0, 0.25, 1),
+    translate 0.8s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.reveal.reveal--wait {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  translate: 0 32px;
 }
 
-/* Hiện xong thì bỏ hẳn transform, để không ảnh hưởng phần tử sticky / fixed bên trong */
-.fade-up.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* In trang: phần chưa cuộn tới vẫn phải in ra */
+/* In trang: item chưa cuộn tới vẫn phải in ra */
 @media print {
-  .fade-up {
+  .reveal.reveal--wait {
     opacity: 1;
-    transform: none;
+    translate: none;
     transition: none;
   }
 }

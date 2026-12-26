@@ -35,6 +35,12 @@ export async function initProductDetail() {
   // Tên, giá, mô tả
   document.title = `${product.name} – Orrin`;
   setText(".breadcrumb [aria-current]", product.name);
+  // Món lẻ: mục giữa của đường dẫn là "Individual Tools" (lưới món lẻ), không phải khối bộ kit
+  if (!isSet) {
+    const middle = find(".breadcrumb li:nth-child(2) a");
+    middle.textContent = "Individual Tools";
+    middle.href = "shaving-kits.html#tools";
+  }
   setText(".kit__title", product.name);
   setText(".kit__price", money(product.price));
   setText(".kit__text", product.text ?? "");
@@ -156,7 +162,7 @@ export async function initProductDetail() {
   });
 
   // Link nhảy trong trang (vd "312 reviews") không tính là 1 bước, để Back không bị hụt
-  document.querySelectorAll("main a[href^='#']").forEach((link) => {
+  document.querySelectorAll("main a[href^='#']:not([data-placeholder])").forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
       location.replace(link.hash);

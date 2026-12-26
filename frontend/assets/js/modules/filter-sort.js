@@ -3,6 +3,7 @@
    - Mỗi nhóm chỉ chọn được 1 ô; bấm lại ô đang chọn thì bỏ chọn (Category về All).
    - Khác nhóm: phải đúng cả hai (Razors và dưới $50).
    - "All" luôn được tick khi không chọn loại nào.
+   - ?category=razors (link "Shop now" ở trang chủ) → mở trang đã chọn sẵn loại đó.
    ========================================================== */
 
 import { reduceMotion } from "../utils/motion.js";
@@ -227,6 +228,12 @@ export function initFilterSort() {
       sortBtn.focus();
     }
   });
+
+  // Mở từ link có ?category=... (vd "Shop now" ở trang chủ) → chọn sẵn loại đó
+  const fromUrl = categoryBoxes.find((box) => box.value === new URLSearchParams(location.search).get("category"));
+  if (fromUrl) {
+    boxes.forEach((box) => { if (box.name === "category") box.checked = box === fromUrl; });
+  }
 
   render();
   window.addEventListener("pageshow", render); // Back về trang: trình duyệt có thể nhớ các ô đã tick

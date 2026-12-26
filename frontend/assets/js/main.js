@@ -10,6 +10,7 @@
 
 import { initReveal } from "./modules/reveal.js";
 import { initPlaceholderLinks } from "./modules/placeholder-links.js";
+import { initPlayButtons } from "./modules/play-buttons.js";
 import { initTouchFlag } from "./modules/touch.js";
 import { initProcess } from "./modules/process.js";
 import { initCarousel } from "./modules/carousel.js";
@@ -58,6 +59,7 @@ initNavMenu();
 initStickyNav();
 initTimeline();
 initLessons();
+initPlayButtons();
 initAccordion();
 initCompareScroll();
 initFreeLessonForm();

@@ -947,7 +947,7 @@ Vai trò từng phần:
 
 ### ◐ Giai đoạn cuối: README, deploy, kiểm tra tổng thể (chuẩn bị xong 2026-12-26)
 
-> **Đã làm:** `README.md` (tiếng Anh, cho người xem GitHub), `render.yaml` (Render Blueprint: `NODE_ENV=production`, `SESSION_SECRET` tự sinh, `DATABASE_URL` + `SITE_URL` tự dán), `npm run db:migrate` (cập nhật database đang chạy, không xoá dữ liệu), trang `404.html` (server trả cho mọi trang không có). **Còn lại (cần ông):** quyết font Sequel Sans (có bản quyền, đang nằm trong lịch sử git), tạo repo GitHub + push, tạo service trên Render, chạy lại checklist trên link thật.
+> **Đã làm:** `README.md` (tiếng Anh, cho người xem GitHub), `render.yaml` (Render Blueprint: `NODE_ENV=production`, `SESSION_SECRET` tự sinh, `DATABASE_URL` + `SITE_URL` tự dán), `npm run db:migrate` (cập nhật database đang chạy, không xoá dữ liệu), trang `404.html` (server trả cho mọi trang không có). **Còn lại (cần ông):** repo GitHub riêng tư (ông chốt 2026-12-26, nên giữ font Sequel Sans), tạo repo + push, tạo service trên Render, chạy lại checklist trên link thật.
 
 - **Việc làm:**
   - README tiếng Anh gồm: giới thiệu, ảnh chụp, link demo, tài khoản demo, công nghệ, tính năng, cách chạy ở máy, cấu trúc thư mục, những gì đã học.

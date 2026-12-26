@@ -16,9 +16,7 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 - Trang 404 có giao diện. README tiếng Anh cho GitHub, file `render.yaml` để đưa lên Render.
 - Chưa làm: gửi email thật (cần đăng ký dịch vụ gửi mail), trang Customers / Free lesson emails trong admin, các link Contact / mạng xã hội / Privacy / Terms (chưa có trang).
 
-**Trước khi push lên GitHub, ông cần quyết**
-1. Font Sequel Sans là font có bản quyền, đang nằm trong git (`frontend/assets/fonts/`). Đưa lên repo công khai là phát tán font. Cách an toàn: thay bằng font miễn phí gần giống, hoặc xoá font khỏi lịch sử git trước khi push.
-2. Repo để công khai hay riêng tư.
+**Đã chốt:** repo GitHub để **riêng tư** (font Sequel Sans có bản quyền giữ nguyên trong repo). Push sau khi ông check xong.
 
 **Sửa theo góp ý buổi sáng**
 - "All 27" ở Shaving Kits và "All (30)" ở admin đều đúng: admin đếm cả 3 bộ kit (Sets), lưới Shaving Kits chỉ có món lẻ (27); 3 bộ kit nằm ở khối riêng phía trên.

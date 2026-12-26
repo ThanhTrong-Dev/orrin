@@ -328,13 +328,10 @@
     padding-left: 24px;
   }
 
-  /* Bảng rộng hơn màn hình thì cuộn ngang */
-  .admin-latest {
-    overflow-x: auto;
-  }
-
+  /* Bảng rộng hơn màn hình thì cuộn ngang trong khung riêng (.admin-table-wrap);
+     900px để cột tên sản phẩm còn ~200px, không bị cắt còn "Exp…" */
   .admin-table--latest {
-    min-width: 760px;
+    min-width: 900px;
   }
 }
 

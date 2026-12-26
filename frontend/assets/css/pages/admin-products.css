@@ -91,11 +91,7 @@
 }
 
 @media (max-width: 1024px) {
-  .admin-main:has(.admin-table--products) {
-    overflow-x: auto;
-  }
-
-  /* Bảng cuộn ngang; đủ rộng để cột tên sản phẩm không bị cắt còn vài chữ */
+  /* Bảng cuộn ngang trong khung riêng (.admin-table-wrap), tiêu đề / nút / ô tìm vẫn đứng yên; đủ rộng để cột tên sản phẩm không bị cắt còn vài chữ */
   .admin-table--products {
     min-width: 1040px;
   }

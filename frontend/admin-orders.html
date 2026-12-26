@@ -75,10 +75,12 @@
           <div class="admin-toolbar admin-toolbar--orders">
             <div class="admin-chips" role="group" aria-label="Filter by status" data-orders-chips></div>
           </div>
-          <table class="admin-table admin-table--orders">
-            <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
-            <tbody data-orders-rows></tbody>
-          </table>
+          <div class="admin-table-wrap">
+            <table class="admin-table admin-table--orders">
+              <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+              <tbody data-orders-rows></tbody>
+            </table>
+          </div>
           <p class="admin-empty" data-orders-empty hidden>No orders with this status.</p>
         </div>
 

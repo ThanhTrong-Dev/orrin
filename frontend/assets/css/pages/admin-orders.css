@@ -235,7 +235,6 @@
   .admin-orders__list {
     border-right: 0;
     border-bottom: 1px solid var(--line);
-    overflow-x: auto;
   }
 
   .admin-table--orders {

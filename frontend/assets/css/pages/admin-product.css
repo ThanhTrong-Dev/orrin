@@ -256,4 +256,9 @@
   .admin-form__row {
     flex-direction: column;
   }
+
+  /* Xếp dọc thì bỏ flex: 1 (basis 0 làm ô chọn 52px bị bóp còn 26px) */
+  .admin-form__row > * {
+    flex: none;
+  }
 }

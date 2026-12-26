@@ -412,6 +412,18 @@
   color: var(--gray-700);
 }
 
+/* Khung cuộn ngang cho bảng rộng (màn nhỏ): chỉ bảng trượt, phần còn lại của trang đứng yên.
+   Bóng mờ ở mép còn nội dung → biết là kéo ngang được; kéo tới mép thì bóng tự mất
+   (lớp nền "local" che bóng "scroll" khi ở đầu / cuối). */
+.admin-table-wrap {
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--cream) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--cream) 30%, transparent) right / 40px 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--dark) 14%, transparent), transparent) left / 14px 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--dark) 14%, transparent), transparent) right / 14px 100% no-repeat scroll;
+}
+
 /* Ô cắt chữ dài bằng dấu … */
 .admin-table .is-clip {
   overflow: hidden;
@@ -607,6 +619,11 @@
     border-left: 0;
   }
 
+  /* Dải "Preview mode" thẳng lề trái với tiêu đề + nội dung (24px ở màn này) */
+  .admin-preview {
+    padding-inline: 24px;
+  }
+
   .admin-head {
     flex-wrap: wrap;
   }
@@ -619,6 +636,11 @@
 }
 
 @media (max-width: 767px) {
+  /* Lề 20px như nội dung mobile (luật 24px ở trên đè lên luật cũ) */
+  .admin-preview {
+    padding-inline: 20px;
+  }
+
   .admin-side__brand {
     padding: 0 20px;
   }

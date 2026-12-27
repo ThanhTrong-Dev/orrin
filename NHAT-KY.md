@@ -5,6 +5,16 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ---
 
+## 2026-12-27
+
+**Làm theo câu trả lời 8 câu hỏi**
+- Câu 1, 2: giữ nguyên.
+- Câu 3: ảnh trang chi tiết co giãn theo % bề ngang, luôn vuông. Tablet (768–1024) giữ 2 cột như máy tính nên ảnh luôn chiếm khoảng nửa màn hình; điện thoại ảnh rộng hết. Đã thử 18 cỡ màn từ 320 đến 2560. Quét thêm 6 trang × 26 cỡ màn (2.111 lượt ảnh): tìm ra ảnh testimonial bị kéo méo ~8% ở tablet, đã sửa, giờ 0 ảnh méo.
+- Câu 4: mọi trang trên điện thoại cách mép 20px như Figma (trước đó trang chi tiết, checkout, 404 còn 12px).
+- Câu 6: footer đổi thành © 2026.
+- Câu 8: mentor trên điện thoại đã khớp Figma (cao 1946px so với 1947px của Figma), không cần sửa.
+- Câu 5, 7: chờ ông trả lời sau khi mình giải thích.
+
 ## 2026-12-26
 
 **Sửa lỗi bố cục agent tìm ra (tối 26/12, mỗi phần 1 commit)**

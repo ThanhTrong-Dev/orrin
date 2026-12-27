@@ -134,6 +134,8 @@
   top: var(--t, 0);
   width: var(--w, 100%);
   height: var(--h, 100%);
+  /* Rộng/cao đều theo % khung: khung khác tỉ lệ Figma (tablet) thì ảnh cắt bớt chứ không bị kéo méo */
+  object-fit: cover;
 }
 
 @media (max-width: 767px) {

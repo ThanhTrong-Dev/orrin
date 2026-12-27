@@ -4,7 +4,6 @@
    tiêu đề → nội dung 32px (section nào khác thì gán riêng bên dưới) */
 @media (max-width: 767px) {
   .page-home {
-    --pad-x: 20px;
     --pad-y: 64px;
     --gap-head: 32px;
   }

@@ -359,7 +359,6 @@ a.set-card__img {
    set xếp dọc không kẻ viền, sản phẩm lưới 2 cột, bộ lọc gập sau nút "Filters" */
 @media (max-width: 767px) {
   .page-kits {
-    --pad-x: 20px;
     --pad-y: 64px;
   }
 

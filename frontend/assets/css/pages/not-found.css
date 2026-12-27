@@ -46,7 +46,7 @@
 
 @media (max-width: 767px) {
   .not-found {
-    padding: 48px 12px;
+    padding: 48px var(--pad-x);
     font-size: 16px;
   }
 

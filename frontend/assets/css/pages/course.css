@@ -89,7 +89,6 @@
    tiêu đề → nội dung 32px (giống trang chủ) */
 @media (max-width: 767px) {
   .page-course {
-    --pad-x: 20px;
     --pad-y: 64px;
     --gap-head: 32px;
   }

@@ -44,7 +44,7 @@
 
   /* Khoảng cách chung của cả trang — đổi ở đây là mọi section đổi theo.
      Tablet / mobile chỉ việc gán lại 2 biến này (xem 2 media query cuối file này) */
-  --pad-x: 48px;   /* lề trái/phải:   desktop 48 · tablet 24 · mobile 12 */
+  --pad-x: 48px;   /* lề trái/phải:   desktop 48 · tablet 24 · mobile 20 (Figma mobile) */
   --pad-y: 112px;  /* trên/dưới section: desktop 112 · tablet 64 · mobile 48 */
   --gap-head: 80px; /* tiêu đề section → item đầu tiên: desktop 80 · tablet 64 · mobile 48 */
 }
@@ -60,9 +60,9 @@
 }
 
 @media (max-width: 767px) {
-  /* Khoảng cách chung: lề 12px, trên/dưới section 48px */
+  /* Khoảng cách chung: lề 20px như mọi khung Figma mobile, trên/dưới section 48px */
   :root {
-    --pad-x: 12px;
+    --pad-x: 20px;
     --pad-y: 48px;
     --gap-head: 48px;
   }

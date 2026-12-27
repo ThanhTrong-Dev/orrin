@@ -3,7 +3,6 @@
 /* Điện thoại: lề 20px, section 64px như Home / Course (Figma mobile) */
 @media (max-width: 767px) {
   .page-free {
-    --pad-x: 20px;
     --pad-y: 64px;
   }
 

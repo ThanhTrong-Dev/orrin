@@ -3,7 +3,6 @@
 /* Điện thoại: lề 20px, section 64px như Home / Course */
 @media (max-width: 767px) {
   .page-about {
-    --pad-x: 20px;
     --pad-y: 64px;
     --gap-head: 32px;
   }

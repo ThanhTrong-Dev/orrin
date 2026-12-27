@@ -214,7 +214,7 @@
 
 @media (max-width: 767px) {
   .checkout-msg {
-    padding: 48px 12px;
+    padding: 48px var(--pad-x);
     font-size: 16px;
   }
 

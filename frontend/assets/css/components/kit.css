@@ -7,8 +7,8 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* Khung ảnh vừa 1 màn hình: ảnh chính + hàng ảnh nhỏ + đệm = chiều cao màn hình trừ header (75px).
-   Cuộn đọc phần thông tin bên phải thì khung ảnh dính lại (sticky), cột trái không bị trống. */
+/* Ảnh co giãn theo % bề ngang cột (luôn vuông), không theo chiều cao màn hình,
+   nên đổi cỡ màn nào ảnh cũng to/nhỏ đều tay. Cuộn đọc thông tin thì khung ảnh dính lại (sticky). */
 .kit__gallery {
   position: sticky;
   top: 0;
@@ -19,12 +19,11 @@
   padding: 24px;
 }
 
-/* Ảnh vuông, nhưng màn thấp thì khung thấp lại (giữ bề ngang, ảnh nằm giữa nền trắng).
-   255px = header 75 + đệm 48 + khoảng cách 12 + hàng ảnh nhỏ 120 */
+/* Ảnh chính: rộng 100% cột, vuông */
 .kit__main {
   position: relative;
+  width: 100%;
   aspect-ratio: 1;
-  max-height: max(320px, calc(100svh - 255px));
   background: var(--white);
 }
 
@@ -62,8 +61,7 @@
 .kit__thumb {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
-  max-height: 120px;
+  aspect-ratio: 1; /* 4 ảnh nhỏ vuông, mỗi ảnh 1/4 hàng */
   padding: 0;
   border: 1px solid transparent;
   background: var(--white);
@@ -212,38 +210,17 @@
 }
 
 @media (max-width: 1024px) {
-  /* Ảnh trên, thông tin dưới */
-  .kit {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Xếp dọc: không dính. Ảnh vuông đặt giữa, cạnh = 45% chiều cao màn hình (không quá bề ngang),
-     để tên + giá lộ ra ngay màn đầu. Hàng ảnh nhỏ rộng bằng ảnh chính. */
-  .kit__gallery {
-    position: static;
-    align-items: center;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .kit__info {
-    border-left: 0;
-  }
-
-  .kit__main,
-  .kit__thumbs {
-    width: min(100%, 45svh);
-  }
-
-  .kit__main {
-    max-height: none;
-  }
-
-  .kit__thumb {
-    max-height: none;
-  }
-
+  /* Tablet vẫn 2 cột như desktop: ảnh luôn chiếm ~nửa màn hình, tên + giá nằm cạnh ảnh */
   .kit__info {
     padding: 40px var(--pad-x) 48px;
+  }
+
+  .kit__actions {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .kit__cart {
+    font-size: 16px; /* cột hẹp: chữ "Add to cart · $giá" không chạm mép nút */
   }
 
   .kit__text {
@@ -256,8 +233,16 @@
 }
 
 @media (max-width: 767px) {
+  /* Điện thoại: ảnh trên (rộng 100%), thông tin dưới */
+  .kit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Lề trái/phải theo lề chung của trang (20px như Figma mobile) */
   .kit__gallery {
-    padding: 12px;
+    position: static;
+    padding: 12px var(--pad-x);
+    border-bottom: 1px solid var(--line);
   }
 
   .kit__count {
@@ -276,6 +261,7 @@
 
   .kit__info {
     padding: 32px var(--pad-x) 40px;
+    border-left: 0;
   }
 
   .kit__actions {

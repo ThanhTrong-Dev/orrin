@@ -85,7 +85,7 @@ export const PRODUCTS = {
   },
   "bismarck-razor": {
     name: "6/8\" Bismarck Razor", price: 169, note: "Carbon steel", category: "razors", stock: 12,
-    img: "assets/images/products/bismarck-razor.jpg", alt: "Straight razor with a dark wooden handle",
+    img: "assets/images/products/bismarck-razor.jpg", alt: "Wide straight razor with a walnut handle and brass pins",
     text: "A wider blade with a little more weight behind it, for shavers who already feel at home with a straight razor.",
     materials: "Carbon steel, 6/8\" wide. Wipe it dry after every shave.",
   },

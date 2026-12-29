@@ -7,6 +7,13 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ## 2026-12-29
 
+**Khuya 29/12: web chạy thật**
+- Code đã lên GitHub (repo riêng tư `ThanhTrong-Dev/orrin`).
+- Web chạy trên Render: https://orrin-b2y2.onrender.com. Mỗi lần push lên `main`, Render tự cập nhật.
+- Đã kiểm tra trên web thật: các trang, API, database, header bảo mật, xem thử admin không lưu được, chặn yêu cầu từ trang khác.
+- Bản miễn phí ngủ sau 15 phút không ai vào, lần mở đầu chờ khoảng 50 giây.
+- Web thật dùng chung database Neon với máy ông: sửa ở đâu cũng thấy ở cả hai.
+
 **Tối 29/12: chọn làm những gì đáng làm cho portfolio**
 - Server giờ kiểm tra lệnh ghi (đặt hàng, sửa sản phẩm, đổi trạng thái) phải đến từ chính trang Orrin; trang khác gửi tới bị chặn (403). Có 3 test mới.
 - README có thêm mục Security và Known limitations (ghi rõ những gì cố ý bỏ qua vì là demo).

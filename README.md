@@ -4,6 +4,8 @@ A straight-razor shaving course and shaving-kit shop, built as a portfolio proje
 Plain HTML, CSS and JavaScript on the front end (no framework, no build step), and an
 Express + PostgreSQL back end.
 
+Live demo: https://orrin-b2y2.onrender.com (free plan: the first visit after a quiet spell takes about 50 seconds).
+
 > Demo store: no payment is taken and nothing is shipped. Use card `4242 4242 4242 4242`.
 
 ## What works for real

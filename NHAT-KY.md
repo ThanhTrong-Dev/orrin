@@ -5,6 +5,16 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ---
 
+## 2026-12-29
+
+**Trang chi tiết sản phẩm trên điện thoại làm lại theo Figma "Expert Set – Mobile"**
+- Hôm trước mình tìm sót khung này nên tưởng Figma không có; lẽ ra phải tìm kỹ và làm theo luôn.
+- Thanh trên chỉ còn "‹ Shaving Kits"; ảnh chính tràn mép; có thêm ô chọn bộ Foundation / Expert / Master (bấm là sang bộ đó); giá hiện ở nút "Buy now · $289" và đổi theo số lượng.
+- In the box và You May Also Like: 2 cột. Lessons, Reviews: đúng cỡ chữ, thứ tự Figma.
+- So từng phần với Figma: chiều cao lệch nhiều nhất 2px. Máy tính / tablet giữ nguyên (chỉ bỏ khoảng trống 15px dưới header ở tablet).
+
+**Agent rà nội dung: danh sách đề xuất đang chờ ông chọn** (xem tin nhắn cùng ngày).
+
 ## 2026-12-27
 
 **Làm theo câu trả lời 8 câu hỏi**

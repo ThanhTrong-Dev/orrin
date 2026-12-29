@@ -963,6 +963,14 @@ Vai trò từng phần:
 
 ---
 
+### Rà soát 2026-12-29 (nội dung + khách / admin / bảo mật)
+- Nội dung: 16 đề xuất đã sửa (xem NHAT-KY 2026-12-29). Reviews có 6 lời đánh giá + mũi tên (`modules/reviews.js`).
+- `backend/scripts/migrate.js`: bỏ dấu xung đột git, thêm bước sửa mô tả ảnh Bismarck.
+- Server: huỷ đơn trả kho (`updateOrderStatus`), giới hạn 10 tính theo món, ảnh phải trọn vẹn và ≤ 6000 px, doanh thu thật trừ giảm giá.
+- Front-end: giỏ hàng tự sửa dữ liệu hỏng, nút + theo kho, mã giảm giá đổi thì bỏ mã cũ, `money()` có dấu phẩy, admin đơn hiện Subtotal / Discount / Phone, link sai có báo.
+- Test mới trong `tools/api.mjs`: huỷ đơn trả kho, 2 màu cộng lại quá 10, ảnh cụt, ảnh khai kích thước quá lớn.
+- Còn mở: khôi phục sản phẩm đã ẩn, khoá đăng nhập theo tài khoản, kiểm tra Origin phía server, trang Privacy / Terms.
+
 ## 7. Cách kiểm tra (checklist sau mỗi giai đoạn)
 
 **Front-end**

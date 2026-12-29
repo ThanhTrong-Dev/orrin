@@ -7,6 +7,22 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ## 2026-12-29
 
+**Sửa hết 16 đề xuất nội dung + rà lỗi như khách thật / chủ shop / bảo mật (chiều 29/12)**
+- Nội dung: học thử giờ mở bài ngay trên trang (không hứa gửi email), Log in ghi rõ chỉ dành cho chủ shop, checkout có gợi ý mã ORRIN10, bỏ "trả lời trong 1 ngày", số liệu About không trùng trang chủ, tiêu đề pricing / testimonial không lặp giữa các trang, "YouTube", chữ ship "từ $150 (dưới đó $9)".
+- Trang sản phẩm: 2 mũi tên Reviews giờ chạy thật (6 lời đánh giá, số 01–06 đổi theo).
+- Lỗi lớn tìm thấy: file `migrate.js` bị dính dấu xung đột git từ 26/12 nên `npm run db:migrate` không chạy được. Đã sửa, chạy lại được.
+- 2 agent đóng vai khách và chủ shop: không có lỗ hổng nặng (xem thử không lưu được gì, không chèn được script, không vượt quyền). Đã sửa:
+  - Huỷ đơn giờ trả hàng về kho.
+  - Giới hạn 10 cái tính cả món (trước đây chia 2 màu là mua được 12).
+  - Giỏ bị sửa tay (số âm, số lẻ, màu lạ) được sửa lại thay vì làm hỏng checkout.
+  - Nút + dừng ở số hàng còn trong kho.
+  - Sửa mã giảm giá sau khi áp thì bỏ mã cũ.
+  - Giá có dấu phẩy ($3,468).
+  - Admin: đơn hiện Subtotal + Discount (mã) + số điện thoại; link đơn / sản phẩm sai có báo; doanh thu trừ giảm giá; biểu đồ tự nới trục khi quá $4K; ảnh cụt hoặc quá lớn bị chặn (trước bị lỗi 500).
+- Test bảo mật: npm audit 0 lỗ hổng, lịch sử git không có mật khẩu, 11 kiểu SQL injection đều bị chặn (400), file bí mật đều 404, không lộ lỗi server.
+- Chưa làm (cần ông quyết): khôi phục sản phẩm đã xoá, khoá đăng nhập theo tài khoản (giờ theo IP), kiểm tra Origin ở server, trang Privacy / Terms.
+- Test: smoke không lỗi, e2e 112/112, api 119/119.
+
 **Trang chi tiết sản phẩm trên điện thoại làm lại theo Figma "Expert Set – Mobile"**
 - Hôm trước mình tìm sót khung này nên tưởng Figma không có; lẽ ra phải tìm kỹ và làm theo luôn.
 - Thanh trên chỉ còn "‹ Shaving Kits"; ảnh chính tràn mép; có thêm ô chọn bộ Foundation / Expert / Master (bấm là sang bộ đó); giá hiện ở nút "Buy now · $289" và đổi theo số lượng.

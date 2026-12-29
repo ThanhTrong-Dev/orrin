@@ -37,6 +37,7 @@ import { initAdminProducts } from "./modules/admin-products.js";
 import { initProductForm } from "./modules/admin-product-form.js";
 import { initAdminOrders } from "./modules/admin-orders.js";
 import { initScrollFade } from "./modules/scroll-fade.js";
+import { initReviews } from "./modules/reviews.js";
 import { showLoadError } from "./utils/load-error.js";
 
 // Chạy 1 module cần dữ liệu; lỗi (server tắt, mất mạng...) thì ghi console và báo người xem
@@ -72,6 +73,7 @@ initCart(pageProduct);
 initFilterSort();
 initCheckout();
 initGallery();
+initReviews();
 await initLoginForm();
 await loadSafely(initLessonPlayer);
 initScrollFade(); // sau khi dữ liệu đã tải, để biết phần nào đang thấy trên màn hình

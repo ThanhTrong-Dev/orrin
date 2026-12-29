@@ -665,6 +665,19 @@
   line-height: 1.2;
 }
 
+/* Lời đánh giá đang ẩn (2 mũi tên đổi, modules/reviews.js); display:flex ở trên sẽ đè [hidden] nếu không có dòng này */
+.reviews__quote[hidden] {
+  display: none;
+}
+
+.reviews__quote.is-entering {
+  animation: review-in 0.4s ease-out;
+}
+
+@keyframes review-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
 @media (max-width: 1024px) {
   .reviews__summary {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

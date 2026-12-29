@@ -44,7 +44,7 @@ async function request(path, { method = "GET", body } = {}) {
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const err = data?.error;
-    throw new ApiError(res.status, err?.code ?? "HTTP_ERROR", err?.message ?? `Request failed (${res.status}).`, err?.fields, err ?? {});
+    throw new ApiError(res.status, err?.code ?? "HTTP_ERROR", err?.message ?? (res.status >= 500 ? "Something went wrong on our side. Please try again in a moment." : `Request failed (${res.status}).`), err?.fields, err ?? {});
   }
   return data;
 }
@@ -139,7 +139,9 @@ function toOrder(o) {
     status: o.status,
     name: o.customer.name,
     email: o.customer.email,
+    phone: o.customer.phone,
     address: o.customer.address,
+    discountCode: o.discountCode,
     items: o.items.map((i) => ({
       slug: i.slug,
       name: i.name,

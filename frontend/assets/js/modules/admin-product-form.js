@@ -30,6 +30,12 @@ export async function initProductForm() {
   const products = Object.fromEntries(Object.entries(await getAdminProducts()).filter(([, p]) => !p.hidden));
   const slug = new URLSearchParams(location.search).get("item");
   let product = products[slug]; // đổi tên xong thì cập nhật (hộp hỏi xoá, thông báo dùng tên mới)
+  // ?item= không có (hoặc đã xoá): về danh sách và báo, thay vì lặng lẽ mở form thêm mới
+  if (slug && !product) {
+    setFlash("This product was not found. It may have been deleted.");
+    location.replace("admin-products.html");
+    return;
+  }
   const f = form.elements;
   const img = form.querySelector("[data-form-image]");
   const noImage = form.querySelector("[data-form-noimage]");
@@ -150,6 +156,11 @@ export async function initProductForm() {
       img.alt = "";
       newFile = file;
     };
+    // File đuôi .png / .jpg nhưng không phải ảnh thật: trình duyệt không mở được
+    probe.onerror = () => {
+      imageError("This file isn't a valid JPG or PNG image.");
+      URL.revokeObjectURL(url);
+    };
     probe.src = url;
   });
 
@@ -198,7 +209,7 @@ export async function initProductForm() {
   });
 
   deleteBtn.addEventListener("click", async () => {
-    if (isOwner() && !confirm(`Delete “${product.name}”? It will be hidden from the shop.`)) return;
+    if (isOwner() && !confirm(`Delete “${product.name}”? It is removed from the shop for good; past orders keep it.`)) return;
     deleteBtn.disabled = true;
     try {
       await deleteProduct(slug);

@@ -26,7 +26,10 @@ export async function initAdminOverview() {
   let tools = 0;
   const sold = new Map();
   live.forEach((order) => {
-    orderTotals(order).lines.forEach(({ slug, product, qty, amount }) => {
+    // Đơn có mã giảm giá: trừ phần giảm theo tỉ lệ giá từng món (giống server, backend admin-orders.repository.js)
+    const paid = order.subtotal ? (order.subtotal - order.discount) / order.subtotal : 1;
+    orderTotals(order).lines.forEach(({ slug, product, qty, amount: full }) => {
+      const amount = full * paid;
       if (product.category === "sets") kits += amount;
       else tools += amount;
       const row = sold.get(slug) ?? { product, qty: 0, amount: 0 };
@@ -73,19 +76,21 @@ function renderStats(orders, revenue, history) {
 }
 
 /* ---------- BIỂU ĐỒ ----------
-   Khung 704 × 256 (đúng Figma ở màn 1440). Trục y $0–$4K: $0 ở y=222, $4K ở y=10.
+   Khung 704 × 256 (đúng Figma ở màn 1440). Trục y $0–$4K (tháng nào cao hơn thì nới trục, vẫn 5 vạch): $0 ở y=222, đỉnh ở y=10.
    Tháng đầu ở x=62, tháng cuối ở x=687. */
 const W = 704;
 const H = 256;
 const BASE = 222;
 const TOP = 10;
-const MAX = 4000;
 const X0 = 62;
 const X1 = 687;
 const LEFT = 48; // đường kẻ ngang bắt đầu từ đây (bên trái là số trục y)
 
 function renderChart(months) {
   const plot = document.querySelector("[data-chart]");
+  const peak = Math.max(...months.flatMap((m) => [m.kits, m.tools])); // 2 đường riêng: kits, tools
+  const tick = Math.max(1000, Math.ceil(peak / 4 / 1000) * 1000);
+  const MAX = tick * 4;
   const step = (X1 - X0) / (months.length - 1);
   const x = (i) => X0 + i * step;
   const y = (v) => BASE - (Math.min(v, MAX) / MAX) * (BASE - TOP);
@@ -104,7 +109,7 @@ function renderChart(months) {
   ));
 
   // Đường kẻ ngang + số trục y
-  for (let v = 0; v <= MAX; v += 1000) {
+  for (let v = 0; v <= MAX; v += tick) {
     svg.append(
       svgEl("line", { class: "admin-chart__grid", x1: LEFT, x2: W, y1: y(v), y2: y(v) }),
       svgEl("text", { class: "admin-chart__axis", x: 36, y: y(v), "text-anchor": "end", "dominant-baseline": "middle" }, v ? `$${v / 1000}K` : "$0"),

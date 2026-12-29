@@ -75,7 +75,7 @@ export async function initAdminProducts() {
 
   // Xoá = ẩn khỏi cửa hàng (đơn cũ vẫn giữ). Xem thử vẫn gọi server để chạy đủ luật
   async function remove(slug, p, btn) {
-    if (isOwner() && !confirm(`Delete “${p.name}”? It will be hidden from the shop.`)) return;
+    if (isOwner() && !confirm(`Delete “${p.name}”? It is removed from the shop for good; past orders keep it.`)) return;
     btn.disabled = true;
     try {
       await deleteProduct(slug);

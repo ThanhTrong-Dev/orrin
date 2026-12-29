@@ -187,6 +187,11 @@
   margin: 0;
 }
 
+/* Dòng giảm giá: chỉ hiện khi đơn có mã (display:flex ở trên đè [hidden]) */
+.admin-order__line[hidden] {
+  display: none;
+}
+
 .admin-order__line--total {
   color: var(--dark);
   font-size: 20px;

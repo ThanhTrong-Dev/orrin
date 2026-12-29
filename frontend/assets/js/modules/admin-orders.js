@@ -25,6 +25,12 @@ export async function initAdminOrders() {
 
   const fromUrl = Number(new URLSearchParams(location.search).get("order"));
   let selected = orders.find((order) => order.id === fromUrl) ?? orders[0];
+  // ?order= sai hoặc không có trong danh sách: báo rồi mở đơn đầu tiên, sửa lại đường dẫn
+  const asked = new URLSearchParams(location.search).get("order");
+  if (asked !== null && selected?.id !== fromUrl) {
+    toast(`Order #${asked} was not found. Showing the latest order.`);
+    history.replaceState(null, "", selected ? `?order=${selected.id}` : location.pathname);
+  }
 
   // Dòng tóm tắt, số trên chip, số đơn mới ở menu (vẽ lại sau khi đổi trạng thái)
   function renderCounts() {
@@ -47,6 +53,12 @@ export async function initAdminOrders() {
     status = btn.dataset.status;
     chipBtns.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
     renderList();
+    // Đơn đang mở không thuộc trạng thái vừa lọc: mở đơn đầu tiên của danh sách mới (hoặc ẩn khung nếu trống)
+    const visible = orders.filter((order) => status === "all" || order.status === status);
+    if (selected && !visible.includes(selected)) {
+      panel.hidden = !visible.length;
+      if (visible.length) select(visible[0]);
+    } else if (selected) panel.hidden = false;
   }));
 
   function renderList() {
@@ -78,7 +90,7 @@ export async function initAdminOrders() {
     q("[data-order-id]").textContent = `Order #${order.id}`;
     q("[data-order-status]").replaceChildren(tag(order.status, ORDER_STATUS[order.status]));
     q("[data-order-date]").textContent = longDate(order.date);
-    q("[data-order-customer]").textContent = [order.name, order.email, order.address].join("\n");
+    q("[data-order-customer]").textContent = [order.name, order.email, order.phone, order.address].filter(Boolean).join("\n");
     q("[data-order-items]").replaceChildren(...totals.lines.map(({ product, qty, amount }) =>
       el("li", { class: "admin-order__item" },
         el("img", { class: "admin-thumb", src: product.img, alt: "", width: 56, height: 56 }),
@@ -86,6 +98,10 @@ export async function initAdminOrders() {
           el("span", {}, product.name),
           el("span", { class: "admin-info__sub" }, `Qty ${qty}`)),
         el("span", {}, usd(amount)))));
+    q("[data-order-subtotal]").textContent = usd(totals.subtotal);
+    q("[data-order-discount-line]").hidden = !totals.discount;
+    q("[data-order-discount-label]").textContent = order.discountCode ? `Discount (${order.discountCode})` : "Discount";
+    q("[data-order-discount]").textContent = "−" + usd(totals.discount);
     q("[data-order-shipping]").textContent = totals.shipping ? usd(totals.shipping) : "Free";
     q("[data-order-total]").textContent = usd(totals.total);
 

@@ -118,7 +118,7 @@ export async function initProductDetail() {
 
   // Món lẻ không kèm khoá học
   if (!isSet) {
-    setText(".kit__note", "Free shipping over $150 · 30-day returns");
+    setText(".kit__note", "Free shipping from $150 ($9 below) · 30-day returns");
     setText("#kit-returns .accordion__answer", "Try it for 30 days. Not for you? Send it back for a full refund.");
   }
 

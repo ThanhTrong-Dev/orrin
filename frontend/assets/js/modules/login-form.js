@@ -62,7 +62,7 @@ export async function initLoginForm() {
     });
 
     if (badEmail || badPassword) {
-      say(badEmail ? "Enter the email from your order." : "Enter your password.", true);
+      say(badEmail ? "Enter your email." : "Enter your password.", true);
       (badEmail ? email : password).focus();
       return;
     }

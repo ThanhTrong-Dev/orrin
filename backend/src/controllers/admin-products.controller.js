@@ -7,7 +7,7 @@ import {
   listAllProducts, findActiveProduct, nameTaken, freeSlug, insertUpload, insertProduct, updateProduct, hideProduct, findUpload,
 } from "../repositories/admin-products.repository.js";
 import { findProductBySlug } from "../repositories/products.repository.js";
-import { MAX_IMAGE_BYTES, MIN_IMAGE_SIDE } from "../validators/admin-products.js";
+import { MAX_IMAGE_BYTES, MAX_IMAGE_SIDE, MIN_IMAGE_SIDE } from "../validators/admin-products.js";
 import { imageInfo } from "../utils/image-info.js";
 import { HttpError, notFound } from "../utils/http-error.js";
 import { toProduct } from "./product-json.js";
@@ -30,6 +30,10 @@ function readImage(image) {
   if (!info || info.mime !== image.type) throw invalid("image", "This file isn't a valid JPG or PNG image.");
   if (info.width < MIN_IMAGE_SIDE || info.height < MIN_IMAGE_SIDE) {
     throw invalid("image", `Image is ${info.width} × ${info.height} px: use at least ${MIN_IMAGE_SIDE} × ${MIN_IMAGE_SIDE}.`);
+  }
+  // Ảnh quá lớn: trình duyệt khách phải giải nén rất nặng (và số quá lớn làm tràn cột width / height)
+  if (info.width > MAX_IMAGE_SIDE || info.height > MAX_IMAGE_SIDE) {
+    throw invalid("image", `Image is ${info.width} × ${info.height} px: use at most ${MAX_IMAGE_SIDE} × ${MAX_IMAGE_SIDE}.`);
   }
   return { ...info, buffer };
 }

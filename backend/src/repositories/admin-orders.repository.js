@@ -46,7 +46,15 @@ export async function findOrderStatus(id, sample) {
 // Ghi: chỉ gọi với client trong ownerTransaction. Điều kiện status cũ chặn 2 người đổi cùng lúc
 export async function updateOrderStatus(client, id, from, to) {
   const { rowCount } = await client.query("UPDATE orders SET status = $3 WHERE id = $1 AND status = $2", [id, from, to]);
-  return rowCount === 1;
+  if (rowCount !== 1) return false;
+  // Huỷ đơn: trả số lượng đã đặt về kho (món đã ẩn cũng trả, để lỡ hiện lại thì kho vẫn đúng)
+  if (to === "cancelled") {
+    await client.query(`
+      UPDATE products p SET stock = LEAST(p.stock + s.qty, 9999), updated_at = now()
+      FROM (SELECT product_id, sum(qty)::int AS qty FROM order_items WHERE order_id = $1 GROUP BY product_id) s
+      WHERE p.id = s.product_id`, [id]);
+  }
+  return true;
 }
 
 // Đơn mẫu: doanh thu 5 tháng trước tháng mẫu (biểu đồ Overview). Ngày đổi sang chữ ngay trong SQL để khỏi lệch múi giờ
@@ -60,6 +68,9 @@ export async function listMonthlySales() {
 
 // Đơn thật: 5 tháng trước tháng hiện tại (theo giờ shop), tháng không có đơn = 0.
 // Giống trang Overview: số đơn tính cả đơn huỷ, doanh thu bỏ đơn huỷ
+// Phần tiền khách thật sự trả cho mỗi món: mã giảm giá chia đều theo tỉ lệ giá các món trong đơn
+const PAID_SHARE = "(o.subtotal_cents - o.discount_cents)::numeric / NULLIF(o.subtotal_cents, 0)";
+
 export async function listRealMonthlySales() {
   const { rows } = await query(`
     WITH months AS (
@@ -67,8 +78,8 @@ export async function listRealMonthlySales() {
                              date_trunc('month', now() AT TIME ZONE $1) - interval '1 month', interval '1 month') AS month
     )
     SELECT to_char(m.month, 'Mon') AS label, to_char(m.month, 'FMMonth YYYY') AS name,
-           COALESCE(sum(i.unit_price_cents * i.qty) FILTER (WHERE p.category = 'sets' AND o.status <> 'cancelled'), 0)::int AS kits_cents,
-           COALESCE(sum(i.unit_price_cents * i.qty) FILTER (WHERE p.category <> 'sets' AND o.status <> 'cancelled'), 0)::int AS tools_cents,
+           COALESCE(round(sum(i.unit_price_cents * i.qty * ${PAID_SHARE}) FILTER (WHERE p.category = 'sets' AND o.status <> 'cancelled')), 0)::int AS kits_cents,
+           COALESCE(round(sum(i.unit_price_cents * i.qty * ${PAID_SHARE}) FILTER (WHERE p.category <> 'sets' AND o.status <> 'cancelled')), 0)::int AS tools_cents,
            count(DISTINCT o.id)::int AS orders,
            (SELECT count(*)::int FROM free_lesson_signups f
              WHERE date_trunc('month', f.created_at AT TIME ZONE $1) = m.month) AS signups

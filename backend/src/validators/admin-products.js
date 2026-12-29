@@ -5,6 +5,7 @@ import { CATEGORIES } from "./catalog.js";
 
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024; // 2 MB
 export const MIN_IMAGE_SIDE = 800;
+export const MAX_IMAGE_SIDE = 6000;
 
 const text = (v) => (typeof v === "number" ? String(v) : v);
 

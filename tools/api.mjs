@@ -81,6 +81,14 @@ function png(w, h) {
     chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
 }
 
+// PNG thật 800 × 800 nhưng sửa phần đầu thành 4 tỉ × 4 tỉ px (khối IEND vẫn còn)
+function hugePng() {
+  const buf = Buffer.from(png(800, 800));
+  buf.writeUInt32BE(4_000_000_000, 16);
+  buf.writeUInt32BE(4_000_000_000, 20);
+  return buf;
+}
+
 // Ảnh chụp nhanh dữ liệu ghi được: so trước / sau khi xem thử để chắc không có gì bị lưu
 async function dbSnapshot() {
   const { rows: [r] } = await pool.query(`SELECT
@@ -97,6 +105,7 @@ const TEMP_PASSWORD = randomBytes(18).toString("base64url");
 const TEST_NAME = `API Test Razor ${randomBytes(3).toString("hex")}`;
 const createdSlugs = [];
 let tempOrderId = null;
+let cancelOrderId = null;
 // Mốc giờ lấy từ database (đồng hồ máy có thể lệch vài giây)
 const { rows: [{ now: testStart }] } = await pool.query("SELECT now()");
 
@@ -155,6 +164,8 @@ try {
     ["giá quá $2,000 → 400", "/admin/products", 400, (b) => b.error.fields.price.includes("2,000"), send("POST", { ...good, price: "2000.01" })],
     ["trường lạ → 400", "/admin/products", 400, (b) => b.error.code === "VALIDATION_ERROR", send("POST", { ...good, isActive: false })],
     ["thêm mà thiếu ảnh → 400 ô image", "/admin/products", 400, (b) => b.error.fields.image === "Add a product image.", send("POST", { ...good, image: undefined })],
+    ["ảnh cụt (chỉ có phần đầu) → 400", "/admin/products", 400, (b) => b.error.fields.image.includes("valid"), send("POST", { ...good, image: { type: "image/png", data: png(800, 800).subarray(0, 60).toString("base64") } })],
+    ["ảnh khai 4 tỉ px → 400 (không phải 500)", "/admin/products", 400, (b) => b.error.fields.image.includes("at most"), send("POST", { ...good, image: { type: "image/png", data: hugePng().toString("base64") } })],
     ["ảnh 799 × 800 → 400 ô image", "/admin/products", 400, (b) => b.error.fields.image.includes("799 × 800"), send("POST", { ...good, image: { type: "image/png", data: png(799, 800).toString("base64") } })],
     ["khai JPG nhưng file là PNG → 400", "/admin/products", 400, (b) => b.error.fields.image.includes("valid JPG or PNG"), send("POST", { ...good, image: { ...image, type: "image/jpeg" } })],
     ["ảnh > 2 MB → 400", "/admin/products", 400, (b) => b.error.fields.image === "Image is larger than 2 MB.", send("POST", { ...good, image: { type: "image/png", data: "A".repeat(2_850_000) } })],
@@ -209,6 +220,14 @@ try {
     VALUES ('API Test', 'api-test@example.com', '1 Test Road', 'Austin', '78701', 'United States', 1200, 900, 2100) RETURNING id`);
   tempOrderId = tmp.id;
   await pool.query("INSERT INTO order_items (order_id, product_id, product_name, unit_price_cents, qty) SELECT $1, id, name, 1200, 1 FROM products WHERE slug = 'razor-oil'", [tempOrderId]);
+  // Đơn tạm thứ 2 (2 lọ razor oil) để thử huỷ đơn trả hàng về kho
+  const { rows: [tmp2] } = await pool.query(`INSERT INTO orders (customer_name, email, address_line, city, zip, country, subtotal_cents, shipping_cents, total_cents)
+    VALUES ('API Test', 'api-test@example.com', '1 Test Road', 'Austin', '78701', 'United States', 2400, 900, 3300) RETURNING id`);
+  const cancelId = tmp2.id;
+  cancelOrderId = cancelId;
+  await pool.query("INSERT INTO order_items (order_id, product_id, product_name, unit_price_cents, qty) SELECT $1, id, name, 1200, 2 FROM products WHERE slug = 'razor-oil'", [cancelId]);
+  const oilStock = async () => (await pool.query("SELECT stock FROM products WHERE slug = 'razor-oil'")).rows[0].stock;
+  const stockBefore = await oilStock();
   for (const c of [
     ["chủ shop: New → Shipping → 200", `/admin/orders/${tempOrderId}`, 200, (b) => b.status === "shipping", send("PATCH", { status: "shipping" })],
     ["chủ shop: Shipping → New (lùi) → 422", `/admin/orders/${tempOrderId}`, 422, (b) => b.error.current === "shipping", send("PATCH", { status: "new" })],
@@ -216,8 +235,14 @@ try {
     ["đơn đã giao: huỷ → 422", `/admin/orders/${tempOrderId}`, 422, null, send("PATCH", { status: "cancelled" })],
     ["chủ shop: chỉ thấy đơn thật (có đơn tạm, không có đơn mẫu)", "/admin/orders", 200, (b) => b.items.some((o) => o.id === tempOrderId) && b.items.every((o) => o.id < 1026 || o.id > 1048)],
     ["chủ shop: đổi đơn mẫu → 404", "/admin/orders/1048", 404, null, send("PATCH", { status: "shipping" })],
+    ["chủ shop: huỷ đơn mới → 200", `/admin/orders/${cancelId}`, 200, (b) => b.status === "cancelled", send("PATCH", { status: "cancelled" })],
     ["chủ shop: số liệu 5 tháng trước tính từ đơn thật", "/admin/stats", 200, (b) => b.months.length === 5 && typeof b.signups === "number" && b.months.every((m) => Number.isInteger(m.kitsCents))],
   ]) await run(c, owner);
+  // Huỷ đơn → kho razor oil +2. Đơn tạm không trừ kho lúc tạo, nên trừ lại 2 ngay cho kho về như cũ
+  const restocked = (await oilStock()) === stockBefore + 2;
+  await pool.query("UPDATE products SET stock = stock - 2 WHERE slug = 'razor-oil'");
+  console.log(`  ${restocked ? "✓" : "✗"} huỷ đơn: trả 2 cái về kho`);
+  restocked ? passed++ : failed++;
   for (const c of [
     ["xem thử: không thấy đơn thật (tên / email khách)", "/admin/orders", 200, (b) => b.items.length === 23 && !b.items.some((o) => o.id === tempOrderId)],
     ["xem thử: đổi đơn thật → 404", `/admin/orders/${tempOrderId}`, 404, null, send("PATCH", { status: "cancelled" })],
@@ -247,6 +272,7 @@ try {
     ["gửi kèm giá → 400 (giá không bao giờ lấy từ trình duyệt)", "/orders", 400, null, json({ ...contact, items: [{ slug: "razor-oil", qty: 1, price: 1 }] })],
     ["11 cái 1 món → 400 ô items", "/orders", 400, (b) => b.error.fields.items.includes("Max 10"), json({ ...contact, items: [{ slug: "razor-oil", qty: 11 }] })],
     ["2 dòng cộng lại 11 cái → 409", "/orders", 409, (b) => b.error.code === "TOO_MANY", json({ ...contact, items: [{ slug: "razor-oil", qty: 6 }, { slug: "razor-oil", qty: 5 }] })],
+    ["2 màu cộng lại 12 bộ → 409 (giới hạn 10 tính cả món)", "/orders", 409, (b) => b.error.code === "TOO_MANY", json({ ...contact, items: [{ slug: "expert-set", qty: 6, color: "Black" }, { slug: "expert-set", qty: 6, color: "Brown" }] })],
     ["món không có → 409 kèm slug", "/orders", 409, (b) => b.error.code === "ITEM_UNAVAILABLE" && b.error.slug === "no-such", json({ ...contact, items: [{ slug: "no-such", qty: 1 }] })],
     ["món đã xoá (ẩn) → 409", "/orders", 409, (b) => b.error.code === "ITEM_UNAVAILABLE", json({ ...contact, items: [{ slug: createdSlugs[0] ?? "no-such", qty: 1 }] })],
     ["màu strop lạ → 400", "/orders", 400, (b) => !!b.error.fields.items, json({ ...contact, items: [{ slug: "expert-set", qty: 1, color: "Pink" }] })],
@@ -332,6 +358,7 @@ try {
   await pool.query("DELETE FROM orders WHERE email = $1", [ORDER_EMAIL]);
   await pool.query("DELETE FROM free_lesson_signups WHERE email = $1", [ORDER_EMAIL]);
   if (tempOrderId) await pool.query("DELETE FROM orders WHERE id = $1", [tempOrderId]);
+  if (cancelOrderId) await pool.query("DELETE FROM orders WHERE id = $1", [cancelOrderId]);
   // Dọn sản phẩm thử, rồi mọi ảnh tạo ra trong lúc test mà không sản phẩm nào dùng
   for (const slug of createdSlugs) await pool.query("DELETE FROM products WHERE slug = $1", [slug]);
   await pool.query(`DELETE FROM uploads u WHERE u.created_at >= $1

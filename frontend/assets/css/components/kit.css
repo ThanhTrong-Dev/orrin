@@ -232,53 +232,148 @@
   }
 }
 
+/* Điện thoại (Figma 4297:2286): ảnh chính tràn mép, ảnh nhỏ có lề;
+   thông tin bên dưới theo đúng cỡ chữ / khoảng cách Figma mobile */
 @media (max-width: 767px) {
-  /* Điện thoại: ảnh trên (rộng 100%), thông tin dưới */
   .kit {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Lề trái/phải theo lề chung của trang (20px như Figma mobile) */
   .kit__gallery {
     position: static;
-    padding: 12px var(--pad-x);
-    border-bottom: 1px solid var(--line);
+    gap: 8px;
+    padding: 0;
   }
 
-  .kit__count {
-    left: 12px;
-    bottom: 12px;
-  }
-
+  /* Figma mobile không có số ảnh và mũi tên: đổi ảnh bằng hàng ảnh nhỏ */
+  .kit__count,
   .kit__arrows {
-    right: 12px;
-    bottom: 12px;
+    display: none;
   }
 
   .kit__thumbs {
     gap: 8px;
+    padding: 0 var(--pad-x);
+  }
+
+  .kit__thumb {
+    border-color: var(--line);
   }
 
   .kit__info {
-    padding: 32px var(--pad-x) 40px;
+    gap: 28px;
+    padding: 32px var(--pad-x) 48px;
     border-left: 0;
   }
 
+  .kit__intro {
+    gap: 12px;
+  }
+
+  .kit__pill {
+    padding: 4px 8px;
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .kit__title {
+    font-size: 44px;
+  }
+
+  .kit__price-row {
+    gap: 8px 12px;
+  }
+
+  .kit__price {
+    font-size: 24px;
+  }
+
+  /* Sao + "4.9 · 312 reviews": không có vạch dọc phía trước */
+  .kit__rating {
+    gap: 12px;
+    padding-left: 0;
+    font-size: 14px;
+  }
+
+  .kit__rating::before {
+    display: none;
+  }
+
+  .kit__rating .stars {
+    gap: 2px;
+  }
+
+  .kit__rating .stars img {
+    width: 14px;
+    height: 14px;
+  }
+
+  .kit__text {
+    margin-top: 0;
+    font-size: 16px;
+  }
+
+  .kit__form {
+    padding-top: 24px;
+  }
+
+  /* Ô số lượng 92px + "Add to cart"; "Buy now · $giá" cả hàng; cao 56px */
   .kit__actions {
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .kit__actions .stepper {
+    height: 56px;
+    border-color: var(--gray-400);
+    font-size: 16px;
+    font-weight: 500;
   }
 
   .kit__cart {
-    height: 59px;
+    height: 56px;
     font-size: 16px;
   }
 
   .kit__buy {
-    --btn-h: 59px;
+    --btn-h: 56px;
+    font-size: 16px;
   }
 
   .kit__note {
+    margin-top: 12px;
     font-size: 14px;
+  }
+
+  /* Accordion: tiêu đề 18px, danh sách tick 16px cách nhau 16px */
+  .kit__details .accordion__btn {
+    padding: 20px 0;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .kit__details .accordion__item.is-open .accordion__btn {
+    padding-bottom: 16px;
+  }
+
+  .kit__details .check-list {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .kit__details .check-list li {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .kit__details .check-list img {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+  }
+
+  .kit__details .accordion__answer {
+    font-size: 16px;
   }
 }

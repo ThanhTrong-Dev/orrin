@@ -6,6 +6,7 @@
    ========================================================== */
 
 import { money } from "../utils/money.js";
+import { el } from "../utils/dom.js";
 import { getProducts } from "../services/api.js";
 
 // Không phải trang chi tiết thì trả về null
@@ -45,11 +46,27 @@ export async function initProductDetail() {
   setText(".kit__price", money(product.price));
   setText(".kit__text", product.text ?? "");
   find(".kit__text").hidden = !product.text; // món mới chưa có mô tả: không để đoạn trống
-  setText(".kit__cart", "Add to cart · " + money(product.price));
+  setText(".kit__cart-price", " · " + money(product.price));
+  setText(".kit__buy-price", " · " + money(product.price));
   if (product.materials) setText("#kit-materials .accordion__answer", product.materials);
   if (product.pill) setText(".kit__pill", product.pill);
   else find(".kit__pill").remove();
   if (!product.colors) find(".swatches").remove();
+
+  // "Your set" (điện thoại): link sang các bộ khác, rẻ → đắt; bộ mới chủ shop thêm cũng tự có
+  const sets = Object.values(PRODUCTS).filter((p) => p.category === "sets").sort((a, b) => a.price - b.price);
+  const setPick = find(".set-pick");
+  if (isSet && sets.length > 1) {
+    const shortName = (p) => p.name.replace(/ Set$/, "");
+    setText(".set-pick__label span", "— " + shortName(product));
+    find(".set-pick__list").replaceChildren(...sets.map((p) =>
+      el("a", { class: "set-pick__opt", href: `kit-detail.html?item=${encodeURIComponent(p.slug)}`, "aria-current": p.slug === slug ? "page" : null },
+        el("span", { class: "set-pick__name" }, shortName(p)),
+        el("span", { class: "set-pick__price" }, money(p.price)))));
+    setPick.hidden = false;
+  } else {
+    setPick.remove();
+  }
 
   // Menu chỉ sáng "Expert Set" khi đang xem đúng bộ đó
   if (slug !== "expert-set") find(".nav__link[aria-current]")?.removeAttribute("aria-current");

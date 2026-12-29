@@ -96,7 +96,8 @@
     <!-- BREADCRUMB: đường dẫn trang -->
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <!-- Back: về đúng chỗ vừa bấm (modules/product-detail.js) -->
-      <a href="shaving-kits.html#sets" class="breadcrumb__back"><span aria-hidden="true">‹</span> Back</a>
+      <!-- Điện thoại (Figma): chỉ còn "‹ Shaving Kits" -->
+      <a href="shaving-kits.html#sets" class="breadcrumb__back"><span class="breadcrumb__chev" aria-hidden="true">‹</span><img class="breadcrumb__icon" src="assets/images/icons/chevron-left.svg" alt="" width="18" height="18"> <span class="breadcrumb__long">Back</span><span class="breadcrumb__short">Shaving Kits</span></a>
       <ol>
         <li><a href="shaving-kits.html">Shop</a></li>
         <li><a href="shaving-kits.html#sets">Shaving Kits</a></li>
@@ -136,8 +137,14 @@
         </div>
 
         <form class="kit__form">
+          <!-- Chọn bộ khác (chỉ điện thoại, theo Figma): modules/product-detail.js tạo link tới từng bộ -->
+          <div class="set-pick" role="group" aria-labelledby="set-pick-label" hidden>
+            <p class="set-pick__label kit__step" id="set-pick-label">Your set <span>— Expert</span></p>
+            <div class="set-pick__list"></div>
+          </div>
+
           <fieldset class="swatches">
-            <legend class="swatches__label">Strop colour <span>— Black</span></legend>
+            <legend class="swatches__label kit__step">Strop colour <span>— Black</span></legend>
             <label class="swatch" style="--color: #1c130c"><input type="radio" name="strop" value="black" aria-label="Black" checked></label>
             <label class="swatch" style="--color: #6b4226"><input type="radio" name="strop" value="brown" aria-label="Brown"></label>
           </fieldset>
@@ -148,8 +155,9 @@
               <span class="stepper__value" aria-live="polite">1</span>
               <button type="button" aria-label="Increase quantity"><img src="assets/images/icons/plus.svg" alt="" width="16" height="16"></button>
             </div>
-            <button class="btn-line kit__cart" type="button">Add to cart · $289</button>
-            <button class="btn-lime kit__buy" type="button"><span class="btn-lime__label">Buy now</span></button>
+            <!-- Điện thoại: giá nằm ở nút Buy now thay vì Add to cart (Figma) -->
+            <button class="btn-line kit__cart" type="button"><span>Add to cart<span class="kit__cart-price"> · $289</span></span></button>
+            <button class="btn-lime kit__buy" type="button"><span class="btn-lime__label">Buy now<span class="kit__buy-price"> · $289</span></span></button>
           </div>
           <p class="kit__note">Free shipping over $150 · 30-day returns · Lifetime course access</p>
         </form>

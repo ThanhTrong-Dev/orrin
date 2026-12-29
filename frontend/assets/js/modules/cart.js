@@ -147,7 +147,7 @@ export function initCart(pageProduct) {
   function flashAdded(btn, label, added = true) {
     clearTimeout(btn.addedTimer);
     btn.textContent = added ? "Added ✓" : `Max ${MAX_QTY} in cart`;
-    btn.addedTimer = setTimeout(() => { btn.textContent = label(); }, 1200);
+    btn.addedTimer = setTimeout(() => { btn.replaceChildren(label()); }, 1200);
   }
 
   // Thẻ sản phẩm (trang Shaving Kits + mục "You may also like")
@@ -182,7 +182,10 @@ export function initCart(pageProduct) {
     const price = pageProduct.price;
     let qty = 1;
 
-    const label = () => `Add to cart · ${money(Math.round(price * qty * 100) / 100)}`;
+    const buyPrice = document.querySelector(".kit__buy-price");
+    const total = () => money(Math.round(price * qty * 100) / 100);
+    // Giá nằm trong span riêng: điện thoại ẩn giá ở nút này và hiện ở nút Buy now (Figma)
+    const label = () => el("span", {}, "Add to cart", el("span", { class: "kit__cart-price" }, ` · ${total()}`));
     const currentColor = () => document.querySelector("input[name='strop']:checked").getAttribute("aria-label");
 
     // Ghi chú trong giỏ: có chọn màu thì ghi màu, không thì ghi như thẻ sản phẩm
@@ -194,7 +197,8 @@ export function initCart(pageProduct) {
     function setQty(value) {
       qty = Math.min(Math.max(value, 1), MAX_QTY);
       qtyText.textContent = qty;
-      kitCart.textContent = label();
+      kitCart.replaceChildren(label());
+      if (buyPrice) buyPrice.textContent = ` · ${total()}`;
     }
 
     const kitItem = () => ({

@@ -7,6 +7,12 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ## 2026-12-29
 
+**Tối 29/12: chọn làm những gì đáng làm cho portfolio**
+- Server giờ kiểm tra lệnh ghi (đặt hàng, sửa sản phẩm, đổi trạng thái) phải đến từ chính trang Orrin; trang khác gửi tới bị chặn (403). Có 3 test mới.
+- README có thêm mục Security và Known limitations (ghi rõ những gì cố ý bỏ qua vì là demo).
+- Không làm: khôi phục sản phẩm đã xoá, khoá theo tài khoản, trang Privacy / Terms.
+- Test: e2e 112/112, api 122/122, smoke không lỗi.
+
 **Sửa hết 16 đề xuất nội dung + rà lỗi như khách thật / chủ shop / bảo mật (chiều 29/12)**
 - Nội dung: học thử giờ mở bài ngay trên trang (không hứa gửi email), Log in ghi rõ chỉ dành cho chủ shop, checkout có gợi ý mã ORRIN10, bỏ "trả lời trong 1 ngày", số liệu About không trùng trang chủ, tiêu đề pricing / testimonial không lặp giữa các trang, "YouTube", chữ ship "từ $150 (dưới đó $9)".
 - Trang sản phẩm: 2 mũi tên Reviews giờ chạy thật (6 lời đánh giá, số 01–06 đổi theo).

@@ -13,6 +13,7 @@ import { adminRouter, imagesRouter } from "./routes/admin.routes.js";
 import { sessionMiddleware } from "./config/session.js";
 import { jsonOnly } from "./middleware/json-only.js";
 import { devCors } from "./middleware/dev-cors.js";
+import { sameOrigin } from "./middleware/same-origin.js";
 import { apiNotFound, errorHandler } from "./middleware/error-handler.js";
 
 const FRONTEND = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../frontend");
@@ -32,6 +33,7 @@ export function createApp() {
     res.set("Cache-Control", "no-store");
     next();
   });
+  app.use("/api", sameOrigin); // lệnh ghi phải đến từ chính trang web (middleware/same-origin.js)
   app.use("/api", jsonOnly);
   // Admin gửi kèm ảnh (base64, tối đa 2 MB file) nên cho body lớn hơn; chỗ khác giữ 100KB
   app.use("/api/admin", express.json({ limit: "3mb" }));

@@ -99,6 +99,8 @@ async function dbSnapshot() {
 }
 
 // --- Đăng nhập ---
+// Thêm header (vd Origin) vào 1 yêu cầu đã dựng sẵn
+const withHeaders = (init, headers) => ({ ...init, headers: { ...init.headers, ...headers } });
 const json = (body) => ({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 const TEMP_EMAIL = `api-test-${randomBytes(4).toString("hex")}@example.com`;
 const TEMP_PASSWORD = randomBytes(18).toString("base64url");
@@ -269,6 +271,9 @@ try {
     ["đặt hàng: giá + giảm 10% + ship do server tính", "/orders", 201,
       (b) => b.subtotalCents === sub && b.discountCents === off && b.shippingCents === (sub >= 15000 ? 0 : 900) && b.totalCents === sub - off + b.shippingCents && b.itemCount === 3,
       json({ ...contact, discountCode: "orrin10", items: [{ slug: "razor-oil", qty: 1 }, { slug: "expert-set", qty: 1, color: "Brown" }, { slug: "razor-oil", qty: 1 }] })],
+    ["CSRF: Origin trang khác → 403", "/orders", 403, (b) => b.error.code === "FORBIDDEN_ORIGIN", withHeaders(json({ ...contact, items: [{ slug: "razor-oil", qty: 1 }] }), { Origin: "https://evil.example" })],
+    ["CSRF: trình duyệt báo cross-site → 403", "/orders", 403, null, withHeaders(json({ ...contact, items: [{ slug: "razor-oil", qty: 1 }] }), { "Sec-Fetch-Site": "cross-site" })],
+    ["Origin đúng trang → qua (400 vì thiếu dữ liệu)", "/orders", 400, null, withHeaders(json({}), { Origin: `http://127.0.0.1:${port}` })],
     ["gửi kèm giá → 400 (giá không bao giờ lấy từ trình duyệt)", "/orders", 400, null, json({ ...contact, items: [{ slug: "razor-oil", qty: 1, price: 1 }] })],
     ["11 cái 1 món → 400 ô items", "/orders", 400, (b) => b.error.fields.items.includes("Max 10"), json({ ...contact, items: [{ slug: "razor-oil", qty: 11 }] })],
     ["2 dòng cộng lại 11 cái → 409", "/orders", 409, (b) => b.error.code === "TOO_MANY", json({ ...contact, items: [{ slug: "razor-oil", qty: 6 }, { slug: "razor-oil", qty: 5 }] })],

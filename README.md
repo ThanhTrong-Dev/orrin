@@ -23,6 +23,26 @@ Express + PostgreSQL back end.
 
 Demo only: the lesson player, videos and payment.
 
+## Security
+
+- Prices, discounts and shipping are always computed on the server; the browser only sends slug, quantity and colour.
+- Owner login with bcrypt, sessions stored in Postgres (HttpOnly, SameSite=Lax, Secure in production),
+  session id rotated on login, 5 failed logins per 5 minutes locks the IP for a while.
+- CSRF: writes accept JSON only, and every POST / PATCH / DELETE must come from the site's own origin.
+- Strict Content Security Policy (no inline scripts), `nosniff`, no framing.
+- Every input is validated with zod; uploaded images are checked from their bytes (type, size, complete file).
+- The public preview can read and validate everything but never writes, and never sees real customers.
+
+## Known limitations
+
+These are deliberate, because this is a demo:
+
+- No payment provider: the card form is checked in the page and never sent.
+- No customer accounts or emails: the free lesson unlocks on the page.
+- Deleting a product hides it from the shop for good (past orders keep it); there is no undo.
+- Login lockout is per IP, not per account.
+- Contact, social, Privacy and Terms links are placeholders.
+
 ## Stack
 
 | Part | Tools |

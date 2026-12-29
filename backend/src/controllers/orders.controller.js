@@ -41,7 +41,6 @@ export async function placeOrder(req, res) {
   const perProduct = new Map(); // tổng số cái mỗi món (mọi màu) để so với kho
   for (const line of merged.values()) {
     const p = products.get(line.slug);
-    if (line.qty > MAX_QTY) throw cartError("TOO_MANY", `Max ${MAX_QTY} of ${p.name} per order.`, p.slug);
     const color = line.color;
     items.push({ productId: p.id, name: p.name, unitPriceCents: p.price_cents, qty: line.qty, color });
     const total = perProduct.get(p.id) ?? { productId: p.id, name: p.name, stock: p.stock, slug: p.slug, totalQty: 0 };
@@ -49,6 +48,8 @@ export async function placeOrder(req, res) {
     perProduct.set(p.id, total);
   }
   for (const t of perProduct.values()) {
+    // Giới hạn 10 tính cho cả món (mọi màu cộng lại), không phải từng màu
+    if (t.totalQty > MAX_QTY) throw cartError("TOO_MANY", `Max ${MAX_QTY} of ${t.name} per order.`, t.slug);
     if (t.totalQty > t.stock) {
       throw cartError("OUT_OF_STOCK", t.stock ? `Only ${t.stock} left of ${t.name}.` : `${t.name} is sold out.`, t.slug, { stock: t.stock });
     }

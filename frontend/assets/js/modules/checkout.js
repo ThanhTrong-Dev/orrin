@@ -100,6 +100,14 @@ export function initCheckout() {
     }
     renderOrder();
   });
+  // Sửa / xoá mã sau khi đã áp dụng: bỏ giảm giá cũ, để đơn không lặng lẽ gửi mã khác với ô đang hiện
+  codeInput.addEventListener("input", () => {
+    if (!discountCode || codeInput.value.trim().toUpperCase() === discountCode) return;
+    discount = 0;
+    discountCode = "";
+    codeMsg.textContent = codeInput.value.trim() ? "Press Apply to use this code." : "Code removed.";
+    renderOrder();
+  });
 
   /* --- Cách thanh toán: chỉ chọn "Card" mới hiện ô nhập thẻ --- */
   const cardFields = form.querySelector(".checkout__card");

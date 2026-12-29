@@ -194,9 +194,12 @@ export function initCart(pageProduct) {
       return pageProduct.category === "sets" ? `${currentColor()} strop` : currentColor();
     }
 
+    // Không chọn quá kho (món sắp hết chỉ còn vài cái) và không quá 10
+    const maxQty = Math.max(1, Math.min(MAX_QTY, pageProduct.stock));
     function setQty(value) {
-      qty = Math.min(Math.max(value, 1), MAX_QTY);
+      qty = Math.min(Math.max(value, 1), maxQty);
       qtyText.textContent = qty;
+      plus.disabled = qty >= maxQty;
       kitCart.replaceChildren(label());
       if (buyPrice) buyPrice.textContent = ` · ${total()}`;
     }
@@ -221,6 +224,7 @@ export function initCart(pageProduct) {
       return;
     }
 
+    setQty(1); // còn đúng 1 cái thì khoá nút + ngay từ đầu
     minus.addEventListener("click", () => setQty(qty - 1));
     plus.addEventListener("click", () => setQty(qty + 1));
 

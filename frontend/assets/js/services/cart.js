@@ -10,13 +10,19 @@ const OLD_KEY = "orrin-cart-2"; // giỏ cũ (sessionStorage, chưa có slug): b
 export const MAX_QTY = 10;         // tối đa 10 cái mỗi món
 export const FREE_SHIP_FROM = 150; // đơn từ $150 thì miễn phí ship
 const SHIP_FEE = 9;                // đơn nhỏ hơn thì ship $9
+export const STROP_COLORS = ["Black", "Brown"]; // giống backend/src/config/shop.js
 
 try { sessionStorage.removeItem(OLD_KEY); } catch { /* trình duyệt chặn storage: bỏ qua */ }
 
 export function readCart() {
   try {
     const cart = JSON.parse(localStorage.getItem(CART_KEY));
-    return Array.isArray(cart) ? cart.filter((item) => item && item.slug) : [];
+    if (!Array.isArray(cart)) return [];
+    // Giỏ bị sửa tay / hỏng: số lượng phải là số nguyên 1–10, không thì bỏ dòng đó
+    return cart
+      .filter((item) => item && typeof item.slug === "string" && item.slug)
+      .map((item) => ({ ...item, qty: Math.min(Math.floor(Number(item.qty)), MAX_QTY) }))
+      .filter((item) => item.qty >= 1);
   } catch {
     return [];
   }
@@ -35,13 +41,18 @@ window.addEventListener("storage", (e) => {
 // Cùng món + cùng màu thì gộp 1 dòng
 const sameLine = (a, b) => a.slug === b.slug && (a.color ?? "") === (b.color ?? "");
 
+// Tổng số cái của 1 món trong giỏ, mọi màu cộng lại (giới hạn 10 tính theo món, giống server)
+const qtyOf = (cart, slug) => cart.filter((item) => item.slug === slug).reduce((sum, item) => sum + item.qty, 0);
+
 // Trả về false nếu món đó đã đủ 10 cái, không thêm được nữa
 export function addToCart(item) {
   const cart = readCart();
+  const room = MAX_QTY - qtyOf(cart, item.slug);
+  if (room <= 0) return false;
+  const qty = Math.min(item.qty, room);
   const same = cart.find((other) => sameLine(other, item));
-  if (same && same.qty >= MAX_QTY) return false;
-  if (same) same.qty = Math.min(same.qty + item.qty, MAX_QTY); // đã có món này → cộng thêm số lượng
-  else cart.push(item);
+  if (same) same.qty += qty; // đã có món này → cộng thêm số lượng
+  else cart.push({ ...item, qty });
   saveCart(cart);
   return true;
 }
@@ -51,8 +62,10 @@ export function addToCart(item) {
 export function putInCart(item) {
   const cart = readCart();
   const same = cart.find((other) => sameLine(other, item));
-  if (same) same.qty = Math.max(same.qty, item.qty);
-  else cart.push(item);
+  const room = MAX_QTY - qtyOf(cart, item.slug) + (same ? same.qty : 0); // chỗ còn lại cho dòng này
+  const qty = Math.min(item.qty, room);
+  if (same) same.qty = Math.max(same.qty, qty);
+  else if (qty > 0) cart.push({ ...item, qty });
   saveCart(cart);
 }
 
@@ -78,13 +91,16 @@ export function refreshCart(products) {
   let kept = cart.flatMap((item) => {
     const p = products[item.slug];
     if (!p || p.stock === 0) { removed.push(item.name); return []; }
-    return [{ ...item, name: p.name, price: p.price, qty: Math.min(item.qty, MAX_QTY) }];
+    // Món có màu: màu lạ (giỏ bị sửa) thì về màu đầu tiên; món không có màu thì bỏ màu
+    const color = p.colors ? (STROP_COLORS.includes(item.color) ? item.color : STROP_COLORS[0]) : undefined;
+    const note = color && color !== item.color ? (p.category === "sets" ? `${color} strop` : color) : item.note;
+    return [{ ...item, color, note, name: p.name, price: p.price }];
   });
   for (const slug of new Set(kept.map((item) => item.slug))) {
-    const total = kept.filter((item) => item.slug === slug).reduce((sum, item) => sum + item.qty, 0);
-    if (total > products[slug].stock) {
-      reduced.push(products[slug].name);
-      kept = capToStock(kept, slug, products[slug].stock);
+    const limit = Math.min(products[slug].stock, MAX_QTY); // không quá kho, không quá 10 (mọi màu cộng lại)
+    if (qtyOf(kept, slug) > limit) {
+      if (qtyOf(kept, slug) > products[slug].stock) reduced.push(products[slug].name);
+      kept = capToStock(kept, slug, limit);
     }
   }
   if (JSON.stringify(kept) !== before) saveCart(kept);

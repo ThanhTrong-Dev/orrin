@@ -53,7 +53,7 @@ export async function initProductDetail() {
   else find(".kit__pill").remove();
   if (!product.colors) find(".swatches").remove();
 
-  // "Your set" (điện thoại): link sang các bộ khác, rẻ → đắt; bộ mới chủ shop thêm cũng tự có
+  // "Your set": link sang các bộ khác, rẻ → đắt; bộ mới chủ shop thêm cũng tự có
   const sets = Object.values(PRODUCTS).filter((p) => p.category === "sets").sort((a, b) => a.price - b.price);
   const setPick = find(".set-pick");
   if (isSet && sets.length > 1) {

@@ -494,8 +494,8 @@
 .admin-preview {
   padding: 12px 40px;
   border-bottom: 1px solid var(--line);
-  background: var(--lime-pastel);
-  color: var(--dark);
+  background: var(--brown-600);
+  color: var(--cream);
   font-size: 15px;
   line-height: 1.5;
 }

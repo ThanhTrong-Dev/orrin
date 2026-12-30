@@ -974,7 +974,7 @@ Vai trò từng phần:
 ### Rà khoảng cách với Figma 2026-12-30
 - Nhãn `.pill` và `.admin-tag--new/--low` đổi sang nâu (`--dark` / `--brown-600`).
 - Sửa khoảng cách theo Figma: `feature.css` (row-gap 0, card mobile 28px), `lessons.css`, `step.css`, `pricing.css`, `shop-grid.css`, `cta.css`, `kit.css`, `checkout.css`, `order.css`, `course.css` (FAQ + bài học mobile), `home.css`.
-- Còn hỏi: Testimonial desktop 112 hay 132px dưới, ô chọn set trên desktop Kit detail, màu nút đếm giỏ hàng / thanh Preview.
+- Người dùng chọn: Testimonial giữ 112px; thêm `.set-pick` cho desktop/tablet (Figma 4269:6397, các bước đánh số khi có ô chọn bộ); `.nav__cart-count` và `.admin-preview` nền `--brown-600`.
 
 ## 7. Cách kiểm tra (checklist sau mỗi giai đoạn)
 

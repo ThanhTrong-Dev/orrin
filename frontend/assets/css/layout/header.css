@@ -120,7 +120,8 @@
   opacity: 0.7;
 }
 
-/* Số món trong giỏ: chấm vàng chanh ở góc trên phải (giỏ trống thì ẩn, xem modules/cart.js) */
+/* Số món trong giỏ: chấm nâu ở góc trên phải (giỏ trống thì ẩn, xem modules/cart.js).
+   Viền kem mảnh để vẫn thấy rõ khi nav nằm trên ảnh tối */
 .nav__cart-count {
   position: absolute;
   top: -9px;
@@ -129,8 +130,9 @@
   height: 18px;
   padding: 0 4px;
   border-radius: 9px;
-  background: var(--lime-pastel);
-  color: var(--dark);
+  background: var(--brown-600);
+  box-shadow: 0 0 0 1px var(--cream);
+  color: var(--cream);
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;

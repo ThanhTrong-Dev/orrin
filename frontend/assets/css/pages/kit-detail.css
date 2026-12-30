@@ -104,11 +104,12 @@
 .swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 32px;
   border: 0;
 }
 
+.set-pick__label,
 .swatches__label {
   margin-bottom: 12px;
   color: var(--gray-800);
@@ -118,6 +119,7 @@
   text-transform: uppercase;
 }
 
+.set-pick__label span,
 .swatches__label span {
   margin-left: 4px;
   color: var(--gray-700);
@@ -145,10 +147,82 @@
   border-color: var(--dark);
 }
 
-/* Chọn bộ (Foundation / Expert / Master): chỉ có trên điện thoại (Figma 4297:2333) */
-.set-pick,
+/* Chọn bộ (Foundation / Expert / Master): desktop 3 ô một hàng (Figma 4269:6397), điện thoại xếp dọc (4297:2333) */
 .kit__buy-price {
   display: none;
+}
+
+.set-pick:not([hidden]) {
+  margin-bottom: 24px;
+}
+
+.set-pick__list {
+  display: flex;
+  gap: 10px;
+}
+
+.set-pick__opt {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: 52px;
+  padding: 0 12px;
+  border: 1px solid var(--gray-400);
+  color: var(--gray-900);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: border-color 0.3s ease;
+}
+
+.set-pick__opt:hover {
+  border-color: var(--dark);
+}
+
+.set-pick__price {
+  color: var(--gray-700);
+}
+
+/* Bộ đang xem: nền nâu đậm, giá mờ đi */
+.set-pick__opt[aria-current] {
+  border-color: var(--dark);
+  background: var(--dark);
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.set-pick__opt[aria-current] .set-pick__price {
+  color: inherit;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* Tablet: cột chữ hẹp, tên trên giá dưới để không chạm mép ô */
+@media (max-width: 1024px) {
+  .set-pick__opt {
+    flex-direction: column;
+    gap: 0;
+    height: 64px;
+    line-height: 1.3;
+  }
+}
+
+/* Có ô chọn bộ thì đánh số các bước: "1 Your set", "2 Strop colour" (desktop + tablet) */
+@media (min-width: 768px) {
+  .kit__form:has(.set-pick:not([hidden])) {
+    counter-reset: kit-step;
+  }
+
+  .kit__form:has(.set-pick:not([hidden])) .kit__step::before {
+    counter-increment: kit-step;
+    content: counter(kit-step);
+    margin-right: 8px;
+    color: var(--gray-700);
+    font-weight: 400;
+  }
 }
 
 @media (max-width: 767px) {
@@ -179,48 +253,27 @@
   }
 
   .set-pick:not([hidden]) {
-    display: block;
     margin-bottom: 28px;
   }
 
+  /* Điện thoại: xếp dọc, tên trái giá phải */
   .set-pick__list {
-    display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
   .set-pick__opt {
-    display: flex;
-    align-items: center;
+    flex: none;
+    flex-direction: row;
     justify-content: space-between;
     height: 52px;
-    padding: 0 16px;
-    border: 1px solid var(--gray-400);
-    color: var(--gray-900);
-    font-size: 16px;
     line-height: 1.5;
-    transition: border-color 0.3s ease;
-  }
-
-  .set-pick__opt:hover {
-    border-color: var(--dark);
-  }
-
-  .set-pick__price {
-    color: var(--gray-700);
-  }
-
-  /* Bộ đang xem: nền nâu đậm */
-  .set-pick__opt[aria-current] {
-    border-color: var(--dark);
-    background: var(--dark);
-    color: var(--cream);
-    font-weight: 500;
+    padding: 0 16px;
   }
 
   .set-pick__opt[aria-current] .set-pick__price {
     color: var(--line);
-    font-weight: 400;
+    opacity: 1;
   }
 
   /* Ô màu 88 × 44, đệm 4px; ô đang chọn thêm viền 1px */

@@ -18,7 +18,9 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
   - Checkout mobile: thanh trên 60px, thanh "Order summary" 60px, các nhóm cách 36px, ZIP + Country chung một hàng.
 - Đã khớp sẵn: Log in, Lesson Player, form Admin (dư 48px chỉ vì thanh Preview).
 - Chỗ lệch do nội dung (đã thống nhất đổi chữ) thì giữ nguyên. Phân trang Shaving Kits mobile cũng giữ (Figma không vẽ nhưng cần cho 27 sản phẩm).
-- Hỏi ông: Testimonial desktop (Figma trang chủ 112px dưới, trang Course 132px), ô "Choose your set" trên desktop Kit detail, nút giỏ hàng và thanh Preview còn màu vàng.
+- Ông trả lời: Testimonial giữ 112px cả hai trang.
+- Kit detail desktop có thêm ô "Your set" (Foundation / Expert / Master) theo Figma, đánh số 1 Your set, 2 Strop colour. Tablet: tên trên, giá dưới cho khỏi chạm mép.
+- Số đếm giỏ hàng và thanh Preview trong Admin đổi sang nâu (số giỏ có viền kem mảnh để thấy rõ trên ảnh tối).
 - Test: smoke không lỗi, e2e 112/112, api 122/122.
 ---
 

@@ -32,6 +32,7 @@ Daily log for the user (Vietnamese): [NHAT-KY.md](NHAT-KY.md), newest day on top
 - CSS: new style goes in the component's own file (shared by 2+ pages → `components/`, one page → `pages/`). Media queries sit right under the component, desktop-first (`max-width` 1280/1024/767/374). Colors only via `tokens.css` variables. A page links files in order base → layout → components → pages; add a `<link>` when a page starts using a component.
 
 ## Status
+- 2026-12-30 (later): kit-detail set picker `.set-pick` now on every screen size (desktop: 3 chips in a row, Figma 4269:6397; steps numbered when it shows). Cart count badge and admin preview banner are brown. Testimonial keeps 112px bottom on both pages (user choice).
 - 2026-12-30: product / admin labels are brown (`.pill` `--dark`, admin new/low `--brown-600`). Spacing re-checked against Figma on all pages (desktop + mobile) and fixed; differences caused by agreed copy changes are kept. Repo is now **public** on GitHub (user's choice, font kept).
 - 2026-12-23: removed unused files (see REFACTOR.md 1.5).
 - 2026-12-23: Phase 0 done. Moved to `C:\Dev\orrin`, Node v26.15.1 installed, git repo on `main` (local identity uses GitHub noreply email), zip backup in `C:\Dev`. Not pushed. Next: Phase 1, wait for approval.

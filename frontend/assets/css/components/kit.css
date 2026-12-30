@@ -183,7 +183,7 @@
 }
 
 .kit__details .accordion__btn {
-  padding: 24px 0 22px; /* đáy 22px: khung mở che phần tràn nên không dùng margin âm được */
+  padding: 24px 0; /* + kẻ trên 1px = mỗi mục đóng cao 79px như Figma */
   font-size: 20px;
   font-weight: 400;
 }
@@ -205,7 +205,7 @@
 
 .kit__details .check-list {
   margin-top: 0;
-  padding-bottom: 28px;
+  padding-bottom: 24px; /* mục đang mở cao 286px như Figma */
   color: var(--gray-900);
 }
 

@@ -315,11 +315,12 @@
   white-space: nowrap;
 }
 
-/* Mới / sắp hết: vàng chanh. Đang giao: nền tối */
+/* Mới / sắp hết: nền nâu như nhãn của web. Đang giao: nền tối hơn */
 .admin-tag--new,
 .admin-tag--low {
-  border-color: var(--lime-pastel);
-  background: var(--lime-pastel);
+  border-color: var(--brown-600);
+  background: var(--brown-600);
+  color: var(--cream);
 }
 
 .admin-tag--shipping {

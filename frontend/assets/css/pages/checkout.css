@@ -122,18 +122,38 @@
 }
 
 @media (max-width: 767px) {
+  /* Figma mobile: thanh trên 60px, nhãn 14px, tiêu đề 36px, các nhóm cách nhau 36px */
+  .checkout__head .section-label {
+    font-size: 14px;
+  }
+
   .checkout__title {
-    font-size: 32px;
+    font-size: 36px;
+    line-height: 1.1;
   }
 
   .checkout__form {
-    gap: 40px;
-    padding-top: 32px;
+    gap: 36px;
+    padding-top: 40px;
   }
 
-  .checkout__row,
-.checkout__row--3 {
+  .checkout__group {
+    padding-top: 20px; /* + kẻ trên 1px = 21px tới tên nhóm như Figma */
+  }
+
+  .checkout__row {
     grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  /* City một hàng, ZIP + Country chung hàng dưới (Figma mobile) */
+  .checkout__row--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  .checkout__row--3 > :first-child {
+    grid-column: 1 / -1;
   }
 
   .checkout__form:not(.is-step-2) [data-step="2"],
@@ -213,6 +233,10 @@
 }
 
 @media (max-width: 767px) {
+  .checkout-bar {
+    height: 60px; /* Figma mobile */
+  }
+
   .checkout-msg {
     padding: 48px var(--pad-x);
     font-size: 16px;

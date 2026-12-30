@@ -1,13 +1,13 @@
 /* components/product-card.css: Card sản phẩm, lưới sản phẩm, nhãn pill */
 
-/* Nhãn vàng đè lên góc ảnh: "Most popular", "Best seller", "New" */
+/* Nhãn nâu đè lên góc ảnh: "Most popular", "Best seller", "New" (cùng kiểu nhãn gói giá) */
 .pill {
   position: absolute;
   top: 16px;
   left: 16px;
   padding: 4px 10px;
-  background: var(--lime-pastel);
-  color: var(--gray-800);
+  background: var(--dark);
+  color: var(--gray-100);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.5;

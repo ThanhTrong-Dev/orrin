@@ -496,7 +496,7 @@
     align-items: center;
     column-gap: 0;
     row-gap: 4px;
-    padding: 17px 0 16px;
+    padding: 16px 0; /* + kẻ trên 1px = mỗi bài cao 85px như Figma */
   }
 
   .page-course .lesson__tags,
@@ -669,7 +669,7 @@
   }
 
   .faq .accordion__btn {
-    padding: 21px 0 20px;
+    padding: 20px 0; /* + kẻ trên 1px = mỗi câu cao 68px như Figma */
     font-size: 18px;
   }
 

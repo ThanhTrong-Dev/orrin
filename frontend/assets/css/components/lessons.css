@@ -100,7 +100,7 @@
 .lessons__titles {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px; /* Figma: nhãn → tiêu đề 32px */
 }
 
 .lessons__title {
@@ -213,7 +213,7 @@
 
 .lesson__icon {
   font-size: 24px;
-  line-height: 1;
+  line-height: 34px; /* hộp dấu + cao 34px như Figma → mỗi bài cao 135px */
   color: var(--dark);
   transition: transform 0.3s ease;
 }
@@ -252,6 +252,7 @@
   margin-bottom: 12px;
   color: var(--gray-700);
   font-size: 14px;
+  line-height: 1.5; /* dòng cao 21px như Figma */
 }
 
 .learn__name {

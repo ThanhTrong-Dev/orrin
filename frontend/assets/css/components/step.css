@@ -85,7 +85,7 @@
   /* Curriculum (Figma mobile): ảnh trên (cao 200px, phủ kín, bỏ vị trí cắt desktop), chữ dưới */
   .step {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px; /* Figma: ảnh → chữ 20px */
     padding: 24px 0 40px;
     border-top-color: var(--gray-900);
   }
@@ -109,11 +109,12 @@
   }
 
   .step__content {
-    gap: 12px;
+    gap: 8px;
   }
 
   .step__num {
     font-size: 14px;
+    line-height: 1.5; /* dòng cao 21px như Figma */
   }
 
   .step__text {

@@ -7,6 +7,11 @@
     --pad-y: 64px;
     --gap-head: 32px;
   }
+
+  /* Overview: tiêu đề → danh sách 16px như Figma */
+  .page-home .features {
+    gap: 16px;
+  }
 }
 
 /* HERO */
@@ -698,7 +703,7 @@
 @media (max-width: 767px) {
   /* Curriculum (Figma mobile): nhãn trên tiêu đề */
   .curriculum {
-    gap: 32px;
+    gap: 40px; /* Figma: tiêu đề → bài đầu 40px */
   }
 
   .curriculum__header {

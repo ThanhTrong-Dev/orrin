@@ -89,10 +89,6 @@
   object-fit: contain;
 }
 
-.set-card .pill {
-  color: var(--dark);
-}
-
 .set-card__info {
   display: flex;
   flex-direction: column;
@@ -469,7 +465,6 @@ a.set-card__img {
     top: 12px;
     left: 12px;
     padding: 4px 8px;
-    color: var(--dark);
     font-size: 12px;
     font-weight: 400;
   }

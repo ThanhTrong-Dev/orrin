@@ -200,7 +200,7 @@
 
   .pricing .plan__head {
     min-height: 0;
-    gap: 4px;
+    gap: 6px; /* Figma: tên → câu mô tả 6px */
   }
 
   /* Điện thoại: tên trái, nhãn "Most Popular" phải, cùng một hàng */
@@ -228,8 +228,13 @@
     font-size: 16px;
   }
 
+  .pricing .plan__price {
+    gap: 8px;
+  }
+
   .pricing .plan__amount {
     font-size: 56px;
+    line-height: 1.1; /* giá cao 62px như Figma */
   }
 
   .pricing .plan__note {

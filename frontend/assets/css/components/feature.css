@@ -26,7 +26,7 @@
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  row-gap: 20px; /* khoảng cách giữa hàng trên và hàng dưới */
+  row-gap: 0; /* Figma: hai hàng card nằm sát nhau */
 }
 
 @media (max-width: 1024px) {
@@ -190,7 +190,7 @@
   /* Điện thoại không có hover: icon + tên + câu ngắn hiện sẵn, cao theo nội dung */
   .feature {
     height: auto;
-    padding: 22px 0;
+    padding: 28px 0; /* Figma mobile: card cao 212px (3 dòng) / 189px (2 dòng) */
   }
 
   .feature:hover,
@@ -219,6 +219,7 @@
   .feature__name {
     font-size: 20px;
     font-weight: 500;
+    line-height: 1.5;
   }
 
   .feature__text {

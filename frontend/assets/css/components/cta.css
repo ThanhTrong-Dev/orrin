@@ -75,6 +75,10 @@
 }
 
 @media (max-width: 767px) {
+  .cta__title {
+    line-height: 1.1; /* Figma mobile: tiêu đề 2 dòng cao 79px */
+  }
+
   .cta__text {
     max-width: 22em;
   }

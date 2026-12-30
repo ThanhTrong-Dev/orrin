@@ -172,3 +172,11 @@
     pointer-events: none;
   }
 }
+
+@media (max-width: 767px) {
+  /* Figma mobile: thanh "Order summary" gập lại cao 60px, chữ 16px */
+  .order__head {
+    min-height: 60px;
+    font-size: 16px;
+  }
+}

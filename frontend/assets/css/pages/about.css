@@ -431,7 +431,6 @@
 
   .values .features__grid {
     grid-template-columns: 1fr;
-    row-gap: 0; /* card nối liền nhau, chỉ cách bằng đường kẻ */
   }
 
   .values .feature:not(:nth-child(3n + 1))::before,
@@ -439,13 +438,8 @@
     display: none;
   }
 
-  .values .feature {
-    padding: 28px 0;
-  }
-
   .values .feature__name {
-    font-size: 20px;
-    line-height: 1.5;
+    font-size: 20px; /* đè cỡ 24px của Values ở trên */
   }
 }
 

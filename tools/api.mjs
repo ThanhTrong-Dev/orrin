@@ -330,6 +330,24 @@ try {
     console.log(`  ${ok ? "✓" : "✗"} robots.txt, sitemap.xml, thẻ chia sẻ trang sản phẩm theo ?item=`);
     ok ? passed++ : failed++;
   }
+  // Ảnh: trình duyệt nhận WebP thì được bản .webp nhẹ hơn, trình duyệt cũ vẫn được ảnh gốc
+  {
+    const { createApp } = await import("../backend/src/app.js");
+    const site = createApp().listen(0);
+    await new Promise((resolve) => site.once("listening", resolve));
+    const img = (accept) => fetch(`http://127.0.0.1:${site.address().port}/assets/images/shop/master-set-large.png`, { headers: { accept } })
+      .then(async (r) => ({ type: r.headers.get("content-type"), vary: r.headers.get("vary") || "", size: (await r.arrayBuffer()).byteLength }));
+    const [webp, plain] = await Promise.all([img("image/avif,image/webp,*/*"), img("*/*")]);
+    site.close();
+    const checks = [
+      ["ảnh: Accept có image/webp → bản .webp nhẹ hơn", webp.type === "image/webp" && webp.size < plain.size && /accept/i.test(webp.vary)],
+      ["ảnh: trình duyệt cũ → ảnh .png gốc", plain.type === "image/png" && /accept/i.test(plain.vary)],
+    ];
+    for (const [label, ok] of checks) {
+      console.log(`  ${ok ? "✓" : "✗"} ${label}`);
+      ok ? passed++ : failed++;
+    }
+  }
 
   for (const c of [
     ["học thử: đăng ký mới → 201", "/free-lesson", 201, null, json({ name: "Api", email: ORDER_EMAIL.toUpperCase(), tips: true })],

@@ -21,6 +21,13 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 - Ông trả lời: Testimonial giữ 112px cả hai trang.
 - Kit detail desktop có thêm ô "Your set" (Foundation / Expert / Master) theo Figma, đánh số 1 Your set, 2 Strop colour. Tablet: tên trên, giá dưới cho khỏi chạm mép.
 - Số đếm giỏ hàng và thanh Preview trong Admin đổi sang nâu (số giỏ có viền kem mảnh để thấy rõ trên ảnh tối).
+
+**Chấm điểm Lighthouse trên web thật + làm nhẹ ảnh**
+- SEO 100 ở mọi trang nội dung. Log in / Checkout / Lesson 66 vì cố ý chặn Google (noindex), đúng như mong muốn. Best Practices 100 ở tất cả các trang.
+- Ảnh: mỗi ảnh .jpg / .png có thêm bản .webp nằm cạnh (77 ảnh: 6,9MB → 3,4MB). Server tự gửi bản .webp cho trình duyệt nào nhận được, trình duyệt cũ vẫn nhận ảnh gốc. Không sửa HTML hay database. Ví dụ ảnh Expert Set: 338KB → 85KB.
+- Kit detail: tiêu đề các mục đóng/mở đổi h3 → h2 (đúng thứ tự tiêu đề, giao diện không đổi).
+- Giữ nguyên: Lighthouse báo "chữ mờ" ở hiệu ứng chữ sáng dần khi cuộn và các bước Outcomes chưa tới lượt (thiết kế cố ý).
+- Test: smoke không lỗi, e2e 112/112, api 124/124 (thêm 2 test ảnh WebP).
 - Test: smoke không lỗi, e2e 112/112, api 122/122.
 ---
 

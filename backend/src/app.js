@@ -8,6 +8,7 @@ import { catalogRouter } from "./routes/catalog.routes.js";
 import { ordersRouter } from "./routes/orders.routes.js";
 import { seoRouter } from "./routes/seo.routes.js";
 import { shareMeta } from "./middleware/share-meta.js";
+import { webpImages } from "./middleware/webp.js";
 import { authRouter } from "./routes/auth.routes.js";
 import { adminRouter, imagesRouter } from "./routes/admin.routes.js";
 import { sessionMiddleware } from "./config/session.js";
@@ -50,6 +51,8 @@ export function createApp() {
   // robots.txt, sitemap.xml; trang có thẻ chia sẻ thì thêm tên miền vào og:image
   app.use(seoRouter);
   app.use(shareMeta(FRONTEND));
+  // Ảnh .jpg / .png: trình duyệt nhận được WebP thì gửi bản .webp nhẹ hơn
+  app.use(webpImages(FRONTEND));
   // Trang web tĩnh (giống Live Server). Trang không có thì trả 404 dạng chữ.
   app.use(express.static(FRONTEND, { extensions: ["html"] }));
   // Trang không có: trang 404 có giao diện (file khác như ảnh / css thì trả chữ ngắn)

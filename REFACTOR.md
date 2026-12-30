@@ -971,6 +971,11 @@ Vai trò từng phần:
 - Test mới trong `tools/api.mjs`: huỷ đơn trả kho, 2 màu cộng lại quá 10, ảnh cụt, ảnh khai kích thước quá lớn.
 - Còn mở: khôi phục sản phẩm đã ẩn, khoá đăng nhập theo tài khoản, kiểm tra Origin phía server, trang Privacy / Terms.
 
+### Rà khoảng cách với Figma 2026-12-30
+- Nhãn `.pill` và `.admin-tag--new/--low` đổi sang nâu (`--dark` / `--brown-600`).
+- Sửa khoảng cách theo Figma: `feature.css` (row-gap 0, card mobile 28px), `lessons.css`, `step.css`, `pricing.css`, `shop-grid.css`, `cta.css`, `kit.css`, `checkout.css`, `order.css`, `course.css` (FAQ + bài học mobile), `home.css`.
+- Còn hỏi: Testimonial desktop 112 hay 132px dưới, ô chọn set trên desktop Kit detail, màu nút đếm giỏ hàng / thanh Preview.
+
 ## 7. Cách kiểm tra (checklist sau mỗi giai đoạn)
 
 **Front-end**

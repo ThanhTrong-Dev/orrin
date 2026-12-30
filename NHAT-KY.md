@@ -5,6 +5,23 @@ Kế hoạch đầy đủ nằm trong [REFACTOR.md](REFACTOR.md), file này ch�
 
 ---
 
+## 2026-12-30
+
+**Nhãn nâu + rà khoảng cách với Figma**
+- Ảnh dao cạo lớn ở mục Shop trang chủ giờ cách đường kẻ 24px.
+- Nhãn vàng (New, Best seller, Most popular, Low stock) đổi sang nâu. Trong Admin, nhãn New / Low stock nâu, Shipping nâu đậm hơn để vẫn phân biệt được.
+- Đo lại từng section trên 9 trang (desktop 1440 + mobile 375) với Figma, sửa các chỗ lệch do khoảng cách:
+  - Trang chủ: 2 hàng card Overview sát nhau; mobile card cao 212px, Curriculum, bảng giá, Shop.
+  - Course: danh sách bài desktop đúng 1881px, mobile mỗi bài 85px; FAQ mobile mỗi câu 68px.
+  - Free lesson: số chương cao 21px. CTA mobile: tiêu đề line-height 1.1.
+  - Kit detail: các mục accordion cao 79px (mục mở 286px).
+  - Checkout mobile: thanh trên 60px, thanh "Order summary" 60px, các nhóm cách 36px, ZIP + Country chung một hàng.
+- Đã khớp sẵn: Log in, Lesson Player, form Admin (dư 48px chỉ vì thanh Preview).
+- Chỗ lệch do nội dung (đã thống nhất đổi chữ) thì giữ nguyên. Phân trang Shaving Kits mobile cũng giữ (Figma không vẽ nhưng cần cho 27 sản phẩm).
+- Hỏi ông: Testimonial desktop (Figma trang chủ 112px dưới, trang Course 132px), ô "Choose your set" trên desktop Kit detail, nút giỏ hàng và thanh Preview còn màu vàng.
+- Test: smoke không lỗi, e2e 112/112, api 122/122.
+---
+
 ## 2026-12-29
 
 **Khuya 29/12: web chạy thật**
